@@ -1,1972 +1,494 @@
-"use strict";var bn=Object.defineProperty;var Ic=Object.getOwnPropertyDescriptor;var _c=Object.getOwnPropertyNames;var Fc=Object.prototype.hasOwnProperty;var Oc=(i,e,t)=>e in i?bn(i,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[e]=t;var A=(i,e,t)=>()=>{if(t)throw t[0];try{return i&&(e=i(i=0)),e}catch(n){throw t=[n],n}};var O=(i,e)=>()=>{try{return e||i((e={exports:{}}).exports,e),e.exports}catch(t){throw e=0,t}},Je=(i,e)=>{for(var t in e)bn(i,t,{get:e[t],enumerable:!0})},Dc=(i,e,t,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let s of _c(e))!Fc.call(i,s)&&s!==t&&bn(i,s,{get:()=>e[s],enumerable:!(n=Ic(e,s))||n.enumerable});return i};var Mt=i=>Dc(bn({},"__esModule",{value:!0}),i);var It=(i,e,t)=>Oc(i,typeof e!="symbol"?e+"":e,t);var ja={};Je(ja,{ALL_TOKEN_NAMES:()=>_t,KNOWN_TOKENS_SET:()=>$c,QUOTED_TOKEN_SET:()=>vn,RAW_SANITIZER_MAP:()=>Pc,RAW_TOKEN_NAMES:()=>Ua,TOKEN_GROUPS:()=>Bc,TOKEN_MAP_QUOTED:()=>kn,TOKEN_MAP_RAW:()=>wn,buildTokenStyle:()=>Rc});function Rc(i){if(!i||typeof i!="object")return;let e=[],t=new Set,n=(s,a)=>{if(!t.has(s)&&!(a==null||a==="")){if(vn.has(s)){let r=String(a).replace(/^["']|["']$/g,"");e.push(`--${s}: "${r}"`)}else e.push(`--${s}: ${a}`);t.add(s)}};for(let[s]of wn)n(s,i[s]);for(let s of kn)n(s,i[s]);return e.length>0?e.join("; "):void 0}var wn,kn,Ua,_t,$c,Pc,vn,Bc,Sn=A(()=>{"use strict";wn=[["accent","color"],["foreground","color"],["background","color"],["color-light-background","color"],["color-light-foreground","color"],["color-light-accent","color"],["color-light-red","color"],["color-light-orange","color"],["color-light-yellow","color"],["color-light-green","color"],["color-light-cyan","color"],["color-light-blue","color"],["color-light-purple","color"],["color-light-magenta","color"],["color-light-pink","color"],["color-light-brown","color"],["color-light-bold","color"],["color-light-italic","color"],["color-dark-background","color"],["color-dark-foreground","color"],["color-dark-accent","color"],["color-dark-red","color"],["color-dark-orange","color"],["color-dark-yellow","color"],["color-dark-green","color"],["color-dark-cyan","color"],["color-dark-blue","color"],["color-dark-purple","color"],["color-dark-magenta","color"],["color-dark-pink","color"],["color-dark-brown","color"],["color-dark-bold","color"],["color-dark-italic","color"],["font-header-weight","value"],["font-header-letter-spacing","number"],["font-header-line-height","number"],["font-header-style","value"],["font-header-feature","value"],["font-header-variation","value"],["font-weight","value"],["font-weight-bold","value"],["font-feature","value"],["font-variation","value"],["font-monospace-feature","value"],["font-monospace-variation","value"],["font-interface-feature","value"],["font-interface-variation","value"],["ratio","number"],["optical-ratio","number"],["density","number"],["radius","value"],["reading-width","value"],["page-padding","value"],["color-header","color"],["color-bold","color"],["color-italic","color"],["color-accent","color"],["body-max-width","value"],["line-width","number"],["margin","number"],["margin-block","number"]],kn=["font-header","font-text","font-interface","font-monospace"],Ua=wn.map(([i])=>i),_t=[...Ua,...kn],$c=new Set(_t),Pc=new Map(wn),vn=new Set(kn);Bc=[{title:"Color Seeds",keys:["foreground","background","accent"],defaults:{foreground:'"#1c1917"',background:'"#faf7f2"',accent:'"#b45309"'}},{title:"Colors \u2014 Light",keys:["color-light-foreground","color-light-background","color-light-accent","color-light-red","color-light-orange","color-light-yellow","color-light-green","color-light-cyan","color-light-blue","color-light-purple","color-light-magenta","color-light-pink","color-light-brown","color-light-bold","color-light-italic"]},{title:"Colors \u2014 Dark",keys:["color-dark-foreground","color-dark-background","color-dark-accent","color-dark-red","color-dark-orange","color-dark-yellow","color-dark-green","color-dark-cyan","color-dark-blue","color-dark-purple","color-dark-magenta","color-dark-pink","color-dark-brown","color-dark-bold","color-dark-italic"]},{title:"Colors \u2014 Semantic",keys:["color-accent","color-header","color-bold","color-italic"]},{title:"Typography \u2014 Fonts",keys:["font-header","font-text","font-monospace","font-interface"],defaults:{"font-header":'"Inter"',"font-text":'"Inter"',"font-monospace":'"IBM Plex Mono"',"font-interface":'"Inter"'}},{title:"Typography \u2014 Metrics",keys:["ratio","optical-ratio","density","reading-width","line-width","radius","page-padding","font-weight","font-weight-bold","font-header-weight","font-header-letter-spacing","font-header-line-height","font-header-style"],defaults:{ratio:"1.414","optical-ratio":"1.414",density:"1.5","reading-width":"42rem","line-width":"65ch","font-weight":"400","font-weight-bold":"600","font-header-weight":"700"}},{title:"Typography \u2014 Advanced",keys:["font-feature","font-variation","font-header-feature","font-header-variation","font-monospace-feature","font-monospace-variation","font-interface-feature","font-interface-variation"]},{title:"Vertical Rhythm",keys:["margin","margin-block"],defaults:{margin:"1rlh","margin-block":"2"}}]});var Ha={};Je(Ha,{PROFILE_FIELDS:()=>Ds,PROFILE_FIELD_NAMES:()=>Ka,PROFILE_KEYS:()=>Uc,STRUCTURAL_KEYS:()=>$s,applyDesignDefaults:()=>Kc,extractDesignDefaults:()=>Va,extractProfile:()=>jc});function Va(i){if(!i||typeof i!="object")return{};let e={},t=n=>{let s=i[n];s!=null&&s!==""&&(e[n]=s)};i.theme!=null&&i.theme!==""&&(e.theme=i.theme);for(let n of $s){let s=i[n];s==null||s===""||(e[n]=qc.has(n)?s!=="false"&&s!==!1:s)}for(let n of _t)t(n);return e}function jc(i){let e={design:Va(i)};for(let[t]of Ds){let n=i?.[t];n!=null&&n!==""&&(e[t]=n)}return e}function Kc(i,e){return!i||typeof i!="object"?e||{}:{...i,...e||{}}}var Ds,Ka,$s,qc,Uc,Ga=A(()=>{"use strict";Sn();Ds=[["garden-avatar","url"],["garden-display-name","text"]],Ka=Ds.map(([i])=>i),$s=["garden-domain","garden-brand","garden-favicon","garden-mycelium","garden-launcher","garden-hyphe-private"],qc=new Set(["garden-mycelium","garden-launcher","garden-hyphe-private"]),Uc=new Set(["theme",...$s,..._t,...Ka])});var Z=O((cp,Qa)=>{"use strict";var{ALL_TOKEN_NAMES:Vc,KNOWN_TOKENS_SET:Hc,QUOTED_TOKEN_SET:Gc,TOKEN_GROUPS:Wc,RAW_SANITIZER_MAP:zc,buildTokenStyle:Yc}=(Sn(),Mt(ja)),{STRUCTURAL_KEYS:Wa,PROFILE_KEYS:Jc,PROFILE_FIELD_NAMES:za}=(Ga(),Mt(Ha)),Qc=Hc,Xc=Gc,Ya={enableDesignSystem:!1,enableSyntaxPreview:!1,defaultTheme:"",startupSnapshot:{cssClasses:[],theme:"",customCss:""},themeCache:{},apiKey:"",apiUsername:"",apiUrl:"https://standard.garden/api",openAfterPublish:!1,publishStatusLocation:"auto",publishIndicatorStyle:"garden",autoSync:!1,autoSyncStartup:!1,syncDirection:"1way",pendingSlugMoves:{},excludedFolders:"",followUpOnline:!0,onlineLedger:{},declinedFollowUp:{},firstPublishDone:!1,panelOpenedOnInstall:!1,mycelium:{enableGhostLinks:!1,enableLinkingCommand:!0,enableCompostFooter:!1}},Zc={plugin:"https://standard.garden/guide/publish/obsidian",sync:"https://standard.garden/guide/publish/sync",status:"https://standard.garden/guide/publish/status",commands:"https://standard.garden/guide/publish/obsidian-reference#commands",tokens:"https://standard.garden/guide/style/themes",cssHooks:"https://standard.garden/guide/style/css-hooks",typography:"https://standard.garden/guide/style/themes#typography",frontmatter:"https://standard.garden/guide/style/frontmatter#frontmatter",syntax:"https://standard.garden/guide/style/frontmatter#syntax",slides:"https://standard.garden/guide/style/slides"};function ed(i,e=[]){let t=document.createDocumentFragment();return i.split("\xA7").forEach((s,a)=>{if(s&&t.appendText(s),a<e.length){let r=e[a],o=t.createEl("a",{text:r.text,href:r.href});o.setAttribute("target","_blank"),o.setAttribute("rel","noopener noreferrer"),o.style.color="var(--link-color, var(--interactive-accent))",o.style.textDecoration="underline",o.style.textUnderlineOffset="2px"}}),t}function Ja(i){if(i==null)return!1;if(typeof i=="object"&&!(i instanceof Date)){if(i.publish!==void 0)return Ja(i.publish);if(typeof i.status=="string"){let e=i.status.trim().toLowerCase();if(e==="public"||e==="published")return!0;if(e==="draft"||e==="private"||e==="internal"||e==="archived")return!1}return!1}if(i===!0)return!0;if(i===!1||i==="")return!1;if(i instanceof Date)return!isNaN(i.getTime());if(typeof i=="string"){let e=i.trim().toLowerCase();return e==="true"?!0:e==="false"?!1:e==="public"||e==="published"?!0:e==="draft"||e==="private"||e==="archived"?!1:!isNaN(new Date(i).getTime())}return!1}function td(i){return/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(i)}function nd(i){return/\.pdf$/i.test(i)}function sd(i){return!i||!/\.[a-z0-9]+$/i.test(i)?!1:!/\.(md|markdown|canvas)$/i.test(i)}function id(i){let e=(i.split(".").pop()||"").toLowerCase();return{png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",svg:"image/svg+xml",avif:"image/avif",pdf:"application/pdf",zip:"application/zip",gz:"application/gzip",tar:"application/x-tar",mp3:"audio/mpeg",wav:"audio/wav",m4a:"audio/mp4",mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm",txt:"text/plain",csv:"text/csv",json:"application/json",epub:"application/epub+zip",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation"}[e]||"application/octet-stream"}var ad=new Set(Wa),rd=new Set([...Wa,...za,"garden-url","garden-short"]);function od(i){let e=Object.assign({},Ya,i);return i&&(i.enableDesignSystem===void 0&&(e.enableDesignSystem=!0),i.enableSyntaxPreview===void 0&&(e.enableSyntaxPreview=!0),i.apiKey&&i.firstPublishDone===void 0&&(e.firstPublishDone=!0)),e}Qa.exports={resolveSettings:od,ALL_TOKEN_NAMES:Vc,KNOWN_TOKENS:Qc,FONT_TOKENS:Xc,TOKEN_GROUPS:Wc,RAW_SANITIZER_MAP:zc,buildTokenStyle:Yc,GARDEN_FRONTMATTER_KEYS:rd,STRUCTURAL_KEYS:ad,PROFILE_KEYS:Jc,PROFILE_FIELD_NAMES:za,DEFAULT_SETTINGS:Ya,isPublishIntent:Ja,isImageFile:td,isPdfFile:nd,isAttachmentFile:sd,getMimeType:id,descWithLinks:ed,DOCS_URLS:Zc}});var at=O((dp,Za)=>{"use strict";function Ps(i){return(Array.isArray(i)?i:String(i||"").split(",")).map(t=>String(t).trim().replace(/^\/+|\/+$/g,"")).filter(Boolean)}function ld(i,e){let t=String(i||"").replace(/^\/+/,"").toLowerCase();return e.some(n=>{let s=n.toLowerCase();return t===s||t.startsWith(s+"/")})}function Xa(i,e){let t=String(i||"").replace(/^\/+/,"").toLowerCase();return e.find(n=>{let s=n.toLowerCase();return t===s||t.startsWith(s+"/")})||null}function cd(i,e){let t=Ps(i);return Xa(e,t)||t.push(e),t.join(", ")}function dd(i,e){let t=String(e).toLowerCase();return Ps(i).filter(n=>n.toLowerCase()!==t).join(", ")}Za.exports={parseFolderList:Ps,isInFolderList:ld,coveringFolder:Xa,addFolder:cd,removeFolder:dd}});var rr=O((up,ar)=>{"use strict";var tr=[[0,0],[13,0],[0,13],[13,13]],nr=78/21,er=(100-21*nr)/2;function sr(i){return`<g transform="translate(${er} ${er}) scale(${nr})">${i}</g>`}function ud([i,e],t){return t?`<rect x="${i}" y="${e}" width="8" height="8" rx="1.2" ry="1.2" fill="currentColor" stroke="none"/>`:`<rect x="${i+1}" y="${e+1}" width="6" height="6" rx="0.8" ry="0.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`}function hd(i){let e=tr.map((t,n)=>ud(t,!!i[n])).join("");return sr(e)}var ir={"stnd-garden":[1,1,1,1],"stnd-garden-local":[0,0,0,0],"stnd-garden-queued":[1,1,0,0],"stnd-garden-changed":[1,1,1,0],"stnd-garden-outdated":[0,1,1,1],"stnd-garden-unpublished":[1,0,0,1]};function pd(){let i=[0,1,3,2].map(e=>{let[t,n]=tr[e];return`<rect class="stnd-loader-sq" x="${t}" y="${n}" width="8" height="8" rx="1.2" ry="1.2" fill="currentColor" stroke="none"/>`}).join("");return sr(i)}function fd(i){for(let[e,t]of Object.entries(ir))i(e,hd(t));i("stnd-garden-loading",pd())}ar.exports={registerBrandIcons:fd,ICONS:ir}});var mr={};Je(mr,{THEME_META_KEYS:()=>or,compileThemeNoteToObsidianCss:()=>wd,extractCssFences:()=>hr,extractThemeTokens:()=>ur,formatTokenCssValue:()=>pr,parseSimpleYaml:()=>dr,parseThemeMarkdown:()=>fr,splitFrontmatter:()=>lr});function lr(i){let e=String(i||"").replace(/^\uFEFF/,""),t=e.match(/^---[ \t]*\r?\n([\s\S]*?\r?\n)?---[ \t]*(?:\r?\n|$)/);if(!t)return{rawFrontmatter:"",body:e};let n=(t[1]||"").replace(/\r?\n$/,""),s=e.slice(t[0].length);return{rawFrontmatter:n,body:s}}function cr(i){let e=null,t=!1;for(let n=0;n<i.length;n++){let s=i[n];if(t){t=!1;continue}if(e==='"'&&s==="\\"){t=!0;continue}if(e){s===e&&(e=null);continue}if(s==='"'||s==="'"){e=s;continue}if(s==="#"&&(n===0&&!/^#[0-9a-fA-F]{3,8}(?:\s|$)/.test(i)||n>0&&/\s/.test(i[n-1])))return i.slice(0,n).trim()}return i.trim()}function md(i){return i.replace(/\\(["\\ntr/])/g,(e,t)=>t==="n"?`
-`:t==="t"?"	":t==="r"?"\r":t)}function xn(i){let e=cr(String(i||"").trim());if(!e||e==="null"||e==="~")return null;if(e==="true")return!0;if(e==="false")return!1;if(e.startsWith('"')&&e.endsWith('"')&&e.length>=2)return md(e.slice(1,-1));if(e.startsWith("'")&&e.endsWith("'")&&e.length>=2)return e.slice(1,-1).replace(/''/g,"'");if(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(e)){let t=Number(e);if(Number.isFinite(t))return t}return e}function gd(i){let e=i.slice(1,-1).trim();if(!e)return[];let t=[],n="",s=null,a=!1;for(let o=0;o<e.length;o++){let l=e[o];if(a){n+=l,a=!1;continue}if(s==='"'&&l==="\\"){n+=l,a=!0;continue}if(s){n+=l,l===s&&(s=null);continue}if(l==='"'||l==="'"){s=l,n+=l;continue}if(l===","){let c=xn(n);c!==null&&c!==""&&t.push(c),n="";continue}n+=l}let r=xn(n);return r!==null&&r!==""&&t.push(r),t}function dr(i){let e={};if(!i)return e;let t=String(i).replace(/\r\n/g,`
-`).split(`
-`),n=0;for(;n<t.length;){let s=t[n];if(!s.trim()||/^\s*#/.test(s)){n++;continue}let a=s.match(/^(?:"([^"]+)"|'([^']+)'|([A-Za-z0-9_.-]+))\s*:(.*)$/);if(!a){n++;continue}let r=a[1]||a[2]||a[3],o=a[4].trim();if(/^[|>][-+]?(\s+#.*)?$/.test(o)){let c=o[0],d=o[1]==="-"?"strip":o[1]==="+"?"keep":"clip",u=[];for(n++;n<t.length;){let g=t[n];if(!g.trim()||/^[ \t]+/.test(g))u.push(g),n++;else break}let m=u.filter(g=>g.trim().length>0).reduce((g,b)=>{let y=b.match(/^[ \t]*/)[0].length;return Math.min(g,y)},1/0),p=u.map(g=>m<1/0&&g.length>=m?g.slice(m):g.trim());for(;p.length>0&&p[p.length-1]==="";)p.pop();let f=c===">"?p.join(" ").replace(/\s+/g," ").trim():p.join(`
-`);d==="clip"&&f.length>0&&(f+=`
-`),e[r]=f;continue}let l=cr(o);if(!l){let c=[],d=n+1,u=!1;for(;d<t.length;){let h=t[d];if(!h.trim()||/^\s*#/.test(h)){d++;continue}let m=h.match(/^[ \t]+-\s*(.*)$/);if(m){u=!0;let p=xn(m[1]);p!==null&&c.push(p),d++}else if(/^[ \t]+/.test(h))d++;else break}e[r]=u?c:null,n=d;continue}if(l.startsWith("[")&&l.endsWith("]")){e[r]=gd(l),n++;continue}e[r]=xn(o),n++}return e}function ur(i){let e={};if(!i||typeof i!="object")return e;for(let[t,n]of Object.entries(i))or.has(t)||/^[a-z][a-z0-9-]*$/.test(t)&&(n==null||n===""||typeof n=="object"||typeof n=="boolean"||(e[t]=String(n)));return e}function yd(i){let e=[],t="",n=0,s=0,a=0,r=null,o=!1;for(;n<i.length;){let l=i[n],c=i[n+1];if(o){if(l==="*"&&c==="/"){o=!1,n+=2;continue}n++;continue}if(r){if(l==="\\"&&r!=="'"){n+=2;continue}if(l==="\\"&&r==="'"){n+=2;continue}l===r&&(r=null),n++;continue}if(l==="/"&&c==="*"){o=!0,n+=2;continue}if(l==='"'||l==="'"){r=l,n++;continue}if(a===0&&l==="@"&&i.slice(n,n+10).toLowerCase()==="@font-face"&&/[\s{]/.test(i[n+10]||"")){let d=n,u=n+10,h=0,m=null,p=!1,f=!1;for(;u<i.length;){let g=i[u],b=i[u+1];if(p){if(g==="*"&&b==="/"){p=!1,u+=2;continue}u++;continue}if(m){if(g==="\\"){u+=2;continue}g===m&&(m=null),u++;continue}if(g==="/"&&b==="*"){p=!0,u+=2;continue}if(g==='"'||g==="'"){m=g,u++;continue}if(g==="{")h++,f=!0;else if(g==="}"&&(h--,f&&h===0)){u++;break}u++}if(f&&h===0){t+=i.slice(s,d),e.push(i.slice(d,u).trim()),s=u,n=u;continue}}l==="{"?a++:l==="}"&&(a=Math.max(0,a-1)),n++}return t+=i.slice(s),{scoped:t.trim(),fontFaces:e}}function hr(i){let e=/```css([ \t]+[^\r\n]*)?\r?\n([\s\S]*?)```/gi,t=[],n=[],s=[];for(let a of String(i||"").matchAll(e)){let r=(a[1]||"").trim().toLowerCase(),o=(a[2]||"").replace(/^[ \t]*\/\/.*$/gm,"").trim();if(!o)continue;if(t.push({info:r,code:o}),/\bglobal\b/.test(r))s.push(o);else{let{scoped:c,fontFaces:d}=yd(o);d.length>0&&s.push(...d),c&&n.push(c)}}return{scopedBlocks:n,globalBlocks:s,blocks:t}}function pr(i,e){let t=String(e);return vn.has(i)&&typeof e=="string"&&t.includes(" ")&&!t.includes('"')&&!t.includes("'")&&!t.includes(",")&&!t.includes("var(")?`"${t}"`:t}function fr(i,{fallbackId:e="",frontmatter:t,parseYaml:n}={}){let{rawFrontmatter:s,body:a}=lr(i),r=t??(s?n?n(s):dr(s):{})??{},o=r.theme??r.id??e,l=String(o||"").trim().toLowerCase(),c=String(r.title??r.label??(l?l.charAt(0).toUpperCase()+l.slice(1):"")).trim(),d=typeof r.description=="string"?r.description.trim():"",u=Array.isArray(r.fonts)?r.fonts.map(y=>String(y||"").trim()).filter(Boolean):[],h=`:root[data-theme="${l}"],
-[data-theme="${l}"]`,m=typeof r.selector=="string"&&r.selector.trim()?r.selector.trim():h,p=Array.isArray(r["scss-imports"])?r["scss-imports"].map(y=>String(y||"").trim()).filter(Boolean):[],f=ur(r),{scopedBlocks:g,globalBlocks:b}=hr(a);return{id:l,label:c,description:d,selector:m,fonts:u,scssImports:p,meta:r,tokens:f,css:g.join(`
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const obsidian_1 = require("obsidian");
 
-`),globalCss:b.join(`
+const { resolveSettings } = require("./src/constants");
+const {
+  parseFolderList,
+  coveringFolder,
+  addFolder,
+  removeFolder,
+} = require("./src/utils/folders");
 
-`),body:a}}function wd(i,{themeId:e,frontmatter:t,mapSelectors:n}={}){let s=fr(i,{fallbackId:e||"",frontmatter:t}),a=String(e||s.id).trim().toLowerCase();if(!a)return"";let r=`body.stnd-adapter[data-stnd-theme="${a}"]`,o=[],l=Object.entries(s.tokens);if(l.length>0){let c=l.map(([d,u])=>`  --${d}: ${pr(d,u)};`).join(`
-`);o.push(`${r} {
-${c}
-}`)}if(s.css){let c=s.css.trim();if(bd.test(c)){let d=c.replace(/body\.stnd-adapter\[data-stnd-theme=["']?[^"'\]]+["']?\]/g,r).replace(/body\.stnd-color\b/g,r).replace(/:root\[data-theme=["']?[^"'\]]+["']?\]\s*,\s*\[data-theme=["']?[^"'\]]+["']?\]/g,r).replace(/(?::root)?\[data-theme=["']?[^"'\]]+["']?\]/g,r),u=/\.markdown-reading-view\b|\.HyperMD-/.test(d),h=n&&!u?n(d):d;h.trim()&&o.push(h.trim())}else{let d=(n?n(c):c).trim();d&&o.push(`${r} {
-${d}
-}`)}}return s.globalCss&&o.push(s.globalCss.trim()),o.filter(Boolean).join(`
+// ─── Plugin (orchestrator) ─────────────────────────────────────────────────────
+// Loads the core modules (design-system, garden) and the feature modules, then
+// wires the user-facing surfaces — side panel, settings tab, ribbon icons, and
+// commands — delegating the work to the modules that own it. All theming lives in
+// `this.design`; all publish/AI lives in `this.garden`.
 
-`)}var or,bd,gr=A(()=>{"use strict";Sn();or=new Set(["type","theme","id","title","label","description","fonts","selector","scss-imports","aliases","created","modified","tags","publish","visibility","mode","maturity","status","cssclasses","cssClasses","snippet","permalink","order","garden-url","garden-short","last_audited","audit_interval_days","next_audit","audit_priority","position"]);bd=/^(?:body\.stnd-adapter\[data-stnd-theme=["']?[^"'\]]+["']?\]|body\.stnd-color|:root\[data-theme=["']?[^"'\]]+["']?\](?:\s*,\s*\[data-theme=["']?[^"'\]]+["']?\])?|\[data-theme=["']?[^"'\]]+["']?\])\s*\{/});var br={};Je(br,{default:()=>kd,mapWebSelectorsToObsidian:()=>yr});function yr(i){if(!i)return"";let e=i.replace(/var\(--background-primary\)/g,"var(--color-background)").replace(/var\(--text-normal\)/g,"var(--color-foreground)").replace(/var\(--color-primary\)/g,"var(--color-accent)"),t="(^|[\\s,{>+~(:])",n="(?=[\\s,{:>+~),;]|$)";return e=e.replace(new RegExp(`${t}blockquote${n}`,"gm"),"$1:is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote)"),e=e.replace(new RegExp(`${t}pre${n}`,"gm"),"$1:is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre)"),e=e.replace(new RegExp(`${t}code${n}`,"gm"),"$1:is(code, .cm-inline-code)"),e=e.replace(new RegExp(`${t}table${n}`,"gm"),"$1:is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table)"),e=e.replace(new RegExp(`${t}mark${n}`,"gm"),"$1:is(mark, .cm-highlight)"),e=e.replace(new RegExp(`${t}h1${n}`,"gm"),"$1:is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1)"),e=e.replace(new RegExp(`${t}h2${n}`,"gm"),"$1:is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2)"),e=e.replace(new RegExp(`${t}h3${n}`,"gm"),"$1:is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3)"),e=e.replace(new RegExp(`${t}h4${n}`,"gm"),"$1:is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4)"),e=e.replace(new RegExp(`${t}h5${n}`,"gm"),"$1:is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5)"),e=e.replace(new RegExp(`${t}h6${n}`,"gm"),"$1:is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6)"),e=e.replace(new RegExp(`${t}hr${n}`,"gm"),"$1:is(hr, .HyperMD-hr, .reveal hr, .slides hr)"),e=e.replace(new RegExp(`${t}\\.callout-title${n}`,"gm"),"$1:is(.callout-title, .callout-title-inner)"),e}var kd,wr=A(()=>{"use strict";kd=yr});var En=O((pp,kr)=>{"use strict";kr.exports={academic:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=academic] {
-  --color-light-background: #f7f6f4;
-  --color-light-foreground: #292827;
-  --font-text: "Source Serif 4", "Georgia", "Times New Roman", serif;
-  --font-header: "Source Serif 4", "Georgia", "Times New Roman", serif;
-  --font-monospace: "IBM Plex Mono", "Menlo", monospace;
-  --sidenote-width: 18rem;
-  --color-light-accent: #0f5a7d;
-  --color-dark-background: #211f1d;
-  --color-dark-foreground: #e6e2db;
-  --color-dark-accent: #7fb4cc;
-  --optical-ratio: 1.225;
-  --font-header-weight: 600;
-  --font-feature: "onum", "pnum";
-  --prose-width: 30rlh;
-  --ratio: 1.25;
-  --density: 1.68;
-  --reading-width: 40rem;
-  /* \u2500\u2500\u2500 Custom rules for Academic \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1) {
-  margin-inline: auto;
-  text-align: center;
-  text-wrap: balance;
-}
-body.stnd-adapter[data-stnd-theme=academic] {
-  /* Numbered sections \u2014 1. / 1.1 \u2014 the journal convention */
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose {
-  counter-reset: sec;
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2) {
-  counter-increment: sec;
-  counter-reset: subsec;
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2)::before {
-  content: counter(sec) ".\u2002";
-  color: var(--color-accent);
-  font-variant-numeric: lining-nums;
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3) {
-  counter-increment: subsec;
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3)::before {
-  content: counter(sec) "." counter(subsec) "\u2002";
-  color: var(--color-accent);
-  font-variant-numeric: lining-nums;
-}
-body.stnd-adapter[data-stnd-theme=academic] p {
-  text-align: left;
-  text-align-last: left;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  text-wrap: pretty;
-}
-body.stnd-adapter[data-stnd-theme=academic] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  border-left: var(--stroke-width-lg) solid var(--color-accent);
-  padding-block: var(--space-2);
-  margin-block: var(--space-3) var(--space-2);
-  margin-inline: var(--space);
-  font-size: var(--scale);
-  font-family: var(--font-serif);
-}
-body.stnd-adapter[data-stnd-theme=academic] {
-  /* The abstract: an opening :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) reads as the epigraph/abstract */
-}
-body.stnd-adapter[data-stnd-theme=academic] .prose > :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote):first-of-type {
-  border: 0;
-  font-style: italic;
-  font-size: var(--scale-d2);
-  padding-inline: var(--space-4);
-}
-body.stnd-adapter[data-stnd-theme=academic] {
-  /* Sidenote voice for asides */
-}
-body.stnd-adapter[data-stnd-theme=academic] aside {
-  font-size: var(--scale-d2);
-  line-height: 1.4;
-  border-left: 2px solid var(--color-accent);
-  background: none;
-}
-body.stnd-adapter[data-stnd-theme=academic] {
-  /* Footnote references in accent, lining figures */
-}
-body.stnd-adapter[data-stnd-theme=academic] sup {
-  color: var(--color-accent);
-  font-variant-numeric: lining-nums;
-}
-body.stnd-adapter[data-stnd-theme=academic] figcaption {
-  font-size: var(--scale-d3);
-  text-align: center;
-  font-style: italic;
-}
-body.stnd-adapter[data-stnd-theme=academic] {
-  /* Tables read as data, captions above per journal style */
-}
-body.stnd-adapter[data-stnd-theme=academic] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table) {
-  font-variant-numeric: lining-nums tabular-nums;
-}`,book:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=book] {
-  --color-light-background: #fefdf9;
-  --color-light-foreground: #282726;
-  --color-dark-background: oklch(19.28% 0.0101 70.89);
-  --color-dark-foreground: oklch(80% 0.0227 74.79);
-  --color-light-red: #a12314;
-  --color-light-orange: #c86a3d;
-  --color-light-yellow: #c2a84a;
-  --color-light-green: #5e9d80;
-  --color-light-cyan: #6ba4b6;
-  --color-light-blue: #3b6d90;
-  --color-light-purple: #7a6c91;
-  --color-light-pink: #b97aa0;
-  --color-dark-red: #d95547;
-  --color-dark-orange: #b35f37;
-  --color-dark-yellow: #e0c168;
-  --color-dark-green: #7eb79c;
-  --color-dark-cyan: #84c3d6;
-  --color-dark-blue: #5a86a5;
-  --color-dark-purple: #a58fc0;
-  --color-dark-pink: #e6a3d1;
-  --color-light-accent: var(--color-red);
-  --color-dark-accent: var(--color-red);
-  --color-light-link: var(--color-red);
-  --color-dark-link: var(--color-red);
-  --ratio: 1.2;
-  --density: 2;
-  --prose-width: 38rem;
-  --font-text: "Source Serif 4", "Newsreader", Georgia, serif;
-  --font-weight: 450;
-  --font-feature: "liga", "onum", "kern";
-  --font-interface: "Source Serif 4", serif;
-  --font-monospace: "IBM Plex Mono", monospace;
-  --font-monospace-feature: "onum" off;
-  --font-header: "Newsreader", "Source Serif 4", Georgia, serif;
-  --font-header-feature: "liga", "onum", "kern";
-  --font-header-weight: 400;
-  --color-light-bold: var(--color-red);
-  --bold-weight: 550;
-  --callout-default: var(--color-base-30);
-  /* \u2500\u2500\u2500 Custom rules for Book \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-  /* Light Mode Accent Colors */
-  /* like aged brick or red clay */
-  /* terra cotta */
-  /* mustard parchment */
-  /* sage green */
-  /* antique blue-grey */
-  /* faded denim */
-  /* dusk lavender */
-  /* soft mauve rose */
-  /* Dark Mode Accent Colors */
-  /* warm ember glow */
-  /* baked clay at dusk */
-  /* candlelight gold */
-  /* moonlit sage */
-  /* cool teal mist */
-  /* twilight lake */
-  /* smoky lilac */
-  /* fading rose light */
-}
-body.stnd-adapter[data-stnd-theme=book] p {
-  text-align: justify;
-  text-align-last: left;
-  /* Don't justify the last line */
-  /* Enable hyphenation */
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  -ms-hyphens: auto;
-  /* Improve word spacing */
-  word-spacing: -0.05em;
-  text-box-edge: cap ex;
-}
-body.stnd-adapter[data-stnd-theme=book] {
-  /*
-  p:not(:has(img)) + p {
-    text-indent: var(--space);
+class StandardPlugin extends obsidian_1.Plugin {
+  constructor() {
+    super(...arguments);
+    this.features = [];
   }
 
-  p + p {
-    margin-block-start: var(--space-d2);
+  async onload() {
+    const start = performance.now();
+    document.body.classList.add("stnd");
+
+    // The brand mark and its state variants — registered first: the ribbon,
+    // the panel and the status icon all name them.
+    require("./src/brand.js").registerBrandIcons(obsidian_1.addIcon);
+
+    // Sync Obsidian's theme class to standard's data-theme attribute
+    const syncTheme = () => {
+      const isDark = document.body.classList.contains("theme-dark");
+      const next = isDark ? "dark" : "light";
+      if (document.body.getAttribute("data-theme") !== next) {
+        document.body.setAttribute("data-theme", next);
+      }
+    };
+    syncTheme();
+    this.registerEvent(this.app.workspace.on("css-change", syncTheme));
+
+    // ─── Phase 1: Minimal Data Load ──────────────────────────────────────────
+    // loadData() is the primary bottleneck if data.json is large.
+    await this.loadSettings();
+
+    // ─── Phase 2: Critical Visual Path ───────────────────────────────────────
+    // Only load what's needed for the immediate theme and CSS injection.
+    const {
+      DesignSystemFeature,
+    } = require("./src/features/design-system/index.js");
+
+    if (this.settings.enableDesignSystem) {
+      this.design = new DesignSystemFeature(this.app, this);
+      this.features.push(this.design);
+
+      const { SlidesFeature } = require("./src/features/slides/index.js");
+      this.slides = new SlidesFeature(this.app, this);
+      this.features.push(this.slides);
+    }
+
+    // Load visual features in parallel
+    await Promise.all(this.features.map(f => f.load()));
+
+    // Inject the last session's visual state (classes, theme, tokens)
+    // synchronously so the UI is themed before the first render.
+    if (this.design) {
+      this.design.applyStartupSnapshotSynchronously();
+    }
+
+    // ─── Phase 3: Deferred Registration ──────────────────────────────────────
+    // Everything else (functional features, icons, commands) is deferred to
+    // onLayoutReady. This unblocks the Obsidian loader almost immediately.
+    this.app.workspace.onLayoutReady(() => {
+      this.loadRemainingFeatures(start);
+    });
   }
 
-  :is(:is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2), :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3)) + p::first-letter {
-    --drop-cap-size: 3.25;
-    float: inline-start;
-    line-height: 1;
-    margin-block-start: 0.05lh;
-    margin-inline-end: 0.05lh;
-    font-size: calc((var(--font-size) * var(--drop-cap-size)) + var(--leading));
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
-    font-family: "Fern";
-    font-weight: 200;
+  async loadRemainingFeatures(startTime) {
+    // Lazy-require functional features
+    const { GardenFeature } = require("./src/features/garden/index.js");
+    const {
+      PublishStatusFeature,
+    } = require("./src/features/publish-status/index.js");
+    const {
+      SyntaxPreviewFeature,
+    } = require("./src/features/syntax-preview/index.js");
+    const {
+      MyceliumFeature,
+    } = require("./src/features/mycelium/index.js");
+    const {
+      OnlineFollowUpFeature,
+    } = require("./src/features/online-follow-up/index.js");
+    const {
+      FeedFeature,
+    } = require("./src/features/feed/index.js");
 
-    display: flex;
-    align-self: flex-start;
+    this.garden = new GardenFeature(this.app, this);
+    this.features.push(this.garden);
+
+    // Account linking: the /connect/obsidian web page hands the API key back via
+    // obsidian://standard-connect?key=…&username=…&state=… (see Garden.startConnect).
+    this.registerObsidianProtocolHandler("standard-connect", (params) => {
+      this.garden.handleConnectCallback(params);
+    });
+
+    const functionalInstances = [];
+    this.publishStatus = new PublishStatusFeature(this.app, this);
+    functionalInstances.push(this.publishStatus);
+    functionalInstances.push(new FeedFeature(this.app, this));
+    // A note that leaves the vault (deleted, moved out, switched off) is offered
+    // for removal from the garden too.
+    this.onlineFollowUp = new OnlineFollowUpFeature(this.app, this);
+    functionalInstances.push(this.onlineFollowUp);
+    if (this.settings.enableSyntaxPreview) {
+      this.syntaxPreview = new SyntaxPreviewFeature(this.app, this);
+      functionalInstances.push(this.syntaxPreview);
+    }
+
+    // Mycelium is always loaded: with ghost links and the compost footer off
+    // (the default) it does no work, and without it their switches do nothing.
+    this.mycelium = new MyceliumFeature(this.app, this);
+    functionalInstances.push(this.mycelium);
+
+    this.features.push(...functionalInstances);
+
+    // Load functional features in parallel
+    await Promise.all(
+      functionalInstances.map((f) => (f.load ? f.load() : Promise.resolve())),
+    );
+
+    // Register side panel view
+    const {
+      StandardGardenView,
+      STND_PANEL_VIEW,
+    } = require("./src/features/panel/index.js");
+    this.registerView(
+      STND_PANEL_VIEW,
+      (leaf) => {
+        const view = new StandardGardenView(leaf, this);
+        this.panel = view;
+        return view;
+      },
+    );
+
+    // Add settings tab
+    const { StandardSettingTab } = require("./src/features/settings/index.js");
+    this.settingTab = new StandardSettingTab(this.app, this);
+    this.addSettingTab(this.settingTab);
+
+    // ─── Ribbon icon ─────────────────────────────────────────────────────────
+    this.addRibbonIcon("stnd-garden", "Standard Garden Panel", () => {
+      this.activatePanel();
+    });
+
+    // Reveal Garden panel only once upon initial installation
+    if (this.isFirstInstall && !this.settings.panelOpenedOnInstall) {
+      this.activatePanel();
+      this.settings.panelOpenedOnInstall = true;
+      await this.saveSettings();
+    }
+
+    // ─── Commands ────────────────────────────────────────────────────────────
+    const { STND_PANEL_VIEW: PANEL_ID } = require("./src/features/panel/index.js");
+
+    // Right-click a folder → add/remove it from the Garden-wide ignore list.
+    this.registerEvent(
+      this.app.workspace.on("file-menu", (menu, file) => {
+        if (!(file instanceof obsidian_1.TFolder) || file.isRoot()) return;
+        const cover = coveringFolder(file.path, parseFolderList(this.settings.excludedFolders));
+        const own = cover && cover.toLowerCase() === file.path.toLowerCase();
+        if (cover && !own) return; // already covered by an ignored parent folder
+        menu.addSeparator();
+        menu.addItem((item) =>
+          item
+            .setTitle(own ? "Garden: stop ignoring this folder" : "Garden: ignore this folder")
+            .setIcon(own ? "eye" : "eye-off")
+            .onClick(async () => {
+              this.settings.excludedFolders = own
+                ? removeFolder(this.settings.excludedFolders, file.path)
+                : addFolder(this.settings.excludedFolders, file.path);
+              await this.saveSettings();
+              this.publishStatus?.refreshAll?.();
+              window.stndRefreshMycelium?.(null, true);
+              new obsidian_1.Notice(
+                own
+                  ? `Garden: "${file.path}" is no longer ignored.`
+                  : `Garden: "${file.path}" is now ignored.`,
+              );
+            }),
+        );
+      }),
+    );
+
+    // 1. Navigation & Views
+    this.addCommand({
+      id: "open-stnd-panel",
+      name: "Open Garden panel",
+      callback: () => this.activatePanel(PANEL_ID),
+    });
+    this.addCommand({
+      id: "open-settings",
+      name: "Open settings",
+      callback: () => {
+        if (this.app.setting) {
+          this.app.setting.open();
+          this.app.setting.openTabById(this.manifest.id);
+        }
+      },
+    });
+
+    this.addCommand({
+      id: "paste-connect-code",
+      name: "Paste connection code",
+      callback: () => this.garden.promptConnectCode(),
+    });
+
+    // 2. Note Publishing & URLs
+    this.addCommand({
+      id: "publish-current-note",
+      name: "Plant seed (Publish current note)",
+      callback: () => this.garden.publishCurrentNote(),
+    });
+    this.addCommand({
+      id: "unpublish-current-note",
+      name: "Uproot seed (Remove from garden)",
+      callback: () => this.garden.unpublishCurrentNote(),
+    });
+    this.addCommand({
+      id: "view-live-version",
+      name: "View live version",
+      callback: () => this.garden.viewLiveVersion(),
+    });
+    this.addCommand({
+      id: "copy-live-url",
+      name: "Copy live URL to clipboard",
+      callback: () => this.garden.copyLiveUrl(),
+    });
+    this.addCommand({
+      id: "copy-short-url",
+      name: "Copy short URL (garden-short) to clipboard",
+      callback: () => this.garden.copyShortUrl(),
+    });
+    this.addCommand({
+      id: "share-current-note",
+      name: "Share note (Open share dialog)",
+      callback: () => this.garden.shareCurrentNote(),
+    });
+    this.addCommand({
+      id: "check-note-status",
+      name: "Check garden publication status",
+      callback: async () => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file || file.extension !== "md") {
+          new obsidian_1.Notice("Standard: Open a Markdown note.");
+          return;
+        }
+        new obsidian_1.Notice("Standard: Checking online status...");
+        const res = await this.garden.checkNoteStatus(file);
+        if (res.status === "synced") {
+          new obsidian_1.Notice(`Standard: "${file.basename}" is up to date online.`);
+        } else if (res.status === "outdated") {
+          new obsidian_1.Notice(`Standard: A newer version of "${file.basename}" exists online.`);
+        } else if (res.status === "changed") {
+          new obsidian_1.Notice(`Standard: "${file.basename}" has local changes that are not published.`);
+        } else if (res.status === "unpublished") {
+          new obsidian_1.Notice(`Standard: "${file.basename}" is not published online yet.`);
+        } else {
+          new obsidian_1.Notice(`Standard: Could not check the status of "${file.basename}".`);
+        }
+      },
+    });
+
+    // 3. Visibility
+    this.addCommand({
+      id: "set-visibility-public",
+      name: "Set visibility: Public",
+      callback: () => this.garden.setNoteVisibility("public"),
+    });
+    this.addCommand({
+      id: "set-visibility-unlisted",
+      name: "Set visibility: Unlisted",
+      callback: () => this.garden.setNoteVisibility("unlisted"),
+    });
+    this.addCommand({
+      id: "set-visibility-private",
+      name: "Set visibility: Private",
+      callback: () => this.garden.setNoteVisibility("private"),
+    });
+    this.addCommand({
+      id: "cycle-visibility",
+      name: "Cycle visibility (Public / Unlisted / Private)",
+      callback: () => this.garden.cycleNoteVisibility(),
+    });
+
+    // 4. Synchronization & Vault Maintenance
+    this.addCommand({
+      id: "sync-all-published",
+      name: "Tend the garden (Sync all notes)",
+      callback: () => this.garden.syncAllPublished(),
+    });
+    this.addCommand({
+      id: "download-new-notes",
+      name: "Harvest seeds (Download new notes from garden)",
+      callback: () => this.garden.downloadNewOnlineNotes(),
+    });
+    this.addCommand({
+      id: "clean-unpublished-notes",
+      name: "Prune garden (Clean up unpublished notes)",
+      callback: () => this.garden.cleanUnpublishedNotes(),
+    });
+
+    // 5. Hyphe AI
+    this.addCommand({
+      id: "ask-garden-ai",
+      name: "Ask Hyphe",
+      callback: () => this.garden.askGardenAI(),
+    });
+
+    // 6. Design System & Typography
+    this.addCommand({
+      id: "set-note-theme",
+      name: "Set note theme",
+      callback: () => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file || file.extension !== "md") {
+          new obsidian_1.Notice("Standard: Open a Markdown note to set its theme.");
+          return;
+        }
+        const { ThemeSuggestModal } = require("./src/features/design-system/modals/theme-modal.js");
+        new ThemeSuggestModal(this.app, this, file).open();
+      },
+    });
+    this.addCommand({
+      id: "clear-theme-cache",
+      name: "Clear theme & font cache (Force reload)",
+      callback: async () => {
+        if (this.design?.clearCachesAndRebuild) {
+          await this.design.clearCachesAndRebuild();
+          new obsidian_1.Notice("Standard: Theme and font caches cleared");
+        }
+      },
+    });
+    this.addCommand({
+      id: "reset-note-tokens",
+      name: "Reset note styling (Clear design tokens)",
+      callback: async () => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file || file.extension !== "md") {
+          new obsidian_1.Notice("Standard: Open a Markdown note.");
+          return;
+        }
+        const { KNOWN_TOKENS } = require("./src/constants");
+        let removed = 0;
+        await this.app.fileManager.processFrontMatter(file, (fm) => {
+          for (const key of Object.keys(fm)) {
+            if (
+              !key.startsWith("garden-") &&
+              !key.startsWith("garden_") &&
+              (KNOWN_TOKENS.has(key) ||
+                key.startsWith("stnd-") ||
+                key.startsWith("stnd_"))
+            ) {
+              delete fm[key];
+              removed++;
+            }
+          }
+        });
+        new obsidian_1.Notice(
+          removed > 0
+            ? `Standard: ${removed} design token(s) cleared.`
+            : "Standard: No custom tokens on this note.",
+        );
+      },
+    });
+
+
+    const end = performance.now();
+    console.log(
+      `[Standard] Fully loaded in ${Math.round(end - startTime)}ms (Visuals ready at ~150ms)`,
+    );
   }
-   */
-}
-body.stnd-adapter[data-stnd-theme=book] .prose {
-  margin-left: 10vw;
-  transition: margin-left var(--transition);
-}
-body.stnd-adapter[data-stnd-theme=book] .prose {
-  display: block;
-}
-body.stnd-adapter[data-stnd-theme=book] .prose > * {
-  max-width: var(--prose-width);
-  margin-inline: 0;
-}
-body.stnd-adapter[data-stnd-theme=book] .token {
-  color: var(--color-subtle) !important;
-}
-body.stnd-adapter[data-stnd-theme=book] a:hover {
-  color: var(--color-foreground);
-}
-body.stnd-adapter[data-stnd-theme=book] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  font-family: "Fern";
-  font-weight: 450;
-  letter-spacing: -0.01em;
-  color: var(--color-muted);
-  border-left: var(--stroke-width-lg) solid var(--color-accent);
-  padding: var(--space-2) var(--space);
-  margin-inline: var(--space-2) !important;
-  font-size: var(--scale);
-}
-body.stnd-adapter[data-stnd-theme=book] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) {
-  padding: var(--trim) var(--leading);
-  border: 0;
-  border-left: 1px solid var(--color-subtle);
-  background: transparent;
-  color: var(--color-muted);
-}
-body.stnd-adapter[data-stnd-theme=book] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) .copy-button {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-body.stnd-adapter[data-stnd-theme=book] :is(hr, .HyperMD-hr, .reveal hr, .slides hr),
-body.stnd-adapter[data-stnd-theme=book] :is(hr, .HyperMD-hr, .reveal hr, .slides hr):not(:first-child) {
-  font-size: var(--scale);
-  line-height: var(--space);
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-body.stnd-adapter[data-stnd-theme=book] :is(hr, .HyperMD-hr, .reveal hr, .slides hr)::after {
-  content: "\u2619\u2015\u2767";
-  text-align: center;
-  display: block;
-  font-family: "Graveur";
-  position: relative;
-  top: var(--space);
-  color: var(--color-border);
-}
-body.stnd-adapter[data-stnd-theme=book] aside.note {
-  display: inline;
-  position: relative;
-  top: calc(var(--space) * -1);
-  left: calc(var(--space) + var(--prose-width));
-  margin-top: calc(var(--space) * -1);
-  margin-bottom: calc(var(--space) * -2);
-  font-size: var(--scale-d2);
-  color: var(--color-muted);
-  line-height: var(--line-height-compact);
-  max-width: 33%;
-  border-left: var(--border);
-  padding-left: var(--leading);
-  padding-block: var(--leading);
-}
-body.stnd-adapter[data-stnd-theme=book] .prose > :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1):first-child {
-  text-align: left;
-  grid-column: feature;
-  margin-block-end: var(--space-6);
-  font-size: calc(var(--font-size) * pow(var(--optical-ratio), 3));
-}
-body.stnd-adapter[data-stnd-theme=book] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1) {
-  text-align: left;
-  letter-spacing: 0.15em;
-  /* /*text-transform: uppercase;* */
-  font-feature-settings: "liga", "onum", "kern", "smcp";
-}
-@media (max-width: 768px) {
-  body.stnd-adapter[data-stnd-theme=book] p {
-    text-align: left;
+
+  async onunload() {
+    document.body.classList.remove("stnd");
+    document.body.removeAttribute("data-theme");
+    for (const feature of [...this.features].reverse()) {
+      try {
+        if (typeof feature.unload === "function") {
+          await feature.unload();
+        }
+      } catch (e) {
+        console.error("[Standard] Error unloading feature:", e);
+      }
+    }
+    this.features = [];
   }
-}
-@media (min-width: 1200px) {
-  body.stnd-adapter[data-stnd-theme=book] .prose {
-    margin-left: 15vw;
+
+  async activatePanel(viewId) {
+    const { STND_PANEL_VIEW } = require("./src/features/panel/index.js");
+    const id = viewId || STND_PANEL_VIEW;
+    const existing = this.app.workspace.getLeavesOfType(id);
+    if (existing.length) {
+      this.app.workspace.revealLeaf(existing[0]);
+      return;
+    }
+    const leaf = this.app.workspace.getRightLeaf(false);
+    await leaf.setViewState({ type: id, active: true });
+    this.app.workspace.revealLeaf(leaf);
   }
-}
-@media (max-width: 1000px) {
-  body.stnd-adapter[data-stnd-theme=book] .prose {
-    margin-left: 0;
-    max-width: 100%;
-    display: grid;
+
+  // The design system and the editor suggestions are opt-in, so on a fresh install
+  // neither exists yet when the person switches one on. Build it then, instead of
+  // making them restart Obsidian (and instead of calling a feature that is not there).
+  async ensureDesign() {
+    if (this.design) return this.design;
+    const { DesignSystemFeature } = require("./src/features/design-system/index.js");
+    this.design = new DesignSystemFeature(this.app, this);
+    this.features.push(this.design);
+    if (!this.slides) {
+      const { SlidesFeature } = require("./src/features/slides/index.js");
+      this.slides = new SlidesFeature(this.app, this);
+      this.features.push(this.slides);
+      await this.slides.load();
+    }
+    await this.design.load();
+    return this.design;
   }
-  body.stnd-adapter[data-stnd-theme=book] aside.note {
-    display: block;
-    position: relative;
-    top: 0;
-    left: 0;
-    margin-block: var(--space);
-    border: 0;
-    background: transparent;
-    border-left: 1px solid var(--color-subtle);
+
+  async ensureSyntaxPreview() {
+    if (this.syntaxPreview) return this.syntaxPreview;
+    const { SyntaxPreviewFeature } = require("./src/features/syntax-preview/index.js");
+    this.syntaxPreview = new SyntaxPreviewFeature(this.app, this);
+    this.features.push(this.syntaxPreview);
+    await this.syntaxPreview.load();
+    return this.syntaxPreview;
   }
-}`,calm:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=calm] {
-  --color-light-background: #eeebe5;
-  --color-light-foreground: #4a4743;
-  --color-dark-background: #1e1d1b;
-  --color-dark-foreground: #cdcac4;
-  --color-light-accent: #6f8c7e;
-  --color-light-border: transparent;
-  --color-light-subtle: color-mix(in srgb, var(--color-foreground) 4%, transparent);
-  --font-text: "Quicksand", sans-serif;
-  --font-header: "Quicksand", sans-serif;
-  --font-header-weight: 600;
-  --optical-ratio: 1.333;
-  --radius-base: 16px;
-  --radius-md: 24px;
-  --radius-lg: 32px;
-  --ratio: 1.25;
-  --density: 1.5;
-  --reading-width: 40rem;
-  /* \u2500\u2500\u2500 Custom rules for Calme (Anti-Surcharge) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-  /* Soft, earthy, desaturated pastel tokens to reduce visual fatigue */
-  /* Soft taupe/sand */
-  /* Warm, low-contrast dark gray */
-  /* Soft warm dark */
-  /* Muted light gray */
-  /* Desaturated sage green */
-  /* Remove harsh lines */
-  /* Soft, rounded typography */
-  /* Avoid aggressive boldness */
-  /* Softer scale increment limit */
-  /* Override structural tokens */
-  /* Universal overstimulation reducers */
-}
-body.stnd-adapter[data-stnd-theme=calm] * {
-  /* Globally soften transitions and shadows */
-  box-shadow: none !important;
-  transition-duration: 0.8s !important;
-  /* Make what little animation exists feel relaxed, or just slow it */
-}
-body.stnd-adapter[data-stnd-theme=calm] button,
-body.stnd-adapter[data-stnd-theme=calm] .module-card,
-body.stnd-adapter[data-stnd-theme=calm] a {
-  /* No sharp borders, rely purely on soft surface backgrounds */
-  border: none !important;
-}
-body.stnd-adapter[data-stnd-theme=calm] {
-  /* Specific softening for cards */
-}
-body.stnd-adapter[data-stnd-theme=calm] .module-card {
-  background: var(--color-subtle) !important;
-}`,contrast:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=contrast] {
-  --color-light-background: #ffffff;
-  --color-light-foreground: #000000;
-  --color-dark-background: #000000;
-  --color-dark-foreground: #ffffff;
-  --color-light-accent: #0050ff;
-  --color-dark-accent: #ffff00;
-  --color-light-border: var(--color-foreground);
-  --font-text: "Atkinson Hyperlegible Next", "Inter", sans-serif;
-  --font-header: "Inter", sans-serif;
-  --font-weight: 500;
-  --font-header-weight: 800;
-  --font-header-letter-spacing: 0.02em;
-  --color-light-muted: var(--color-foreground);
-  --color-light-subtle: var(--color-foreground);
-  --ratio: 1.333;
-  --density: 1.45;
-  /* \u2500\u2500\u2500 Custom rules for Contraste \xC9lev\xE9 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-  /* High contrast strictly limits grayscales and relies on #000 and #fff */
-  /* Use bright, pure colors for accents for maximum visibility */
-  /* Bright Blue */
-  /* Pure Yellow */
-  /* Borders match text! */
-  /* Highly legible font pairings */
-  /* Slightly thicker base weight */
-  /* Max boldness */
-  /* High contrast elements must have distinct outlines */
-}
-body.stnd-adapter[data-stnd-theme=contrast] :focus-visible {
-  outline: calc(var(--stroke-width) * 4) solid var(--color-accent);
-  outline-offset: calc(var(--stroke-width) * 4);
-  border-radius: calc(var(--stroke-width) * 4);
-}
-body.stnd-adapter[data-stnd-theme=contrast] button,
-body.stnd-adapter[data-stnd-theme=contrast] input,
-body.stnd-adapter[data-stnd-theme=contrast] select,
-body.stnd-adapter[data-stnd-theme=contrast] textarea,
-body.stnd-adapter[data-stnd-theme=contrast] .module-card,
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) {
-  border: var(--stroke-width) solid var(--color-foreground) !important;
-  border-radius: var(--radius);
-}
-body.stnd-adapter[data-stnd-theme=contrast] {
-  /* Text elements get stronger treatment */
-}
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5),
-body.stnd-adapter[data-stnd-theme=contrast] :is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6) {
-  text-decoration-thickness: calc(var(--stroke-width) * 3);
-  text-underline-offset: calc(var(--stroke-width) * 3);
-}
-body.stnd-adapter[data-stnd-theme=contrast] img {
-  filter: contrast(1.2);
-  /* Slightly increase image contrast */
-}
-body.stnd-adapter[data-stnd-theme=contrast] a {
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  font-weight: 700;
-}
-body.stnd-adapter[data-stnd-theme=contrast] {
-  /* Ensure text over accent background is readable (like buttons) */
-}
-body.stnd-adapter[data-stnd-theme=contrast] .action-button,
-body.stnd-adapter[data-stnd-theme=contrast] button:not(.ghost, .outline, .link, .icon, .accent, .destructive),
-body.stnd-adapter[data-stnd-theme=contrast] a.btn:not(.ghost, .outline, .link, .icon, .accent, .destructive) {
-  background: var(--color-accent);
-  color: var(--color-background);
-  border: calc(var(--stroke-width) * 4) solid var(--color-background) !important;
-  box-shadow: 0 0 0 calc(var(--stroke-width) * 4) var(--color-accent);
-}`,documentation:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=documentation] {
-  --color-light-background: hsla(50, 25%, 96%, 1);
-  --color-light-foreground: hsl(220, 13%, 34%);
-  --color-light-accent: hsl(220, 92%, 42%);
-  --color-light-border: color-mix(in srgb, var(--color-accent) 15%, transparent);
-  --color-light-subtle: hsl(220, 13%, 50%);
-  --color-light-muted: hsl(220, 13%, 70%);
-  --color-light-link: hsl(220, 92%, 42%);
-  --color-dark-background: hsl(220, 13%, 7.5%);
-  --color-dark-foreground: hsl(220, 14%, 70%);
-  --color-dark-accent: hsl(220, 92%, 80%);
-  --color-dark-border: hsl(220, 13%, 20%);
-  --color-dark-subtle: hsl(220, 14%, 50%);
-  --color-dark-muted: hsl(220, 13%, 30%);
-  --color-dark-link: hsl(220, 93%, 75%);
-  --color-code: color-mix(in srgb, var(--color-foreground) 70%, var(--color-orange) 30%);
-  --font-text: "iA Writer Quattro", system-ui, sans-serif;
-  --font-interface: "iA Writer Quattro", system-ui, sans-serif;
-  --font-header: "IBM Plex Serif", Georgia, serif;
-  --font-weight-header: 500;
-  --font-monospace: "IBM Plex Mono", "iA Writer Mono", Menlo, monospace;
-  --prose-width: 43rem;
-  --optical-ratio: 1.25;
-  --ratio: 1.25;
-  --density: 1.5;
-  --color-light-shadow-base: color-mix(in srgb, var(--color-accent) 1%, transparent);
-  --shadow-glow: 0 4px var(--leading) oklch(from var(--color-shadow) l c h / 0.05);
-  --rhythm-block-scale: 3;
-}
-body.stnd-adapter[data-stnd-theme=documentation].theme-dark .stnd-code-block, body.stnd-adapter[data-stnd-theme=documentation][data-color-mode=dark] .stnd-code-block {
-  background: var(--color-surface-raised);
-}
-@media (prefers-color-scheme: dark) {
-  body.stnd-adapter[data-stnd-theme=documentation]:not([data-color-mode=light]) .stnd-code-block {
-    background: var(--color-surface-raised);
+
+  updateRibbonIconsVisibility() {
+    // No-op depuis le nettoyage des icônes du ruban
   }
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Headings \u2014 IBM Plex Serif, blue page title, ruled sections \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1) {
-  color: var(--color-accent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2) {
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] .prose > .stnd-code-block {
-  grid-column: wide;
-  margin-inline: 0;
-  box-shadow: var(--shadow);
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Links \u2014 accent with translucent underline \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] a:not(.btn) {
-  color: var(--color-link, var(--color-accent));
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
-  text-underline-offset: 3px;
-}
-body.stnd-adapter[data-stnd-theme=documentation] a:not(.btn):hover {
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Inline :is(code, .cm-inline-code) \u2014 blue-tinted chip, warm ink \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] :not(:is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre)) > :is(code, .cm-inline-code) {
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  color: var(--color-code);
-  border-radius: 4px;
-  padding: 0.1em 0.35em;
-  font-size: 0.875em;
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Keybinding chips \u2014 flat, bordered, no raised effect \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] kbd {
-  background: var(--color-surface-overlay);
-  background-image: none;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  box-shadow: none;
-  padding: 0.1em 0.4em;
-  font-size: 0.8em;
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Tables \u2014 tinted header, hairline borders, zebra rows \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table) th {
-  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table) th,
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table) td {
-  border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table) tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--color-foreground) 4%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Blockquotes \u2014 boxed cyan-tinted note, Zed style \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  background: color-mix(in srgb, var(--color-cyan) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-cyan) 30%, transparent);
-  border-radius: var(--radius);
-  padding: var(--space);
-  color: var(--color-foreground);
-}
-body.stnd-adapter[data-stnd-theme=documentation] {
-  /* \u2500\u2500 Rules \u2014 the faint blue divider \u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=documentation] :is(hr, .HyperMD-hr, .reveal hr, .slides hr) {
-  border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--color-accent) 10%, transparent);
-  background: transparent;
-}
-body.stnd-adapter[data-stnd-theme=documentation] .doc-card {
-  margin-top: 0px !important;
-}`,dyslexia:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=dyslexia] {
-  --color-light-background: #fdfaf6;
-  --color-light-foreground: #2b2b2b;
-  --color-dark-background: #242526;
-  --color-dark-foreground: #e4e2de;
-  --color-light-accent: #1f6690;
-  --font-text: "Atkinson Hyperlegible Next", sans-serif;
-  --font-header: "Atkinson Hyperlegible Next", sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono", monospace;
-  --font-header-letter-spacing: 0.03em;
-  --ratio: 1.25;
-  --density: 1.6;
-  --reading-width: 38rem;
-  /* \u2500\u2500\u2500 Custom rules for Dyslexie \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-  /* Reduce visual stress: Never pure white or pure black */
-  /* Warm off-white/cream */
-  /* Dark charcoal instead of black */
-  /* Soft dark */
-  /* Soft light */
-  /* Accessible, calm blue */
-  /* Dedicated highly-legible fonts */
-  /* Typographic tweaks for Dyslexia */
-  /* Increased spacing to prevent letters/sentences from crowding */
-  /* Higher leading for better tracking */
-  /* Ratios */
-  /* Mixins or utilities can use these to force better reading patterns */
-}
-body.stnd-adapter[data-stnd-theme=dyslexia] p,
-body.stnd-adapter[data-stnd-theme=dyslexia] li,
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  letter-spacing: 0.02em;
-  word-spacing: 0.05em;
-  text-align: left;
-  /* Never justify text for dyslexia */
-}
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1),
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2),
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3),
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4),
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5),
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6) {
-  margin-block-start: var(--space-6);
-  margin-block-end: var(--space-4);
-  letter-spacing: 0.05em;
-}
-body.stnd-adapter[data-stnd-theme=dyslexia] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  border-left: 4px solid var(--color-accent);
-  padding-inline-start: var(--space-3);
-  background: color-mix(in srgb, var(--color-accent) 5%, transparent);
-  padding-block: var(--space-2);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-body.stnd-adapter[data-stnd-theme=dyslexia] {
-  /* Make links very explicit, not just a subtle color change */
-}
-body.stnd-adapter[data-stnd-theme=dyslexia] a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  font-weight: 600;
-}`,editorial:`body.stnd-adapter[data-stnd-theme=editorial] {
-  --color-light-foreground: #292827;
-  --color-light-background: #f7f6f4;
-  --color-light-accent: #1f4f82;
-  --shadow: none;
-  --color-dark-background: #292827;
-  --color-dark-foreground: #f7f6f4;
-  --color-dark-accent: #8fb4ff;
-  --font-text: "Literata", "Georgia", serif;
-  --font-header: "Fraunces", "Georgia", serif;
-  --font-weight-header: 400;
-  --font-display: "Fraunces", "Georgia", serif;
-  --font-interface: "Instrument Sans";
-  --radius: var(--radius-sm);
-  --mobile-line-height: 1.2;
-  --gap-nl: var(--leading);
-  --color-light-muted: color-mix( in srgb, var(--color-foreground) 75%, var(--color-background) );
-  --ratio: 1.25;
-  --density: 1.55;
-  --reading-width: 38rem;
-}
-body.stnd-adapter[data-stnd-theme=editorial] :is(.callout-title, .callout-title-inner),
-body.stnd-adapter[data-stnd-theme=editorial] > summary {
-  padding: 0 var(--space-d2);
-}`,eink:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=eink] {
-  --color-light-background: #ffffff;
-  --color-light-foreground: #000000;
-  --color-dark-background: #ffffff;
-  --color-dark-foreground: #000000;
-  --color-background: #ffffff;
-  --color-foreground: #000000;
-  --color-accent: #000000;
-  --color-link: #000000;
-  --color-header: #000000;
-  --color-muted: #000000;
-  --color-subtle: #000000;
-  --color-border: #000000;
-  --color-surface: #ffffff;
-  --shadow: none;
-  --filter-blur: none;
-  --border: var(--stroke-width) solid black;
-  /* Force absolute contrast \u2014 beats forced-scheme overrides (.theme-dark / [data-color-mode]) */
-  --color-background: white !important;
-  --color-foreground: black !important;
-  --color-accent: black !important;
-  --color-link: black !important;
-  --color-header: black !important;
-  --color-muted: black !important;
-  --color-subtle: black !important;
-  --color-border: black !important;
-  --color-surface: white !important;
-  --shadow: none !important;
-  --filter-blur: none !important;
-  --border: var(--stroke-width) solid black !important;
-  /* Kill all motion - animations cause ghosting */
-}
-body.stnd-adapter[data-stnd-theme=eink] *,
-body.stnd-adapter[data-stnd-theme=eink] *::before,
-body.stnd-adapter[data-stnd-theme=eink] *::after {
-  transition: none !important;
-  animation: none !important;
-  scroll-behavior: auto !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Replace Shadows with Borders (shadows look like dirty smudges on e-ink) */
-}
-body.stnd-adapter[data-stnd-theme=eink] .card,
-body.stnd-adapter[data-stnd-theme=eink] .button,
-body.stnd-adapter[data-stnd-theme=eink] button,
-body.stnd-adapter[data-stnd-theme=eink] a.btn,
-body.stnd-adapter[data-stnd-theme=eink] input,
-body.stnd-adapter[data-stnd-theme=eink] textarea,
-body.stnd-adapter[data-stnd-theme=eink] select,
-body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre),
-body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote),
-body.stnd-adapter[data-stnd-theme=eink] aside,
-body.stnd-adapter[data-stnd-theme=eink] .callout,
-body.stnd-adapter[data-stnd-theme=eink] img:not([src*=".svg"]) {
-  box-shadow: none !important;
-  border: var(--stroke-width) solid black !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Thicken Typography \u2014 anti-aliasing can make thin fonts disappear on e-ink */
-}
-body.stnd-adapter[data-stnd-theme=eink] body {
-  -webkit-font-smoothing: none;
-  -moz-osx-font-smoothing: grayscale;
-}
-body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6) {
-  font-weight: 900 !important;
-  color: black !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] p, body.stnd-adapter[data-stnd-theme=eink] li, body.stnd-adapter[data-stnd-theme=eink] td, body.stnd-adapter[data-stnd-theme=eink] th, body.stnd-adapter[data-stnd-theme=eink] dt, body.stnd-adapter[data-stnd-theme=eink] dd {
-  color: black !important;
-  font-weight: 400 !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] strong, body.stnd-adapter[data-stnd-theme=eink] b {
-  font-weight: 900 !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* High-contrast grayscale images (exclude SVGs) */
-}
-body.stnd-adapter[data-stnd-theme=eink] img:not([src*=".svg"]) {
-  filter: grayscale(100%) contrast(120%) !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Remove Gradients and Complex Backgrounds */
-}
-body.stnd-adapter[data-stnd-theme=eink] * {
-  background-image: none !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Simplify Links */
-}
-body.stnd-adapter[data-stnd-theme=eink] a {
-  color: black !important;
-  text-decoration: underline !important;
-  text-decoration-thickness: var(--stroke-width) !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* High Contrast for Interactive Elements */
-}
-body.stnd-adapter[data-stnd-theme=eink] button,
-body.stnd-adapter[data-stnd-theme=eink] a.btn,
-body.stnd-adapter[data-stnd-theme=eink] input,
-body.stnd-adapter[data-stnd-theme=eink] textarea,
-body.stnd-adapter[data-stnd-theme=eink] select {
-  background: white !important;
-  color: black !important;
-  border: var(--stroke-width) solid black !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] button:hover,
-body.stnd-adapter[data-stnd-theme=eink] a.btn:hover {
-  background: black !important;
-  color: white !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Code Blocks */
-}
-body.stnd-adapter[data-stnd-theme=eink] :is(code, .cm-inline-code),
-body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre),
-body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) :is(code, .cm-inline-code) {
-  background: white !important;
-  color: black !important;
-  border: var(--stroke-width) solid black !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Remove View Transitions */
-}
-body.stnd-adapter[data-stnd-theme=eink] ::view-transition-old(*),
-body.stnd-adapter[data-stnd-theme=eink] ::view-transition-new(*) {
-  animation: none !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] .callout .callout-title-icon {
-  display: block !important;
-}
-body.stnd-adapter[data-stnd-theme=eink] {
-  /* Detect Slow Refresh Rates (E-Ink) */
-}
-@media screen and (update: slow), screen and (monochrome), screen and (prefers-contrast: more) {
-  body.stnd-adapter[data-stnd-theme=eink] :root {
-    --color-background: white !important;
-    --color-foreground: black !important;
-    --color-accent: black !important;
-    --color-link: black !important;
-    --color-header: black !important;
-    --color-light-background: white !important;
-    --color-light-foreground: black !important;
-    --color-dark-background: white !important;
-    --color-dark-foreground: black !important;
-    --color-muted: black !important;
-    --color-subtle: black !important;
-    --color-border: black !important;
-    --color-surface: white !important;
-    --shadow: none !important;
-    --filter-blur: none !important;
-    --border: var(--stroke-width) solid black !important;
-    --stroke-width: 2px !important;
-    --stroke-width-lg: 3px !important;
+
+  async loadSettings() {
+    const data = await this.loadData();
+    this.isFirstInstall = data === null;
+    this.settings = resolveSettings(data);
+
+    // --- MIGRATION: Purge obsolete Chisel keys & massive caches from data.json ---
+    const OBSOLETE_KEYS = [
+      "scrollMap",
+      "enableScrollMap",
+      "seedbeds",
+      "enableSeedbeds",
+      "mediaManager",
+      "dailyNav",
+      "enableDailyNav",
+      "eink",
+      "enableEink",
+      "linkAssist",
+      "snippets",
+      "enableSnippets",
+      "hotFolder",
+      "interface",
+      "base64",
+      "enableBase64Fold",
+      "systemTray",
+      "enableTheme",
+      "themeCache",
+      "designSystem",
+    ];
+    let needsPurge = false;
+    for (const key of OBSOLETE_KEYS) {
+      if (key in this.settings) {
+        delete this.settings[key];
+        needsPurge = true;
+      }
+    }
+    if (this.settings.snippets && this.settings.snippets.globalCache) {
+      delete this.settings.snippets.globalCache;
+      needsPurge = true;
+    }
+    if (needsPurge) {
+      console.log("[Standard] Purging obsolete keys from data.json...");
+      await this.saveSettings();
+    }
   }
-  body.stnd-adapter[data-stnd-theme=eink] *,
-  body.stnd-adapter[data-stnd-theme=eink] *::before,
-  body.stnd-adapter[data-stnd-theme=eink] *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] .card,
-  body.stnd-adapter[data-stnd-theme=eink] .button,
-  body.stnd-adapter[data-stnd-theme=eink] button,
-  body.stnd-adapter[data-stnd-theme=eink] a.btn,
-  body.stnd-adapter[data-stnd-theme=eink] input,
-  body.stnd-adapter[data-stnd-theme=eink] textarea,
-  body.stnd-adapter[data-stnd-theme=eink] select,
-  body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre),
-  body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote),
-  body.stnd-adapter[data-stnd-theme=eink] aside,
-  body.stnd-adapter[data-stnd-theme=eink] .callout,
-  body.stnd-adapter[data-stnd-theme=eink] img:not([src*=".svg"]) {
-    box-shadow: none !important;
-    border: var(--stroke-width) solid black !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] body {
-    -webkit-font-smoothing: none;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5), body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6) {
-    font-weight: 900 !important;
-    color: black !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] p, body.stnd-adapter[data-stnd-theme=eink] li, body.stnd-adapter[data-stnd-theme=eink] td, body.stnd-adapter[data-stnd-theme=eink] th, body.stnd-adapter[data-stnd-theme=eink] dt, body.stnd-adapter[data-stnd-theme=eink] dd {
-    color: black !important;
-    font-weight: 400 !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] strong, body.stnd-adapter[data-stnd-theme=eink] b {
-    font-weight: 900 !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] img:not([src*=".svg"]) {
-    filter: grayscale(100%) contrast(120%) !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] * {
-    background-image: none !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] a {
-    color: black !important;
-    text-decoration: underline !important;
-    text-decoration-thickness: var(--stroke-width) !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] button,
-  body.stnd-adapter[data-stnd-theme=eink] a.btn,
-  body.stnd-adapter[data-stnd-theme=eink] input,
-  body.stnd-adapter[data-stnd-theme=eink] textarea,
-  body.stnd-adapter[data-stnd-theme=eink] select {
-    background: white !important;
-    color: black !important;
-    border: var(--stroke-width) solid black !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] button:hover,
-  body.stnd-adapter[data-stnd-theme=eink] a.btn:hover {
-    background: black !important;
-    color: white !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] :is(code, .cm-inline-code),
-  body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre),
-  body.stnd-adapter[data-stnd-theme=eink] :is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) :is(code, .cm-inline-code) {
-    background: white !important;
-    color: black !important;
-    border: var(--stroke-width) solid black !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] ::view-transition-old(*),
-  body.stnd-adapter[data-stnd-theme=eink] ::view-transition-new(*) {
-    animation: none !important;
-  }
-  body.stnd-adapter[data-stnd-theme=eink] .callout .callout-title-icon {
-    display: block !important;
-  }
-}`,humanist:`body.stnd-adapter[data-stnd-theme=humanist] {
-  --color-light-background: oklch(0.98 0.01 95.1);
-  --color-light-foreground: #2b2b2b;
-  --color-light-accent: #d65d0e;
-  --color-dark-foreground: oklch(0.81 0.01 93.01);
-  --color-dark-background: oklch(0.27 0 106.64);
-  --color-dark-accent: oklch(0.67 0.13 38.76);
-  --font-sans: "National Park", sans-serif;
-  --font-text: "National Park", sans-serif;
-  --font-feature: "ss01", "ss02";
-  --font-serif: "fraunces", Georgia, serif;
-  --font-header: "fraunces", Georgia, serif;
-  --font-interface: "National Park", sans-serif;
-  --font-weight-header: 300;
-  --font-header-variation: 'SOFT' 100.0, 'WONK' 1.00;
-  --font-header-line-height: 1.1;
-  --stroke-width: 0;
-  --color-light-italic: var(--color-blue);
-  --color-light-bold: var(--color-accent);
-  --color-dark-italic: var(--color-blue);
-  --color-dark-bold: var(--color-accent);
-  --font-monospace: "JetBrains Mono", monospace;
-  --bold-weight: 500;
-  --density: 1.6;
-  --ratio: 1.333;
-  --reading-width: 38rem;
-}
-body.stnd-adapter[data-stnd-theme=humanist] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  font-family: var(--font-header);
-  font-size: var(--scale-2);
-  font-style: italic;
-  border: 0;
-}`,macos:`body.stnd-adapter[data-stnd-theme=macos] {
-  --color-light-background: #ececec;
-  --color-light-foreground: #1d1d1f;
-  --color-light-border: rgba(0, 0, 0, 0.12);
-  --color-light-accent: #007aff;
-  --color-light-red: #ff3b30;
-  --color-light-orange: #ff9500;
-  --color-light-yellow: #ffcc00;
-  --color-light-green: #34c759;
-  --color-light-cyan: #32ade6;
-  --color-light-blue: #007aff;
-  --color-light-purple: #af52de;
-  --color-light-pink: #ff2d55;
-  --color-dark-background: #1e1e1e;
-  --color-dark-foreground: #f5f5f7;
-  --color-dark-border: rgba(255, 255, 255, 0.12);
-  --color-dark-accent: #0a84ff;
-  --color-dark-red: #ff453a;
-  --color-dark-orange: #ff9f0a;
-  --color-dark-yellow: #ffd60a;
-  --color-dark-green: #30d158;
-  --color-dark-cyan: #64d2ff;
-  --color-dark-blue: #0a84ff;
-  --color-dark-purple: #bf5af2;
-  --color-dark-pink: #ff375f;
-  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, sans-serif;
-  --font-header: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", system-ui, sans-serif;
-  --font-monospace: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
-  --font-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, sans-serif;
-  --font-serif: "New York", -apple-system-ui-serif, Georgia, serif;
-  --ratio: 1.333;
-  --density: 1.25;
-  --reading-width: 45rem;
-  --radius: 6px;
-}
-@supports (color: -apple-system-control-background) {
-  body.stnd-adapter[data-stnd-theme=macos] :root[data-theme=macos],
-  body.stnd-adapter[data-stnd-theme=macos] [data-theme=macos] {
-    /* Ground. AppKit's window, control and text backgrounds are one value. */
-    --color-background: -apple-system-control-background;
-    /* Text, by the weights macOS draws it at (84.7 / 49.8 / 25.9 % in light). */
-    --color-foreground: -apple-system-label;
-    --color-muted: -apple-system-secondary-label;
-    --color-subtle: -apple-system-tertiary-label;
-    --color-placeholder: -apple-system-placeholder-text;
-    /* The separator is the border: black or white at 9.8 %. */
-    --color-border: -apple-system-separator;
-    /* The user's accent colour, the focus ring on it, and the unemphasized selection. */
-    --color-accent: -apple-system-control-accent;
-    --color-link: var(--color-accent);
-    --color-ring: color-mix(in srgb, -apple-system-control-accent 50%, transparent);
-    --color-selected: -apple-system-unemphasized-selected-content-background;
-    /* The hues the system exposes. */
-    --color-red: -apple-system-red;
-    --color-orange: -apple-system-orange;
-    --color-yellow: -apple-system-yellow;
-    --color-green: -apple-system-green;
-    --color-blue: -apple-system-blue;
-    --color-purple: -apple-system-purple;
-    --color-pink: -apple-system-pink;
-    --color-brown: -apple-system-brown;
+
+  async saveSettings() {
+    await this.saveData(this.settings);
   }
 }
-body.stnd-adapter[data-stnd-theme=macos] {
-  /* Motion */
-  --duration-instant: 120ms;
-  --duration-fast: 150ms;
-  --duration-standard: 180ms;
-  --duration-slow: 300ms;
-  /* Native typography */
-  font-family: var(--font-text);
-  -webkit-font-smoothing: antialiased;
-}
-body.stnd-adapter[data-stnd-theme=macos] :is(:is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1), :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2), :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3), :is(.markdown-reading-view h4, .HyperMD-header-4, .reveal h4, .slides h4), :is(.markdown-reading-view h5, .HyperMD-header-5, .reveal h5, .slides h5), :is(.markdown-reading-view h6, .HyperMD-header-6, .reveal h6, .slides h6)) {
-  font-family: var(--font-header);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-body.stnd-adapter[data-stnd-theme=macos] :is(code, .cm-inline-code):not(:is(.markdown-reading-view pre, .markdown-rendered pre, .markdown-preview-view pre, .cm-embed-block:has(pre), .reveal pre, .slides pre) :is(code, .cm-inline-code)) {
-  font-family: var(--font-monospace);
-  font-size: 0.9em;
-  padding: 0.15em 0.35em;
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
-}`,mono:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=mono] {
-  --color-light-foreground: #0a0a0a;
-  --color-light-background: #f7f5f0;
-  --color-light-red: #af3029;
-  --color-light-orange: #bc5215;
-  --color-light-yellow: #ad8301;
-  --color-light-green: #66800b;
-  --color-light-cyan: oklch(45.26% 0.0839 191.25);
-  --color-light-blue: #205ea6;
-  --color-light-purple: #5e409d;
-  --color-light-pink: #a02f6f;
-  --color-dark-foreground: #f7f5f0;
-  --color-dark-background: #0a0a0a;
-  --color-light-accent: #ff3300;
-  --color-dark-accent: #ff5a1f;
-  --font-monospace: "IBM Plex Mono", "JetBrains Mono", monospace;
-  --color-light-bold: var(--color-accent);
-  --color-light-italic: var(--color-foreground);
-  --font-text: "IBM Plex Mono", "JetBrains Mono", monospace;
-  --font-header: "IBM Plex Mono", "JetBrains Mono", monospace;
-  --font-interface: "IBM Plex Mono", "JetBrains Mono", monospace;
-  --density: 1.45;
-  --bold-weight: 700;
-  --font-feature: "zero", "calt", "cv01", "cv07", "cv10", "cv11", "cv14", "cv16", "cv17", "cv18", "ss01";
-  --font-header-feature: "liga", "calt", "case", "kern", "cv01", "cv02", "cv03", "cv04", "cv06", "cv09", "cv10", "cv11", "cv12", "cv13";
-  --font-header-line-height: 1;
-  --font-header-letter-spacing: 0.08em;
-  --ratio: 1.2;
-  --reading-width: 44rem;
-  /* \u2500\u2500\u2500 Custom rules for Mono \u2014 NYC street-fashion spec-sheet \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
-  Every element reads like a garment tag: monospace throughout, tracked-out
-  caps for headers, a hazard-orange accent doing the work a hangtag would. */
-}
-body.stnd-adapter[data-stnd-theme=mono] :is(.markdown-reading-view table, .markdown-rendered table, .cm-embed-block:has(table), .reveal table, .slides table),
-body.stnd-adapter[data-stnd-theme=mono] th,
-body.stnd-adapter[data-stnd-theme=mono] td {
-  font-family: var(--font-monospace);
-  border-color: var(--color-foreground);
-}
-body.stnd-adapter[data-stnd-theme=mono] th {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-}
-body.stnd-adapter[data-stnd-theme=mono] :is(code, .cm-inline-code) {
-  background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
-}
-body.stnd-adapter[data-stnd-theme=mono] img {
-  filter: none !important;
-  mix-blend-mode: normal !important;
-}`,untitled:`@charset "UTF-8";
-body.stnd-adapter[data-stnd-theme=untitled] {
-  --color-dark-foreground: #cccccc;
-  --color-dark-background: #101010;
-  --color-light-background: #fafafa;
-  --color-light-foreground: #1c1c1c;
-  --color-light-accent: #c1443c;
-  --optical-ratio: var(--ratio-golden);
-  --ratio-mobile: var(--ratio-golden);
-  --shadow: none;
-  --shadow-inset: none;
-  --font-monospace: "IBM Plex Mono", monospace;
-  --font-text: "Instrument Sans", sans-serif;
-  --font-header: "Instrument Sans", sans-serif;
-  --font-interface: "Instrument Sans", sans-serif;
-  --font-header-letter-spacing: -0.04em;
-  --page-padding: var(--space);
-  --ratio: 1.618;
-  /* \u2500\u2500\u2500 Custom rules for Untitled (The Gallery / Museum White Cube) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-}
-body.stnd-adapter[data-stnd-theme=untitled] .prose {
-  display: block;
-}
-body.stnd-adapter[data-stnd-theme=untitled] body {
-  max-width: 100%;
-}
-body.stnd-adapter[data-stnd-theme=untitled] {
-  --img-padding: var(--space);
-}
-body.stnd-adapter[data-stnd-theme=untitled] .stnd-toc {
-  display: none !important;
-}
-body.stnd-adapter[data-stnd-theme=untitled] .prose p:has(img) {
-  grid-column: full;
-  margin-inline: 0 !important;
-  margin-block: var(--img-padding);
-}
-body.stnd-adapter[data-stnd-theme=untitled] {
-  /* The placard: narrow, quiet, beside the work in spirit */
-}
-body.stnd-adapter[data-stnd-theme=untitled] .prose :not(p:has(img)) {
-  max-width: var(--prose-width);
-}
-body.stnd-adapter[data-stnd-theme=untitled] {
-  /* Captions recede like wall labels */
-}
-body.stnd-adapter[data-stnd-theme=untitled] .callout[data-callout=caption] {
-  display: block;
-  text-align: center;
-  font-size: var(--scale-d3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-block-start: calc(var(--img-padding) * -1);
-  margin-block-end: var(--img-padding);
-  margin-inline: auto;
-}
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view blockquote, .markdown-rendered blockquote, .HyperMD-quote, .reveal blockquote, .slides blockquote) {
-  margin: var(--space-6) auto;
-  font-size: var(--scale-2);
-  padding: var(--space-2);
-}
-body.stnd-adapter[data-stnd-theme=untitled] {
-  /* Exhibition titles: present, never loud */
-}
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view h1, .HyperMD-header-1, .inline-title, .reveal h1, .slides h1),
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2),
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3) {
-  text-align: left;
-  font-weight: 500;
-  text-wrap: balance;
-}
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2),
-body.stnd-adapter[data-stnd-theme=untitled] :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3) {
-  margin-block-start: var(--space-10);
-}
-body.stnd-adapter[data-stnd-theme=untitled] :is(:is(.markdown-reading-view h2, .HyperMD-header-2, .reveal h2, .slides h2), :is(.markdown-reading-view h3, .HyperMD-header-3, .reveal h3, .slides h3)) + p {
-  margin-top: var(--space);
-}
-body.stnd-adapter[data-stnd-theme=untitled] {
-  /* A horizontal rule is a walk to the next room */
-}
-body.stnd-adapter[data-stnd-theme=untitled] :is(hr, .HyperMD-hr, .reveal hr, .slides hr) {
-  border: 0;
-  background: none;
-  height: 0;
-  margin-block: var(--space-12);
-}
-body.stnd-adapter[data-stnd-theme=untitled] footer {
-  max-width: 100% !important;
-}`}});var Sr=O((fp,vr)=>{"use strict";vr.exports={css:`/* --- Font: atkinson-hyperlegible-mono --- */
-/*
- * Atkinson Hyperlegible Mono
- * Description : Con\xE7ue par le Braille Institute pour une lisibilit\xE9 maximale.
- * Pourquoi : R\xE9f\xE9rence absolue pour l'accessibilit\xE9 et les interfaces techniques.
- * Range : 100-900 (Variable)
- */
 
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  src: url("STND_FONT_URL:font-uvl1vuia17.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Atkinson Hyperlegible Mono";
-  src: url("STND_FONT_URL:font-2cjeajlb0w4.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* --- Font: atkinson-hyperlegible-next --- */
-/*
- * Atkinson Hyperlegible Next
- * Description : \xC9volution moderne de la version originale, plus \xE9quilibr\xE9e et versatile.
- * Pourquoi : Id\xE9ale pour les th\xE8mes \xE9ditoriaux tout en restant ultra-lisible.
- * Range : 100-900 (Variable)
- */
-
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("STND_FONT_URL:font-25ij2uynrb2.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("STND_FONT_URL:font-101izoi6m1v.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* --- Font: fraunces --- */
-/*
- * Fraunces
- * Description : Typographie serif "Old Style" inspir\xE9e des caract\xE8res du 20e si\xE8cle, avec un c\xF4t\xE9 rebelle et chaleureux.
- * Pourquoi : Parfaite pour le th\xE8me "Kernel", elle apporte beaucoup de personnalit\xE9 aux titres et citations tout en restant tr\xE8s lisible.
- * Range : 400-900 (Variable) avec axes optiques (SOFT, WONK).
- */
-
-@font-face {
-  font-family: "Fraunces";
-  src: url("STND_FONT_URL:font-i17p6msl2v.woff2") format("woff2");
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Fraunces";
-  src: url("STND_FONT_URL:font-29sumxvuw9g.woff2") format("woff2");
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* --- Font: ia-writer --- */
-/* 
- * iA Writer Mono
- * Description : Famille de police iA Writer Mono.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-/* iA Writer Mono Variable */
-@font-face {
-    font-family: "iA Writer Mono";
-    src: url("STND_FONT_URL:font-2877du7e7o3.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "iA Writer Mono";
-    src: url("STND_FONT_URL:font-1dysf4d9wth.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* iA Writer Duo Variable */
-@font-face {
-    font-family: "iA Writer Duo";
-    src: url("STND_FONT_URL:font-1q9sr32bvfe.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "iA Writer Duo";
-    src: url("STND_FONT_URL:font-vychm4hvkx.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* iA Writer Quattro Variable */
-@font-face {
-    font-family: "iA Writer Quattro";
-    src: url("STND_FONT_URL:font-17ts8pkdv0p.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "iA Writer Quattro";
-    src: url("STND_FONT_URL:font-1vmzgdsfxyh.woff2") format("truetype");
-    font-weight: 100 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-
-/* --- Font: ibm-plex --- */
-/* 
- * IBM Plex Sans
- * Description : Famille de police IBM Plex Sans.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-/* IBM Plex Sans Variable */
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("STND_FONT_URL:font-2cpn8ynmym5.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("STND_FONT_URL:font-1walz8ih3ew.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* IBM Plex Serif Variable */
-@font-face {
-  font-family: "IBM Plex Serif";
-  src: url("STND_FONT_URL:font-1mn7hfibexb.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Serif";
-  src: url("STND_FONT_URL:font-14qshqk00h6.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-/* IBM Plex Mono (Static) */
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-j8fla74fv9.woff2") format("woff2");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-2afsau7sxsp.woff2") format("woff2");
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-j5a96aacy9.woff2") format("woff2");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-czivv4tg4t.woff2") format("woff2");
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-gehe3w56ji.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-1lwrl7fu0op.woff2") format("woff2");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-26tj1p7s481.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-26i4tgxuy5v.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-1dxsfas0mvy.woff2") format("woff2");
-  font-weight: 450;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-1fc81o2stl9.woff2") format("woff2");
-  font-weight: 450;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-2avbpxr180w.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-5a1dhn86of.woff2") format("woff2");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-1aw9esowo7e.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-1w4wwwq5vwy.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-du6c1uawqb.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("STND_FONT_URL:font-6yrdzv7skt.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* --- Font: instrument-sans --- */
-/* 
- * Instrument Sans
- * Description : Famille de police Instrument Sans.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-    font-family: "Instrument Sans";
-    src: url("STND_FONT_URL:font-214k403m0pk.woff2") format("woff2");
-    font-weight: 300 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Instrument Sans";
-    src: url("STND_FONT_URL:font-vmawehlijz.woff2") format("woff2");
-    font-weight: 300 700;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* --- Font: instrument-serif --- */
-/* 
- * Instrument Serif
- * Description : Famille de police Instrument Serif.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-    font-family: "Instrument Serif";
-    src: url("STND_FONT_URL:font-18azsttwno9.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Instrument Serif";
-    src: url("STND_FONT_URL:font-1oayka21nmj.woff2") format("woff2");
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* --- Font: inter --- */
-/*
- * Inter
- * Description : Typographie sans-serif de classe mondiale, neutre et ultra-lisible.
- * Pourquoi : Le standard absolu pour les interfaces utilisateur (UI). Extr\xEAmement polyvalente.
- * Range : 100-900 (Variable)
- */
-
-@font-face {
-  font-family: "Inter";
-  src: url("STND_FONT_URL:font-hjtlft6j51.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("STND_FONT_URL:font-1bj9gdjibuq.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-
-/* --- Font: jetbrains-mono --- */
-/* 
- * Jetbrains Mono
- * Description : Famille de police Jetbrains Mono.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-/* Jetbrains Mono Font Family */
-
-@font-face {
-  font-family: "Jetbrains Mono";
-  src: url("STND_FONT_URL:font-1hjel12158d.woff2") format("woff2");
-  font-weight: 400; /* Auto-generated, please adjust */
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Jetbrains Mono";
-  src: url("STND_FONT_URL:font-qtpa26q79s.woff2") format("woff2");
-  font-weight: 400; /* Auto-generated, please adjust */
-  font-style: normal;
-  font-display: swap;
-}
-
-
-/* --- Font: lexend --- */
-/* 
- * Lexend
- * Description : Famille de police Lexend.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-  font-family: "Lexend";
-  src: url("STND_FONT_URL:font-1ft70rzktdb.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-
-/* --- Font: literata --- */
-/* 
- * Literata
- * Description : Famille de police Literata.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-    font-family: "Literata";
-    src: url("STND_FONT_URL:font-wkjc8u3z1a.woff2") format("woff2");
-    font-weight: 200 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Literata";
-    src: url("STND_FONT_URL:font-1dmmm4qsod1.woff2") format("woff2");
-    font-weight: 200 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* --- Font: national-park --- */
-/* 
- * National Park
- * Description : Famille de police National Park.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-/* National Park Variable Font */
-
-@font-face {
-    font-family: "National Park";
-    src: url("STND_FONT_URL:font-1el61wivxw0.woff2") format("woff2");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* --- Font: newsreader --- */
-/* 
- * Newsreader
- * Description : Famille de police Newsreader.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-    font-family: "Newsreader";
-    src: url("STND_FONT_URL:font-17gnazd58vj.woff2") format("woff2");
-    font-weight: 200 800;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Newsreader";
-    src: url("STND_FONT_URL:font-1z2boibwhdx.woff2") format("woff2");
-    font-weight: 200 800;
-    font-style: italic;
-    font-display: swap;
-}
-
-/* --- Font: quicksand --- */
-/* 
- * Quicksand
- * Description : Famille de police Quicksand.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-  font-family: "Quicksand";
-  src: url("STND_FONT_URL:font-1tsvwemqnag.woff2") format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-
-/* --- Font: source-serif-4 --- */
-/* 
- * Source Serif 4
- * Description : Famille de police Source Serif 4.
- * Pourquoi : Fait partie du design system Utopie.
- */
-
-@font-face {
-    font-family: "Source Serif 4";
-    src: url("STND_FONT_URL:font-i68zh2i23j.woff2") format("woff2");
-    font-weight: 200 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Source Serif 4";
-    src: url("STND_FONT_URL:font-1k2xngomt3e.woff2") format("woff2");
-    font-weight: 200 900;
-    font-style: italic;
-    font-display: swap;
-}
-
-`,packages:["atkinson-hyperlegible-mono","atkinson-hyperlegible-next","fraunces","ia-writer","ibm-plex","instrument-sans","instrument-serif","inter","jetbrains-mono","lexend","literata","national-park","newsreader","quicksand","source-serif-4"],files:{"font-uvl1vuia17.woff2":{pkg:"atkinson-hyperlegible-mono",path:"atkinson-hyperlegible-mono/fonts/atkinson-hyperlegible-mono-regular-variable.woff2",remoteAsset:"atkinson-hyperlegible-mono-regular-variable.CYK9CX-C.woff2"},"font-2cjeajlb0w4.woff2":{pkg:"atkinson-hyperlegible-mono",path:"atkinson-hyperlegible-mono/fonts/atkinson-hyperlegible-mono-italic-variable.woff2",remoteAsset:"atkinson-hyperlegible-mono-italic-variable.Bs2XjZOA.woff2"},"font-25ij2uynrb2.woff2":{pkg:"atkinson-hyperlegible-next",path:"atkinson-hyperlegible-next/fonts/atkinson-hyperlegible-next-regular-variable.woff2",remoteAsset:"atkinson-hyperlegible-next-regular-variable.DwbtQ1sE.woff2"},"font-101izoi6m1v.woff2":{pkg:"atkinson-hyperlegible-next",path:"atkinson-hyperlegible-next/fonts/atkinson-hyperlegible-next-italic-variable.woff2",remoteAsset:"atkinson-hyperlegible-next-italic-variable.DqBXwCuS.woff2"},"font-i17p6msl2v.woff2":{pkg:"fraunces",path:"fraunces/fonts/Fraunces-Variable.woff2",remoteAsset:"Fraunces-Variable.wTmkIufa.woff2"},"font-29sumxvuw9g.woff2":{pkg:"fraunces",path:"fraunces/fonts/Fraunces-Variable-Italic.woff2",remoteAsset:"Fraunces-Variable-Italic.CDlYbDEf.woff2"},"font-2877du7e7o3.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterMonoV.woff2",remoteAsset:"iAWriterMonoV.TuU7phBG.woff2"},"font-1dysf4d9wth.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterMonoV-Italic.woff2",remoteAsset:"iAWriterMonoV-Italic.BatnwzHO.woff2"},"font-1q9sr32bvfe.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterDuoV.woff2",remoteAsset:"iAWriterDuoV.B6iIRTvE.woff2"},"font-vychm4hvkx.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterDuoV-Italic.woff2",remoteAsset:"iAWriterDuoV-Italic.KiKUuw72.woff2"},"font-17ts8pkdv0p.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterQuattroV.woff2",remoteAsset:"iAWriterQuattroV.B5ok9owd.woff2"},"font-1vmzgdsfxyh.woff2":{pkg:"ia-writer",path:"ia-writer/fonts/iAWriterQuattroV-Italic.woff2",remoteAsset:"iAWriterQuattroV-Italic.Bpc0brLw.woff2"},"font-2cpn8ynmym5.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBM Plex Sans Var-Roman.woff2",remoteAsset:"IBM Plex Sans Var-Roman.DKYrB2Yq.woff2"},"font-1walz8ih3ew.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBM Plex Sans Var-Italic.woff2",remoteAsset:"IBM Plex Sans Var-Italic.Qfv9lJgr.woff2"},"font-1mn7hfibexb.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBM Plex Serif Var-Roman.woff2",remoteAsset:"IBM Plex Serif Var-Roman.DrINoZu2.woff2"},"font-14qshqk00h6.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBM Plex Serif Var-Italic.woff2",remoteAsset:"IBM Plex Serif Var-Italic.DfULVnf0.woff2"},"font-j8fla74fv9.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Thin.woff2",remoteAsset:"IBMPlexMono-Thin.CKjYoFzv.woff2"},"font-2afsau7sxsp.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-ThinItalic.woff2",remoteAsset:"IBMPlexMono-ThinItalic.CcGD6vbl.woff2"},"font-j5a96aacy9.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-ExtraLight.woff2",remoteAsset:"IBMPlexMono-ExtraLight.rMU7C3K1.woff2"},"font-czivv4tg4t.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-ExtraLightItalic.woff2",remoteAsset:"IBMPlexMono-ExtraLightItalic.Cj9DVDbm.woff2"},"font-gehe3w56ji.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Light.woff2",remoteAsset:"IBMPlexMono-Light.B9oHfaG6.woff2"},"font-1lwrl7fu0op.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-LightItalic.woff2",remoteAsset:"IBMPlexMono-LightItalic.DrzELyzo.woff2"},"font-26tj1p7s481.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Regular.woff2",remoteAsset:"IBMPlexMono-Regular.Du0PCiXT.woff2"},"font-26i4tgxuy5v.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Italic.woff2",remoteAsset:"IBMPlexMono-Italic.DBOsyln_.woff2"},"font-1dxsfas0mvy.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Text.woff2",remoteAsset:"IBMPlexMono-Text.Cnw96hTY.woff2"},"font-1fc81o2stl9.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-TextItalic.woff2",remoteAsset:"IBMPlexMono-TextItalic.B8OEpNpR.woff2"},"font-2avbpxr180w.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Medium.woff2",remoteAsset:"IBMPlexMono-Medium.CiYsa3y2.woff2"},"font-5a1dhn86of.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-MediumItalic.woff2",remoteAsset:"IBMPlexMono-MediumItalic.D_E_726K.woff2"},"font-1aw9esowo7e.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-SemiBold.woff2",remoteAsset:"IBMPlexMono-SemiBold.CT2p8cOJ.woff2"},"font-1w4wwwq5vwy.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-SemiBoldItalic.woff2",remoteAsset:"IBMPlexMono-SemiBoldItalic.DQs1jnj9.woff2"},"font-du6c1uawqb.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-Bold.woff2",remoteAsset:"IBMPlexMono-Bold.DlFXw90w.woff2"},"font-6yrdzv7skt.woff2":{pkg:"ibm-plex",path:"ibm-plex/fonts/IBMPlexMono-BoldItalic.woff2",remoteAsset:"IBMPlexMono-BoldItalic.Dky75mrl.woff2"},"font-214k403m0pk.woff2":{pkg:"instrument-sans",path:"instrument-sans/fonts/InstrumentSans-wdth-wght.woff2",remoteAsset:"InstrumentSans-wdth-wght.tWV223Ma.woff2"},"font-vmawehlijz.woff2":{pkg:"instrument-sans",path:"instrument-sans/fonts/InstrumentSans-Italic-wdth-wght.woff2",remoteAsset:"InstrumentSans-Italic-wdth-wght.pMV_u3Uy.woff2"},"font-18azsttwno9.woff2":{pkg:"instrument-serif",path:"instrument-serif/fonts/InstrumentSerif-Regular.woff2",remoteAsset:"InstrumentSerif-Regular.hQFqDc2j.woff2"},"font-1oayka21nmj.woff2":{pkg:"instrument-serif",path:"instrument-serif/fonts/InstrumentSerif-Italic.woff2",remoteAsset:"InstrumentSerif-Italic.Cg4-EJUh.woff2"},"font-hjtlft6j51.woff2":{pkg:"inter",path:"inter/fonts/InterVariable.woff2",remoteAsset:"InterVariable.DiVDrmQJ.woff2"},"font-1bj9gdjibuq.woff2":{pkg:"inter",path:"inter/fonts/InterVariable-Italic.woff2",remoteAsset:"InterVariable-Italic.FCBEiFp6.woff2"},"font-1hjel12158d.woff2":{pkg:"jetbrains-mono",path:"jetbrains-mono/fonts/JetBrainsMono-Italic[wght].woff2",remoteAsset:"JetBrainsMono-Italic_wght_.CdXSXgTM.woff2"},"font-qtpa26q79s.woff2":{pkg:"jetbrains-mono",path:"jetbrains-mono/fonts/JetBrainsMono[wght].woff2",remoteAsset:"JetBrainsMono_wght_.D5KFAJfm.woff2"},"font-1ft70rzktdb.woff2":{pkg:"lexend",path:"lexend/fonts/lexend-variable.woff2",remoteAsset:"lexend-variable.C4kThqOm.woff2"},"font-wkjc8u3z1a.woff2":{pkg:"literata",path:"literata/fonts/literata-regular-variable.woff2",remoteAsset:"literata-regular-variable.D-sk0It4.woff2"},"font-1dmmm4qsod1.woff2":{pkg:"literata",path:"literata/fonts/literata-italic-variable.woff2",remoteAsset:"literata-italic-variable.BHA2k2Q0.woff2"},"font-1el61wivxw0.woff2":{pkg:"national-park",path:"national-park/fonts/NationalPark-VariableVF.woff2",remoteAsset:"NationalPark-VariableVF.BTlbdYYf.woff2"},"font-17gnazd58vj.woff2":{pkg:"newsreader",path:"newsreader/fonts/Newsreader-opsz-wght.woff2",remoteAsset:"Newsreader-opsz-wght.CRB40gid.woff2"},"font-1z2boibwhdx.woff2":{pkg:"newsreader",path:"newsreader/fonts/Newsreader-Italic-opsz-wght.woff2",remoteAsset:"Newsreader-Italic-opsz-wght.B8tE4drN.woff2"},"font-1tsvwemqnag.woff2":{pkg:"quicksand",path:"quicksand/fonts/quicksand-variable.woff2",remoteAsset:"quicksand-variable.Dfwiec9b.woff2"},"font-i68zh2i23j.woff2":{pkg:"source-serif-4",path:"source-serif-4/fonts/SourceSerif4Variable-Roman.ttf.woff2",remoteAsset:"SourceSerif4Variable-Roman.ttf.mdpVL9bi.woff2"},"font-1k2xngomt3e.woff2":{pkg:"source-serif-4",path:"source-serif-4/fonts/SourceSerif4Variable-Italic.ttf.woff2",remoteAsset:"SourceSerif4Variable-Italic.ttf.CVdzAtxO.woff2"}}}});var xr=O(()=>{(function(i){var e=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;i.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+e.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+e.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+e.source+"$"),alias:"url"}}},selector:{pattern:RegExp(`(^|[{}\\s])[^{}\\s](?:[^{};"'\\s]|\\s+(?![\\s{])|`+e.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:e,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},i.languages.css.atrule.inside.rest=i.languages.css;var t=i.languages.markup;t&&(t.tag.addInlined("style","css"),t.tag.addAttribute("style","css"))})(Prism)});var Er=O(()=>{(function(i){i.languages.typescript=i.languages.extend("javascript",{"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|type)\s+)(?!keyof\b)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?:\s*<(?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*>)?/,lookbehind:!0,greedy:!0,inside:null},builtin:/\b(?:Array|Function|Promise|any|boolean|console|never|number|string|symbol|unknown)\b/}),i.languages.typescript.keyword.push(/\b(?:abstract|declare|is|keyof|readonly|require)\b/,/\b(?:asserts|infer|interface|module|namespace|type)\b(?=\s*(?:[{_$a-zA-Z\xA0-\uFFFF]|$))/,/\btype\b(?=\s*(?:[\{*]|$))/),delete i.languages.typescript.parameter,delete i.languages.typescript["literal-property"];var e=i.languages.extend("typescript",{});delete e["class-name"],i.languages.typescript["class-name"].inside=e,i.languages.insertBefore("typescript","function",{decorator:{pattern:/@[$\w\xA0-\uFFFF]+/,inside:{at:{pattern:/^@/,alias:"operator"},function:/^[\s\S]+/}},"generic-function":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*<(?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*>(?=\s*\()/,greedy:!0,inside:{function:/^#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*/,generic:{pattern:/<[\s\S]+/,alias:"class-name",inside:e}}}}),i.languages.ts=i.languages.typescript})(Prism)});var Tr=O(()=>{Prism.languages.json={property:{pattern:/(^|[^\\])"(?:\\.|[^\\"\r\n])*"(?=\s*:)/,lookbehind:!0,greedy:!0},string:{pattern:/(^|[^\\])"(?:\\.|[^\\"\r\n])*"(?!\s*:)/,lookbehind:!0,greedy:!0},comment:{pattern:/\/\/.*|\/\*[\s\S]*?(?:\*\/|$)/,greedy:!0},number:/-?\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b/i,punctuation:/[{}[\],]/,operator:/:/,boolean:/\b(?:false|true)\b/,null:{pattern:/\bnull\b/,alias:"keyword"}};Prism.languages.webmanifest=Prism.languages.json});var Cr=O(()=>{(function(i){var e=/[*&][^\s[\]{},]+/,t=/!(?:<[\w\-%#;/?:@&=+$,.!~*'()[\]]+>|(?:[a-zA-Z\d-]*!)?[\w\-%#;/?:@&=+$.~*'()]+)?/,n="(?:"+t.source+"(?:[ 	]+"+e.source+")?|"+e.source+"(?:[ 	]+"+t.source+")?)",s=/(?:[^\s\x00-\x08\x0e-\x1f!"#%&'*,\-:>?@[\]`{|}\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]|[?:-]<PLAIN>)(?:[ \t]*(?:(?![#:])<PLAIN>|:<PLAIN>))*/.source.replace(/<PLAIN>/g,function(){return/[^\s\x00-\x08\x0e-\x1f,[\]{}\x7f-\x84\x86-\x9f\ud800-\udfff\ufffe\uffff]/.source}),a=/"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*'/.source;function r(o,l){l=(l||"").replace(/m/g,"")+"m";var c=/([:\-,[{]\s*(?:\s<<prop>>[ \t]+)?)(?:<<value>>)(?=[ \t]*(?:$|,|\]|\}|(?:[\r\n]\s*)?#))/.source.replace(/<<prop>>/g,function(){return n}).replace(/<<value>>/g,function(){return o});return RegExp(c,l)}i.languages.yaml={scalar:{pattern:RegExp(/([\-:]\s*(?:\s<<prop>>[ \t]+)?[|>])[ \t]*(?:((?:\r?\n|\r)[ \t]+)\S[^\r\n]*(?:\2[^\r\n]+)*)/.source.replace(/<<prop>>/g,function(){return n})),lookbehind:!0,alias:"string"},comment:/#.*/,key:{pattern:RegExp(/((?:^|[:\-,[{\r\n?])[ \t]*(?:<<prop>>[ \t]+)?)<<key>>(?=\s*:\s)/.source.replace(/<<prop>>/g,function(){return n}).replace(/<<key>>/g,function(){return"(?:"+s+"|"+a+")"})),lookbehind:!0,greedy:!0,alias:"atrule"},directive:{pattern:/(^[ \t]*)%.+/m,lookbehind:!0,alias:"important"},datetime:{pattern:r(/\d{4}-\d\d?-\d\d?(?:[tT]|[ \t]+)\d\d?:\d{2}:\d{2}(?:\.\d*)?(?:[ \t]*(?:Z|[-+]\d\d?(?::\d{2})?))?|\d{4}-\d{2}-\d{2}|\d\d?:\d{2}(?::\d{2}(?:\.\d*)?)?/.source),lookbehind:!0,alias:"number"},boolean:{pattern:r(/false|true/.source,"i"),lookbehind:!0,alias:"important"},null:{pattern:r(/null|~/.source,"i"),lookbehind:!0,alias:"important"},string:{pattern:r(a),lookbehind:!0,greedy:!0},number:{pattern:r(/[+-]?(?:0x[\da-f]+|0o[0-7]+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|\.inf|\.nan)/.source,"i"),lookbehind:!0},tag:t,important:e,punctuation:/---|[:[\]{}\-,|>?]|\.\.\./},i.languages.yml=i.languages.yaml})(Prism)});var Nr=O(()=>{(function(i){var e="\\b(?:BASH|BASHOPTS|BASH_ALIASES|BASH_ARGC|BASH_ARGV|BASH_CMDS|BASH_COMPLETION_COMPAT_DIR|BASH_LINENO|BASH_REMATCH|BASH_SOURCE|BASH_VERSINFO|BASH_VERSION|COLORTERM|COLUMNS|COMP_WORDBREAKS|DBUS_SESSION_BUS_ADDRESS|DEFAULTS_PATH|DESKTOP_SESSION|DIRSTACK|DISPLAY|EUID|GDMSESSION|GDM_LANG|GNOME_KEYRING_CONTROL|GNOME_KEYRING_PID|GPG_AGENT_INFO|GROUPS|HISTCONTROL|HISTFILE|HISTFILESIZE|HISTSIZE|HOME|HOSTNAME|HOSTTYPE|IFS|INSTANCE|JOB|LANG|LANGUAGE|LC_ADDRESS|LC_ALL|LC_IDENTIFICATION|LC_MEASUREMENT|LC_MONETARY|LC_NAME|LC_NUMERIC|LC_PAPER|LC_TELEPHONE|LC_TIME|LESSCLOSE|LESSOPEN|LINES|LOGNAME|LS_COLORS|MACHTYPE|MAILCHECK|MANDATORY_PATH|NO_AT_BRIDGE|OLDPWD|OPTERR|OPTIND|ORBIT_SOCKETDIR|OSTYPE|PAPERSIZE|PATH|PIPESTATUS|PPID|PS1|PS2|PS3|PS4|PWD|RANDOM|REPLY|SECONDS|SELINUX_INIT|SESSION|SESSIONTYPE|SESSION_MANAGER|SHELL|SHELLOPTS|SHLVL|SSH_AUTH_SOCK|TERM|UID|UPSTART_EVENTS|UPSTART_INSTANCE|UPSTART_JOB|UPSTART_SESSION|USER|WINDOWID|XAUTHORITY|XDG_CONFIG_DIRS|XDG_CURRENT_DESKTOP|XDG_DATA_DIRS|XDG_GREETER_DATA_DIR|XDG_MENU_PREFIX|XDG_RUNTIME_DIR|XDG_SEAT|XDG_SEAT_PATH|XDG_SESSION_DESKTOP|XDG_SESSION_ID|XDG_SESSION_PATH|XDG_SESSION_TYPE|XDG_VTNR|XMODIFIERS)\\b",t={pattern:/(^(["']?)\w+\2)[ \t]+\S.*/,lookbehind:!0,alias:"punctuation",inside:null},n={bash:t,environment:{pattern:RegExp("\\$"+e),alias:"constant"},variable:[{pattern:/\$?\(\([\s\S]+?\)\)/,greedy:!0,inside:{variable:[{pattern:/(^\$\(\([\s\S]+)\)\)/,lookbehind:!0},/^\$\(\(/],number:/\b0x[\dA-Fa-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:[Ee]-?\d+)?/,operator:/--|\+\+|\*\*=?|<<=?|>>=?|&&|\|\||[=!+\-*/%<>^&|]=?|[?~:]/,punctuation:/\(\(?|\)\)?|,|;/}},{pattern:/\$\((?:\([^)]+\)|[^()])+\)|`[^`]+`/,greedy:!0,inside:{variable:/^\$\(|^`|\)$|`$/}},{pattern:/\$\{[^}]+\}/,greedy:!0,inside:{operator:/:[-=?+]?|[!\/]|##?|%%?|\^\^?|,,?/,punctuation:/[\[\]]/,environment:{pattern:RegExp("(\\{)"+e),lookbehind:!0,alias:"constant"}}},/\$(?:\w+|[#?*!@$])/],entity:/\\(?:[abceEfnrtv\\"]|O?[0-7]{1,3}|U[0-9a-fA-F]{8}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{1,2})/};i.languages.bash={shebang:{pattern:/^#!\s*\/.*/,alias:"important"},comment:{pattern:/(^|[^"{\\$])#.*/,lookbehind:!0},"function-name":[{pattern:/(\bfunction\s+)[\w-]+(?=(?:\s*\(?:\s*\))?\s*\{)/,lookbehind:!0,alias:"function"},{pattern:/\b[\w-]+(?=\s*\(\s*\)\s*\{)/,alias:"function"}],"for-or-select":{pattern:/(\b(?:for|select)\s+)\w+(?=\s+in\s)/,alias:"variable",lookbehind:!0},"assign-left":{pattern:/(^|[\s;|&]|[<>]\()\w+(?:\.\w+)*(?=\+?=)/,inside:{environment:{pattern:RegExp("(^|[\\s;|&]|[<>]\\()"+e),lookbehind:!0,alias:"constant"}},alias:"variable",lookbehind:!0},parameter:{pattern:/(^|\s)-{1,2}(?:\w+:[+-]?)?\w+(?:\.\w+)*(?=[=\s]|$)/,alias:"variable",lookbehind:!0},string:[{pattern:/((?:^|[^<])<<-?\s*)(\w+)\s[\s\S]*?(?:\r?\n|\r)\2/,lookbehind:!0,greedy:!0,inside:n},{pattern:/((?:^|[^<])<<-?\s*)(["'])(\w+)\2\s[\s\S]*?(?:\r?\n|\r)\3/,lookbehind:!0,greedy:!0,inside:{bash:t}},{pattern:/(^|[^\\](?:\\\\)*)"(?:\\[\s\S]|\$\([^)]+\)|\$(?!\()|`[^`]+`|[^"\\`$])*"/,lookbehind:!0,greedy:!0,inside:n},{pattern:/(^|[^$\\])'[^']*'/,lookbehind:!0,greedy:!0},{pattern:/\$'(?:[^'\\]|\\[\s\S])*'/,greedy:!0,inside:{entity:n.entity}}],environment:{pattern:RegExp("\\$?"+e),alias:"constant"},variable:n.variable,function:{pattern:/(^|[\s;|&]|[<>]\()(?:add|apropos|apt|apt-cache|apt-get|aptitude|aspell|automysqlbackup|awk|basename|bash|bc|bconsole|bg|bzip2|cal|cargo|cat|cfdisk|chgrp|chkconfig|chmod|chown|chroot|cksum|clear|cmp|column|comm|composer|cp|cron|crontab|csplit|curl|cut|date|dc|dd|ddrescue|debootstrap|df|diff|diff3|dig|dir|dircolors|dirname|dirs|dmesg|docker|docker-compose|du|egrep|eject|env|ethtool|expand|expect|expr|fdformat|fdisk|fg|fgrep|file|find|fmt|fold|format|free|fsck|ftp|fuser|gawk|git|gparted|grep|groupadd|groupdel|groupmod|groups|grub-mkconfig|gzip|halt|head|hg|history|host|hostname|htop|iconv|id|ifconfig|ifdown|ifup|import|install|ip|java|jobs|join|kill|killall|less|link|ln|locate|logname|logrotate|look|lpc|lpr|lprint|lprintd|lprintq|lprm|ls|lsof|lynx|make|man|mc|mdadm|mkconfig|mkdir|mke2fs|mkfifo|mkfs|mkisofs|mknod|mkswap|mmv|more|most|mount|mtools|mtr|mutt|mv|nano|nc|netstat|nice|nl|node|nohup|notify-send|npm|nslookup|op|open|parted|passwd|paste|pathchk|ping|pkill|pnpm|podman|podman-compose|popd|pr|printcap|printenv|ps|pushd|pv|quota|quotacheck|quotactl|ram|rar|rcp|reboot|remsync|rename|renice|rev|rm|rmdir|rpm|rsync|scp|screen|sdiff|sed|sendmail|seq|service|sftp|sh|shellcheck|shuf|shutdown|sleep|slocate|sort|split|ssh|stat|strace|su|sudo|sum|suspend|swapon|sync|sysctl|tac|tail|tar|tee|time|timeout|top|touch|tr|traceroute|tsort|tty|umount|uname|unexpand|uniq|units|unrar|unshar|unzip|update-grub|uptime|useradd|userdel|usermod|users|uudecode|uuencode|v|vcpkg|vdir|vi|vim|virsh|vmstat|wait|watch|wc|wget|whereis|which|who|whoami|write|xargs|xdg-open|yarn|yes|zenity|zip|zsh|zypper)(?=$|[)\s;|&])/,lookbehind:!0},keyword:{pattern:/(^|[\s;|&]|[<>]\()(?:case|do|done|elif|else|esac|fi|for|function|if|in|select|then|until|while)(?=$|[)\s;|&])/,lookbehind:!0},builtin:{pattern:/(^|[\s;|&]|[<>]\()(?:\.|:|alias|bind|break|builtin|caller|cd|command|continue|declare|echo|enable|eval|exec|exit|export|getopts|hash|help|let|local|logout|mapfile|printf|pwd|read|readarray|readonly|return|set|shift|shopt|source|test|times|trap|type|typeset|ulimit|umask|unalias|unset)(?=$|[)\s;|&])/,lookbehind:!0,alias:"class-name"},boolean:{pattern:/(^|[\s;|&]|[<>]\()(?:false|true)(?=$|[)\s;|&])/,lookbehind:!0},"file-descriptor":{pattern:/\B&\d\b/,alias:"important"},operator:{pattern:/\d?<>|>\||\+=|=[=~]?|!=?|<<[<-]?|[&\d]?>>|\d[<>]&?|[<>][&=]?|&[>&]?|\|[&|]?/,inside:{"file-descriptor":{pattern:/^\d/,alias:"important"}}},punctuation:/\$?\(\(?|\)\)?|\.\.|[{}[\];\\]/,number:{pattern:/(^|\s)(?:[1-9]\d*|0)(?:[.,]\d+)?\b/,lookbehind:!0}},t.inside=i.languages.bash;for(var s=["comment","function-name","for-or-select","assign-left","parameter","string","environment","function","keyword","builtin","boolean","file-descriptor","operator","punctuation","number"],a=n.variable[1].inside,r=0;r<s.length;r++)a[s[r]]=i.languages.bash[s[r]];i.languages.sh=i.languages.bash,i.languages.shell=i.languages.bash})(Prism)});var qs=O((Tp,Mr)=>{"use strict";var Ft=require("obsidian"),{KNOWN_TOKENS:Ar,FONT_TOKENS:Lr}=Z(),{compileThemeNoteToObsidianCss:vd}=(gr(),Mt(mr)),{mapWebSelectorsToObsidian:Sd}=(wr(),Mt(br)),Rs=En(),De=Sr(),Ot="/* stnd-theme-v2 */",xd=typeof De=="string"?De:De?.css||"",Ed=new Set(Array.isArray(De?.packages)?De.packages:[]),Td=De&&typeof De=="object"&&De.files||{},Cd=["https://standard.garden","https://stnd.build"],Nd=Object.fromEntries(Object.entries(Rs).map(([i,e])=>[i,e.replace(/\[data-theme="/g,'body.stnd-adapter[data-stnd-theme="')]));function Ad(i){let e=window.Prism;window.Prism=i;try{i.languages.css||xr(),i.languages.typescript||Er(),i.languages.json||Tr(),i.languages.yaml||Cr(),i.languages.bash||Nr()}catch(t){console.error("[Standard] Failed to load bundled Prism languages:",t)}finally{e&&(window.Prism=e)}}var Bs=class{constructor(e,t){this.app=e,this.plugin=t,this.appliedClasses=new Set,this.appliedSnippetViewClasses=new Set,this.hasAppliedStartupSnapshot=!1,this.stndFrontmatterElement=null,this.stndThemeElement=null,this.lastAppliedCustomCss="",this.lastAppliedThemeSnippetCss="",this.lastAppliedThemePath="",this.lastAppliedThemeMtime=0,this.frontmatterUpdateTimeout=null,this.snapshotSaveTimeout=null,this.workspaceReadyTimeout=null,this.vaultFontsTimeout=null,this.startupRetryCount=0,this.themeCache={},this.vaultFontsCss="",this.fontFilesSignature="",this.fontFileCache={},this.isScanningVaultFonts=!1,this.isHydratingBundledFonts=!1,this.resolvedBundledFontsCss=null,this.themeNoteIndex=null,this.fontNoteIndex=null}getPluginDir(){return this.plugin.manifest?.dir||`${this.app.vault.configDir}/plugins/${this.plugin.manifest.id}`}async ensureBundledFontBinaries(){if(this.isHydratingBundledFonts)return;let e=Object.entries(Td);if(e.length!==0){this.isHydratingBundledFonts=!0;try{let t=`${this.getPluginDir()}/fonts`,n=this.app.vault.adapter;await n.exists(t)||await n.mkdir(t);let s=new Map;for(let[l,c]of e)await n.exists(`${t}/${l}`)||(s.has(c.pkg)||s.set(c.pkg,[]),s.get(c.pkg).push([l,c]));if(s.size===0)return;let a=this.app.vault.getMarkdownFiles(),r=/```css\b.*?\n([\s\S]*?)```/gi,o=0;for(let[l,c]of s.entries()){let d=a.find(u=>{let h=u.path.replace(/\\/g,"/");return h===`packages/fonts/${l}/README.md`||h.endsWith(`/packages/fonts/${l}/README.md`)});if(d)try{let h=[...(await this.app.vault.cachedRead(d)).matchAll(r)].map(m=>m[1].trim()).filter(Boolean).join(`
-
-`);h&&(await this.offloadFonts(h),o+=c.length)}catch(u){console.warn(`[Standard] Failed to hydrate bundled font package "${l}" from vault:`,u)}}for(let[,l]of s.entries())for(let[c,d]of l){let u=`${t}/${c}`;if(await n.exists(u)||!d.remoteAsset)continue;let h=encodeURIComponent(d.remoteAsset);for(let m of Cd)try{let p=`${m}/_astro/${h}`,f=await Ft.requestUrl({url:p,method:"GET"});if(f?.arrayBuffer&&f.arrayBuffer.byteLength>0){await n.writeBinary(u,f.arrayBuffer),o++;break}}catch{}}o>0&&(this.resolvedBundledFontsCss=null,this.ensureFontsElement())}finally{this.isHydratingBundledFonts=!1}}}decodeBase64ToArrayBuffer(e){if(typeof Ft.base64ToArrayBuffer=="function")return Ft.base64ToArrayBuffer(e);if(typeof Buffer<"u"){let s=Buffer.from(e,"base64");return s.buffer.slice(s.byteOffset,s.byteOffset+s.byteLength)}let t=window.atob(e),n=new Uint8Array(t.length);for(let s=0;s<t.length;s++)n[s]=t.charCodeAt(s);return n.buffer}resolveFontPlaceholders(e){if(!e||!e.includes("STND_FONT_URL:"))return e||"";let t=`${this.getPluginDir()}/fonts`,n=this.app.vault.adapter;return e.replace(/STND_FONT_URL:([^")]+)/g,(s,a)=>n.getResourcePath(`${t}/${a}`))}hashString(e){let t=3735928559^e.length,n=1103547991^e.length;for(let s=0,a;s<e.length;s++)a=e.charCodeAt(s),t=Math.imul(t^a,2654435761),n=Math.imul(n^a,1597334677);return t=Math.imul(t^t>>>16,2246822507)^Math.imul(n^n>>>13,3266489909),n=Math.imul(n^n>>>16,2246822507)^Math.imul(t^t>>>13,3266489909),(4294967296*(2097151&n)+(t>>>0)).toString(36)}async offloadFonts(e){if(!e||!e.includes(";base64,"))return e||"";let t=/url\(\s*['"]?data:([^"')]+)['"]?\s*\)/gi,n=[...e.matchAll(t)];if(n.length===0)return e;let s=`${this.getPluginDir()}/fonts`,a=this.app.vault.adapter;try{await a.exists(s)||await a.mkdir(s)}catch(c){return console.warn("[Standard] Could not create fonts cache directory:",c),e}let r=new Map,o=0;for(let c of n){let d=c[0];if(r.has(d))continue;let u=c[1];if(!u.includes(";base64,"))continue;let[h,m]=u.split(";base64,");if(!m)continue;let p=m.replace(/\s+/g,""),f=(h||"").toLowerCase(),g="woff2";f.includes("ttf")||f.includes("truetype")?g="ttf":f.includes("otf")||f.includes("opentype")?g="otf":f.includes("woff")&&!f.includes("woff2")&&(g="woff");let y=`font-${this.hashString(p)}.${g}`,k=`${s}/${y}`;try{if(!await a.exists(k)){let v=this.decodeBase64ToArrayBuffer(p);await a.writeBinary(k,v),o++,o%5===0&&await new Promise(T=>setTimeout(T,10))}r.set(d,`url("STND_FONT_URL:${y}")`)}catch(v){console.error("[Standard] Failed to offload base64 font:",v)}}let l=e;for(let[c,d]of r.entries())l=l.split(c).join(d);return l}isBundledFontNote(e){let n=String(e||"").replace(/\\/g,"/").match(/(?:^|\/)packages\/fonts\/([^/]+)\//);return n?Ed.has(n[1]):!1}isBundledThemeNote(e){let t=String(e||"").replace(/\\/g,"/");return t.includes("/packages/themes/")||t.startsWith("packages/themes/")}buildFontNoteIndex(){let e=new Map,t=this.app.vault.getMarkdownFiles();for(let n of t){let s=this.app.metadataCache.getFileCache(n),a=s?.frontmatter,r=a&&String(a.type||"").trim().toLowerCase()==="font",o=n.path.toLowerCase().includes("/fonts/")&&!this.isBundledFontNote(n.path);if(!r&&!o)continue;let l=new Set;a?.font&&l.add(String(a.font).trim()),a?.family&&l.add(String(a.family).trim()),a?.name&&l.add(String(a.name).trim()),a?.title&&l.add(String(a.title).trim()),Array.isArray(a?.aliases)&&a.aliases.forEach(d=>d&&l.add(String(d).trim()));let c=s?.headings?.find(d=>d.level===1)?.heading;c&&l.add(c.trim()),n.basename&&n.basename!=="README"&&l.add(n.basename.trim()),n.parent?.name&&l.add(n.parent.name.trim());for(let d of l){let u=d.toLowerCase(),h=u.replace(/[\s_]+/g,"-"),m=u.replace(/[\s_-]+/g,"");u&&!e.has(u)&&e.set(u,n),h&&!e.has(h)&&e.set(h,n),m&&!e.has(m)&&e.set(m,n)}}return e.size>0&&(this.fontNoteIndex=e),e}invalidateFontNoteIndex(){this.fontNoteIndex=null}findFontNote(e){if(!e)return null;let t=String(e).trim().replace(/^['"]|['"]$/g,""),n=t.toLowerCase(),s=n.replace(/[\s_]+/g,"-"),a=n.replace(/[\s_-]+/g,""),r=this.fontNoteIndex||this.buildFontNoteIndex(),o=r.get(n)||r.get(s)||r.get(a);if(o)return o;let l=this.app.metadataCache.getFirstLinkpathDest(t,"");if(l&&this.isFontNote(l))return l;let c=this.app.vault.getMarkdownFiles();for(let d of c){let u=d.path.toLowerCase();if(u.includes(`/${n}/`)||u.includes(`/${s}/`)||u.includes(`/${a}/`)||d.basename.toLowerCase()===n||d.parent&&d.parent.name.toLowerCase()===n)return d}return null}async registerFontBinary(e,t,n={}){try{if(typeof FontFace<"u"&&typeof document.fonts<"u"){let s=new FontFace(e,t,n);return await s.load(),document.fonts.add(s),!0}}catch(s){console.warn(`[Standard] Native FontFace load error for "${e}":`,s)}return!1}async hydrateFontNote(e,t){if(!e)return!1;let n=`${this.getPluginDir()}/fonts`,s=this.app.vault.adapter;try{let a=await this.app.vault.read(e),r=/```css\b.*?\n([\s\S]*?)```/gi,o=[...a.matchAll(r)].map(u=>u[1].trim()).filter(Boolean).join(`
-
-`);if(!o)return!1;let l=o.split("@font-face");for(let u of l){let h=u.indexOf("{"),m=u.indexOf("}",h);if(h===-1||m===-1)continue;let p=u.slice(h+1,m),f=p.match(/font-family:\s*['"]?([^'";]+)['"]?/i),g=p.match(/font-weight:\s*([^;]+);/i),b=p.match(/font-style:\s*([^;]+);/i),y=p.indexOf("data:");if(f&&y!==-1){let k=p.slice(y),v=k.search(/['"\)]/),T=v!==-1?k.slice(0,v):k;if(T.includes(";base64,")){let[,C]=T.split(";base64,"),I=(C||"").replace(/\s+/g,"");if(I){let S=f[1].trim(),x=this.decodeBase64ToArrayBuffer(I),w={};g&&(w.weight=g[1].trim()),b&&(w.style=b[1].trim()),await this.registerFontBinary(S,x,w)}}}}let c=await this.offloadFonts(o),d=`${e.stat?.mtime||0}:${e.stat?.size||0}`;return this.fontFileCache[e.path]={stamp:d,css:c},this.vaultFontsCss.includes(c)||(this.vaultFontsCss=[this.vaultFontsCss,c].filter(Boolean).join(`
-
-`)),this.ensureFontsElement(),await this.saveFontCacheToFile(),!0}catch(a){return console.warn(`[Standard] Failed to hydrate font note "${t}":`,a),!1}}async ensureThemeFonts(e,t){if(!e)return;let n=new Set,s=/--(?:font-text|font-header|font-monospace|font-interface)\s*:\s*([^;]+);/g,a=[...(t||"").matchAll(s)];for(let r of a){let l=r[1].trim().split(",").map(c=>c.trim().replace(/^['"]|['"]$/g,""));for(let c of l)c&&!c.startsWith("var(")&&!c.startsWith("-apple-")&&!["sans-serif","serif","monospace","system-ui"].includes(c)&&n.add(c)}if(n.size!==0)for(let r of n){if(typeof document.fonts<"u"&&document.fonts.check(`16px "${r}"`))continue;let l=this.findFontNote(r);l&&await this.hydrateFontNote(l,r)}}isFontNote(e){if(!e||e.extension!=="md"||e.path.includes("node_modules")||e.path.startsWith(".")||this.isBundledFontNote(e.path))return!1;let t=this.app.metadataCache.getFileCache(e)?.frontmatter;if(t&&String(t.type||"").trim().toLowerCase()==="font")return!0;let n=e.path.toLowerCase();return!!(n.includes("/fonts/")&&(e.name==="README.md"||n.endsWith(".md")))}isThemeNote(e){if(!e||e.extension!=="md"||e.path.includes("node_modules")||e.path.startsWith("."))return!1;let t=this.app.metadataCache.getFileCache(e)?.frontmatter;return t?String(t.type||"").trim().toLowerCase()==="theme":!1}buildThemeNoteIndex(){let e=new Map,t=this.app.vault.getMarkdownFiles();for(let n of t){let s=this.app.metadataCache.getFileCache(n)?.frontmatter;if(!s||String(s.type||"").trim().toLowerCase()!=="theme")continue;let r=(s.theme!=null&&String(s.theme).trim()?String(s.theme).trim():s.id!=null&&String(s.id).trim()?String(s.id).trim():n.basename.trim()).toLowerCase();if(!r)continue;let o=e.get(r);(!o||this.isBundledThemeNote(o.path))&&e.set(r,n)}return this.themeNoteIndex=e,e}invalidateThemeNoteIndex(){this.themeNoteIndex=null,this.fontNoteIndex=null}findThemeNote(e){if(!e)return null;let t=String(e).trim().toLowerCase(),s=(this.themeNoteIndex||this.buildThemeNoteIndex()).get(t);if(s)return s;let a=this.app.metadataCache.getFirstLinkpathDest(e,"");return a&&this.isThemeNote(a)?a:null}getAvailableThemes(){let e=new Map;for(let n of Object.keys(Rs)){let s=n.trim().toLowerCase();e.set(s,{id:s,name:s.charAt(0).toUpperCase()+s.slice(1),source:"standard"})}let t=this.themeNoteIndex||this.buildThemeNoteIndex();for(let[n,s]of t.entries())e.has(n)||e.set(n,{id:n,name:n.charAt(0).toUpperCase()+n.slice(1),source:"vault",path:s.path});return Array.from(e.values()).sort((n,s)=>n.id.localeCompare(s.id))}resolveTheme(e,t=null){if(e&&String(e.type||"").trim().toLowerCase()==="theme"){let a=e.theme!=null&&String(e.theme).trim()?String(e.theme).trim():e.id!=null&&String(e.id).trim()?String(e.id).trim():t?.basename||this.app.workspace.getActiveFile()?.basename||"";return String(a).trim().toLowerCase()}let n=e&&e.theme!=null?String(e.theme).trim().toLowerCase():"";return n==="default"||n==="standard"?"":n||(e&&Object.keys(e).some(a=>Ar.has(a))?"":this.plugin.settings.defaultTheme?String(this.plugin.settings.defaultTheme).trim().toLowerCase():"")}getCurrentThemeInfo(){let e=this.app.workspace.getActiveFile(),t=e?this.app.metadataCache.getFileCache(e)?.frontmatter??null:null,n=this.resolveTheme(t,e),s=n?this.findThemeNote(n):null;return{activeFile:e,themeNote:s}}shouldRefreshForChangedFile(e){if(!e)return!0;let{activeFile:t,themeNote:n}=this.getCurrentThemeInfo();return!!(t&&e.path===t.path||n&&e.path===n.path||this.isThemeNote(e))}scheduleVaultFontsRescan(e=250){this.vaultFontsTimeout&&clearTimeout(this.vaultFontsTimeout),this.vaultFontsTimeout=setTimeout(()=>{this.scanVaultFonts()},e)}async load(){await Promise.all([this.loadThemeCacheFromFile(),this.loadFontCacheFromFile()]),this.ensureThemeElement(),this.ensureFontsElement(),this.plugin.registerMarkdownPostProcessor(async e=>{let t=e.querySelectorAll('pre > code[class*="language-"]:not(.is-highlighted)');if(!t.length)return;let n;try{n=await Ft.loadPrism()}catch{return}!n||typeof n.highlight!="function"||(Ad(n),t.forEach(s=>{if(s.querySelector(".token")){s.classList.add("is-highlighted");return}let a=s.className.match(/language-(\S+)/);if(!a)return;let r=n.languages[a[1]];if(r)try{s.innerHTML=n.highlight(s.textContent,r,a[1]),s.classList.add("is-highlighted")}catch{}}))}),this.plugin.registerEvent(this.app.workspace.on("active-leaf-change",()=>{this.updateBodyClasses(),this.updateModeClasses()})),this.plugin.registerEvent(this.app.metadataCache.on("changed",e=>{this.isThemeNote(e)&&this.invalidateThemeNoteIndex(),(this.isFontNote(e)||e&&this.fontFileCache[e.path])&&(this.invalidateFontNoteIndex(),this.scheduleVaultFontsRescan()),this.shouldRefreshForChangedFile(e)&&(clearTimeout(this.frontmatterUpdateTimeout),this.frontmatterUpdateTimeout=setTimeout(()=>{this.updateBodyClasses()},50))})),this.plugin.registerEvent(this.app.vault.on("delete",e=>{this.invalidateThemeNoteIndex(),this.invalidateFontNoteIndex(),e&&this.fontFileCache[e.path]&&this.scheduleVaultFontsRescan()})),this.plugin.registerEvent(this.app.vault.on("rename",(e,t)=>{this.invalidateThemeNoteIndex(),this.invalidateFontNoteIndex(),(this.isFontNote(e)||t&&this.fontFileCache[t])&&this.scheduleVaultFontsRescan()})),this.plugin.registerEvent(this.app.workspace.on("layout-change",()=>{this._modeClassesTimeout&&clearTimeout(this._modeClassesTimeout),this._modeClassesTimeout=setTimeout(()=>{this.updateModeClasses()},200)})),this.updateModeClasses(),this.app?.workspace?.onLayoutReady?this.app.workspace.onLayoutReady(()=>{this.onWorkspaceReady()}):this.app.workspace.on("layout-ready",()=>{this.onWorkspaceReady()})}async unload(){this._modeClassesTimeout&&clearTimeout(this._modeClassesTimeout),this.frontmatterUpdateTimeout&&clearTimeout(this.frontmatterUpdateTimeout),this.workspaceReadyTimeout&&clearTimeout(this.workspaceReadyTimeout),this.vaultFontsTimeout&&clearTimeout(this.vaultFontsTimeout),this.snapshotSaveTimeout&&clearTimeout(this.snapshotSaveTimeout),document.body.removeAttribute("data-stnd-theme"),this.stndThemeElement&&this.stndThemeElement.remove(),this.cleanup(),this.clearModeClasses()}onWorkspaceReady(){this.workspaceReadyTimeout=setTimeout(()=>{this.updateBodyClasses(),this.applyStartupSnapshotSynchronously(),this.ensureBundledFontBinaries(),this.scanVaultFonts()},50),setTimeout(()=>{this.invalidateFontNoteIndex(),this.invalidateThemeNoteIndex(),this.scanVaultFonts();let{themeNote:e}=this.getCurrentThemeInfo();if(e){let t=(e.basename||"").toLowerCase();this.ensureThemeFonts(t,this.lastAppliedThemeSnippetCss)}},2e3)}ensureThemeElement(){let e=document.getElementById("stnd-theme");e||(e=document.createElement("style"),e.id="stnd-theme",document.head.appendChild(e)),this.stndThemeElement=e}ensureFontsElement(){let e=document.getElementById("stnd-fonts");e||(e=document.createElement("style"),e.id="stnd-fonts",document.head.appendChild(e));try{this.resolvedBundledFontsCss==null&&(this.resolvedBundledFontsCss=this.resolveFontPlaceholders(xd));let t=this.resolveFontPlaceholders(this.vaultFontsCss),n=[this.resolvedBundledFontsCss,t].filter(Boolean).join(`
-
-`);e.textContent!==n&&(e.textContent=n)}catch(t){console.warn("[Standard] Failed to load generated fonts:",t)}}async loadFontCacheFromFile(){let e=`${this.getPluginDir()}/cache-fonts.json`;try{if(await this.app.vault.adapter.exists(e)){let t=await this.app.vault.adapter.read(e),n=JSON.parse(t)||{};this.vaultFontsCss=n.vaultFontsCss||"",this.fontFilesSignature=n.fontFilesSignature||"",this.fontFileCache=n.fontFileCache||{}}}catch(t){console.warn("[Standard] Failed to load font cache:",t)}}async saveFontCacheToFile(){let e=`${this.getPluginDir()}/cache-fonts.json`;try{await this.app.vault.adapter.write(e,JSON.stringify({vaultFontsCss:this.vaultFontsCss,fontFilesSignature:this.fontFilesSignature,fontFileCache:this.fontFileCache},null,2))}catch(t){console.warn("[Standard] Failed to save font cache:",t)}}async scanVaultFonts(){if(!this.isScanningVaultFonts){this.isScanningVaultFonts=!0;try{let e=this.app.vault.getMarkdownFiles().filter(u=>this.isFontNote(u)).sort((u,h)=>u.path.localeCompare(h.path)),t=e.map(u=>`${u.path}:${u.stat?.mtime||0}:${u.stat?.size||0}`).join("|"),n=`${this.getPluginDir()}/fonts`,s=this.app.vault.adapter,a=!0;if(this.vaultFontsCss){let u=[...this.vaultFontsCss.matchAll(/STND_FONT_URL:([^")]+)/g)].map(h=>h[1]);if(u.length>0){for(let h of u.slice(0,5))if(!await s.exists(`${n}/${h}`)){a=!1;break}}}if(t===this.fontFilesSignature&&a&&(e.length===0||this.vaultFontsCss&&!this.vaultFontsCss.includes(";base64,")))return;let r={},o=[],l=t!==this.fontFilesSignature,c=0,d=/```css\b.*?\n([\s\S]*?)```/gi;for(let u of e){let h=`${u.stat?.mtime||0}:${u.stat?.size||0}`,m=this.fontFileCache[u.path];if(m&&m.stamp===h&&m.css!=null&&!m.css.includes(";base64,")){let p=[...m.css.matchAll(/STND_FONT_URL:([^")]+)/g)].map(g=>g[1]);if(p.length>0?(await Promise.all(p.map(g=>s.exists(`${n}/${g}`)))).every(Boolean):!0){r[u.path]=m,m.css&&o.push(m.css);continue}}try{let f=[...(await this.app.vault.cachedRead(u)).matchAll(d)].map(b=>b[1].trim()).filter(Boolean).join(`
-
-`),g=f?await this.offloadFonts(f):"";r[u.path]={stamp:h,css:g},g&&o.push(g),l=!0,c++,c%5===0&&(this.vaultFontsCss=o.join(`
-
-`),this.ensureFontsElement())}catch(p){console.warn(`[Standard] Failed to process font note "${u.path}":`,p)}}this.fontFileCache=r,this.fontFilesSignature=t,this.vaultFontsCss=o.join(`
-
-`),this.ensureFontsElement(),l&&await this.saveFontCacheToFile()}finally{this.isScanningVaultFonts=!1}}}async clearCachesAndRebuild(){this.themeCache={},this.lastAppliedThemeSnippetCss="",this.lastAppliedThemePath="",this.lastAppliedThemeMtime=0,this.vaultFontsCss="",this.fontFilesSignature="",this.fontFileCache={},this._lastBodyClassesKey="",this.invalidateThemeNoteIndex(),await Promise.all([this.saveThemeCacheToFile(),this.saveFontCacheToFile()]),await this.ensureBundledFontBinaries(),await this.scanVaultFonts(),await this.updateBodyClasses(!0)}applyThemeCss(e,t){if(!this.stndThemeElement)return;let n=this.resolveFontPlaceholders(t),r=[!(!!n&&n.startsWith(Ot)&&!!(this.lastAppliedThemePath||e&&this.themeCache[e]))&&e&&Nd[e]||"",n].filter(Boolean).join(`
-
-`);this.stndThemeElement.textContent!==r&&(this.stndThemeElement.textContent=r)}async loadThemeCacheFromFile(){let e=`${this.getPluginDir()}/cache-themes.json`;try{if(await this.app.vault.adapter.exists(e)){let t=await this.app.vault.adapter.read(e);this.themeCache=JSON.parse(t)||{}}}catch(t){console.warn("[Standard] Failed to load theme cache:",t)}}async saveThemeCacheToFile(){let e=`${this.getPluginDir()}/cache-themes.json`;try{await this.app.vault.adapter.write(e,JSON.stringify(this.themeCache,null,2))}catch(t){console.warn("[Standard] Failed to save theme cache:",t)}}createStyleElements(){this.ensureThemeElement();let e=document.getElementById("stnd-frontmatter");e||(e=document.createElement("style"),e.id="stnd-frontmatter",this.stndThemeElement&&this.stndThemeElement.nextSibling?document.head.insertBefore(e,this.stndThemeElement.nextSibling):document.head.appendChild(e)),this.stndFrontmatterElement=e}cleanup(){this.clearAllClasses(),this.clearSnippetViewClasses(),this.clearFrontmatterProperties(),this.clearThemeSnippet();let e=document.getElementById("stnd-fonts");e&&e.remove()}saveStartupSnapshot(e,t){clearTimeout(this.snapshotSaveTimeout),this.snapshotSaveTimeout=setTimeout(async()=>{let n=t&&t.theme!=null?String(t.theme).trim():"",s=Array.from(e).map(r=>r.replace("cssclass-","")),a=this.plugin.settings?.startupSnapshot;a&&a.theme===n&&a.customCss===(this.lastAppliedCustomCss||"")&&Array.isArray(a.cssClasses)&&a.cssClasses.length===s.length&&a.cssClasses.every((r,o)=>r===s[o])||(this.plugin.settings.startupSnapshot={cssClasses:s,theme:n,customCss:this.lastAppliedCustomCss},await this.plugin.saveSettings())},1e3)}getStructuralClasses(){return["stnd-callouts","stnd-better-highlights","stnd-code-tweaks","stnd-subdued-links","stnd-clean-frontmatter","stnd-text-trim","stnd-base-tweaks","stnd-clean-transclusions"]}async updateBodyClasses(e=!1){let t=this.app.workspace.getActiveFile(),n=!!this.plugin.settings.enableDesignSystem,s=String(this.plugin.settings.defaultTheme||"").trim().toLowerCase(),a=t?`${t.path}:${t.stat?.mtime||0}:${n}:${s}`:`__none__:${n}:${s}`;if(!e&&a===this._lastBodyClassesKey)return;this._lastBodyClassesKey=a;let r=new Set,o=null;if(this.plugin.settings.enableDesignSystem&&(r.add("stnd-adapter"),this.getStructuralClasses().forEach(c=>r.add(c))),t&&(o=this.app.metadataCache.getFileCache(t)?.frontmatter??null,o)){let c=o.cssclasses||o.cssClasses;c&&(Array.isArray(c)?c:[c]).forEach(p=>{typeof p=="string"&&p.trim().length>0&&r.add("cssclass-"+p.trim().replace(/\s+/g,"-"))});let d=(this.plugin.settings.keyPrefix||"")+this.plugin.settings.publishKey,u=o[d];if(u===!0||u==="true"||u==="public"||u==="unlisted"||u==="private"){r.add("stnd-note-published");let m=String(o.visibility||u||"").toLowerCase().trim();m==="public"?r.add("stnd-note-public"):m==="unlisted"?r.add("stnd-note-unlisted"):m==="private"&&r.add("stnd-note-private")}}let l=document.body.classList;this.appliedClasses.forEach(c=>{r.has(c)||l.remove(c)}),r.forEach(c=>{if(!this.appliedClasses.has(c))try{l.add(c)}catch(d){if(d instanceof DOMException)new Ft.Notice(`Stnd: Invalid CSS class found: "${c}". Check your frontmatter for classes with spaces or special characters.`);else throw d}}),this.appliedClasses=r,this.plugin.settings.enableDesignSystem?t?o?(this.applyFrontmatter(o),await this.applyTheme(o)):await this.applyTheme(null):await this.applyTheme(null):(this.clearFrontmatterProperties(),this.clearThemeSnippet(),document.body.removeAttribute("data-stnd-theme"),this.applyThemeCss(null,"")),this.saveStartupSnapshot(r,o)}async applyTheme(e){let t=this.app.workspace.getActiveFile(),n=this.resolveTheme(e,t);if(n?document.body.setAttribute("data-stnd-theme",n):document.body.removeAttribute("data-stnd-theme"),!n){this.clearThemeSnippet(),this.applyThemeCss(null,"");return}let s=this.findThemeNote(n),a=!!(s&&this.isBundledThemeNote(s.path)),r=!!(s&&t&&t.path===s.path),o=!r&&!a?this.themeCache[n]:"",l="";if(o&&o.startsWith(Ot)?(l=o,this.lastAppliedThemeSnippetCss=l,this.applyThemeCss(n,l)):(this.themeCache[n]&&!String(this.themeCache[n]).startsWith(Ot)&&delete this.themeCache[n],this.lastAppliedThemeSnippetCss&&this.clearThemeSnippet(),this.applyThemeCss(n,"")),!s||Rs[n]&&a&&!r){l||this.clearThemeSnippet();return}if(this.lastAppliedThemePath===s.path&&this.lastAppliedThemeMtime===s.stat.mtime){this.lastAppliedThemeSnippetCss&&await this.ensureThemeFonts(n,this.lastAppliedThemeSnippetCss);return}try{let c=await this.app.vault.read(s),d=this.app.metadataCache.getFileCache(s)?.frontmatter??void 0,u=vd(c,{themeId:n,frontmatter:d,mapSelectors:Sd}),h=u?`${Ot}
-${u}`:"";if(h=await this.offloadFonts(h),await this.ensureThemeFonts(n,h),h!==this.lastAppliedThemeSnippetCss){if(this.lastAppliedThemeSnippetCss=h,this.lastAppliedThemePath=s.path,this.lastAppliedThemeMtime=s.stat.mtime,this.applyThemeCss(n,h),!a){this.themeCache[n]=h;let m=Object.keys(this.themeCache);m.length>20&&delete this.themeCache[m[0]],await this.saveThemeCacheToFile()}}else this.lastAppliedThemePath=s.path,this.lastAppliedThemeMtime=s.stat.mtime}catch(c){console.error(`Standard: Error loading theme note "${s.path}":`,c),l||this.clearThemeSnippet()}}clearThemeSnippet(){this.lastAppliedThemeSnippetCss="",this.lastAppliedThemePath="",this.lastAppliedThemeMtime=0}clearAllClasses(){this.appliedClasses.forEach(e=>{document.body.classList.remove(e)}),this.appliedClasses.clear()}clearSnippetViewClasses(){if(!this.appliedSnippetViewClasses||this.appliedSnippetViewClasses.size===0)return;let e=document.querySelector(".mod-root .workspace-leaf.mod-active .workspace-leaf-content");if(!e){this.appliedSnippetViewClasses.clear();return}let t=e.querySelectorAll(".markdown-source-view, .markdown-preview-view");this.appliedSnippetViewClasses.forEach(n=>{t.forEach(s=>s.classList.remove(n))}),this.appliedSnippetViewClasses.clear()}addClassToViews(e){let t=document.querySelector(".mod-root .workspace-leaf.mod-active .workspace-leaf-content");if(!t)return;t.querySelectorAll(".markdown-source-view, .markdown-preview-view").forEach(s=>s.classList.add(e)),this.appliedSnippetViewClasses.add(e)}applyStartupSnapshotSynchronously(){if(this.hasAppliedStartupSnapshot)return;let e=this.plugin.settings?.startupSnapshot;if(!e){this.hasAppliedStartupSnapshot=!0;return}if(Array.isArray(e.cssClasses)&&e.cssClasses.forEach(t=>{if(typeof t=="string"&&t.trim().length>0){let n="cssclass-"+t.trim();document.body.classList.add(n),this.appliedClasses.add(n)}}),this.plugin.settings.enableDesignSystem&&(document.body.classList.add("stnd-adapter"),this.appliedClasses.add("stnd-adapter"),this.getStructuralClasses().forEach(t=>{document.body.classList.add(t),this.appliedClasses.add(t)})),this.plugin.settings.enableDesignSystem){let t=e.theme||this.plugin.settings.defaultTheme||"";t&&document.body.setAttribute("data-stnd-theme",t),this.createStyleElements(),this.ensureFontsElement();let n=t&&this.themeCache[t]||"",s=n.startsWith(Ot)?n:"";s&&this.ensureThemeFonts(t,s),this.applyThemeCss(t,s),this.lastAppliedThemeSnippetCss=s,e.customCss&&this.stndFrontmatterElement&&(this.stndFrontmatterElement.textContent=e.customCss,this.lastAppliedCustomCss=e.customCss)}else this.createStyleElements();this.hasAppliedStartupSnapshot=!0}clearModeViewClasses(){let e=document.querySelector(".mod-root .workspace-leaf.mod-active .workspace-leaf-content");if(!e)return;let t=e.querySelectorAll(".markdown-source-view, .markdown-preview-view");["stnd-reading","stnd-editing","stnd-source","stnd-canvas","stnd-empty","stnd-base","stnd-webviewer","stnd-note"].forEach(s=>{t.forEach(a=>a.classList.remove(s)),this.appliedSnippetViewClasses&&this.appliedSnippetViewClasses.delete(s)})}applyFrontmatter(e){if(e&&String(e.type||"").trim().toLowerCase()==="theme"){this.clearFrontmatterProperties();return}let t={},n=new Set;for(let[s,a]of Object.entries(e))if(Ar.has(s)){let r="--"+s;t[r]=a,Lr.has(s)&&String(a).split(",").map(l=>l.trim().replace(/['"]/g,"")).forEach(l=>n.add(l))}if(Object.keys(t).length>0){if(!this.stndFrontmatterElement||!document.getElementById("stnd-frontmatter")){this.stndFrontmatterElement=document.createElement("style"),this.stndFrontmatterElement.id="stnd-frontmatter";let l=document.getElementById("stnd-theme");l&&l.nextSibling?document.head.insertBefore(this.stndFrontmatterElement,l.nextSibling):document.head.appendChild(this.stndFrontmatterElement)}let s=this.stndFrontmatterElement,a=Array.from(n).map(l=>`@import url('https://fonts.googleapis.com/css2?family=${l.replace(/\s+/g,"+")}&display=swap');`).join(`
-`),r=Object.entries(t).map(([l,c])=>{let d=l.slice(2),h=Lr.has(d)&&typeof c=="string"&&c.includes(" ")&&!c.startsWith("'")&&!c.startsWith('"')?"'"+c+"'":c;return`  ${l}: ${h} !important;`}).join(`
-`),o=[a,`html body {
-${r}
-}`].filter(Boolean).join(`
-
-`);if(o===this.lastAppliedCustomCss)return;s.textContent=o,this.lastAppliedCustomCss=o}else this.clearFrontmatterProperties()}clearFrontmatterProperties(){this.stndFrontmatterElement&&(this.stndFrontmatterElement.textContent!==""||this.lastAppliedCustomCss!=="")&&(this.stndFrontmatterElement.textContent="",this.lastAppliedCustomCss="")}updateModeClasses(){let e=document.body,t=document.querySelector(".mod-root .workspace-leaf.mod-active .workspace-leaf-content");if(!t)return;let n=t.getAttribute("data-type"),s=t.getAttribute("data-mode"),a=t.querySelector(".markdown-source-view"),r=a?a.classList.contains("is-live-preview"):!1,o=`${n}|${s}|${r}`;if(t===this._lastModeLeafEl&&o===this._lastModeSignature)return;this._lastModeLeafEl=t,this._lastModeSignature=o,this.clearModeClasses(),this.clearModeViewClasses();let l=null;switch(n){case"markdown":e.classList.add("stnd-note"),this.addClassToViews("stnd-note"),s==="preview"?(l="reading",e.classList.add("stnd-reading"),this.addClassToViews("stnd-reading")):s==="source"&&(l="editing",e.classList.add("stnd-editing"),this.addClassToViews("stnd-editing"),a&&!r&&(e.classList.add("stnd-source"),this.addClassToViews("stnd-source")));break;case"canvas":l="canvas",e.classList.add("stnd-canvas"),this.addClassToViews("stnd-canvas");break;case"empty":l="empty",e.classList.add("stnd-empty"),this.addClassToViews("stnd-empty");break;case"webviewer":l="webviewer",e.classList.add("stnd-webviewer"),this.addClassToViews("stnd-webviewer");break;case"bases":l="base",e.classList.add("stnd-base"),this.addClassToViews("stnd-base");break}}clearModeClasses(){["stnd-reading","stnd-editing","stnd-source","stnd-canvas","stnd-empty","stnd-base","stnd-webviewer","stnd-note"].forEach(t=>{document.body.classList.remove(t),this.appliedClasses.delete(t)})}};Mr.exports={DesignSystemFeature:Bs}});var js=O((Cp,Ir)=>{"use strict";var Us=class{constructor(e,t){this.app=e,this.plugin=t,this.revealContainer=null,this.mutationObserver=null,this.isSlidesOpen=!1,this.lastActiveFile=null,this.resizeHandler=()=>this.fitAllSlides(),this.slideChangedHandler=n=>{let s=n?.currentSlide||this.getCurrentSlide();s&&(this.layoutSlide(s),this.fitSlide(s))}}async load(){this.plugin.registerEvent(this.app.workspace.on("active-leaf-change",e=>{let t=e?.view?.file||this.app.workspace.getActiveFile();t&&(this.lastActiveFile=t)})),this.lastActiveFile=this.app.workspace.getActiveFile(),this.setupObserver()}async unload(){this.mutationObserver&&(this.mutationObserver.disconnect(),this.mutationObserver=null),this.onExitSlides()}setupObserver(){this.mutationObserver=new MutationObserver(()=>{this.checkSlidesMode()}),this.mutationObserver.observe(document.body,{childList:!0,subtree:!0}),this.checkSlidesMode()}checkSlidesMode(){let e=document.querySelector(".reveal");e&&!this.isSlidesOpen?this.onEnterSlides(e):!e&&this.isSlidesOpen&&this.onExitSlides()}onEnterSlides(e){this.isSlidesOpen=!0,this.revealContainer=e,document.body.classList.add("stnd-slides-active"),this.ensureThemeActive(),e.addEventListener("slidechanged",this.slideChangedHandler),e.addEventListener("ready",()=>this.applyLayoutsAndFit()),window.addEventListener("resize",this.resizeHandler),this.slidesObserver=new MutationObserver(n=>{for(let s of n)if(s.type==="attributes"&&s.attributeName==="class"){let a=s.target;a&&a.tagName==="SECTION"&&a.classList.contains("present")&&(this.layoutSlide(a),this.fitSlide(a))}});let t=e.querySelector(".slides");t&&this.slidesObserver.observe(t,{attributes:!0,subtree:!0,attributeFilter:["class"]}),window.requestAnimationFrame(()=>{this.applyLayoutsAndFit()})}onExitSlides(){this.slidesObserver&&(this.slidesObserver.disconnect(),this.slidesObserver=null),this.revealContainer&&(this.revealContainer.removeEventListener("slidechanged",this.slideChangedHandler),this.revealContainer.querySelectorAll(".slides section").forEach(t=>{t.style.zoom="",t.style.width=""}),this.revealContainer=null),window.removeEventListener("resize",this.resizeHandler),document.body.classList.remove("stnd-slides-active"),this.isSlidesOpen=!1}ensureThemeActive(){let e=this.app.workspace.getActiveFile()||this.lastActiveFile;if(e&&this.plugin.design){let t=this.app.metadataCache.getFileCache(e);t?.frontmatter&&(this.plugin.design.applyTheme(t.frontmatter),this.plugin.design.applyFrontmatter(t.frontmatter))}}getCurrentSlide(){if(!this.revealContainer)return null;let e=this.revealContainer.querySelector(".slides > section.present")||this.revealContainer.querySelector(".slides > section");return e?e.querySelector("section.present")||e:null}applyLayoutsAndFit(){if(!this.revealContainer)return;let e=Array.from(this.revealContainer.querySelectorAll(".slides section")).filter(t=>t.querySelectorAll("section").length===0);for(let t of e)this.layoutSlide(t);this.fitAllSlides()}layoutSlide(e){if(!e||e.dataset.stndLayoutApplied)return;e.classList.remove("stnd-layout-cover","stnd-layout-gallery","stnd-layout-gallery-2","stnd-layout-gallery-3","stnd-layout-gallery-4","stnd-layout-split","stnd-layout-hero");let t=Array.from(e.querySelectorAll("img"));if(t.length===0){let r=e.querySelector("h1"),o=e.querySelector("ul, ol, table, pre:not(.frontmatter)");r&&!o&&e.classList.add("stnd-layout-cover"),e.dataset.stndLayoutApplied="true";return}let n=[];t.forEach(r=>{let o=r;for(;o.parentElement&&o.parentElement!==e;)o=o.parentElement;n.includes(o)||n.push(o)});let s=Array.from(e.children).filter(r=>!n.includes(r)&&!r.matches("pre.frontmatter")),a=s.some(r=>r.matches("h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .callout, table, pre:not(.frontmatter)"));if(n.length>=2&&!e.querySelector("ul, ol, table, pre:not(.frontmatter), blockquote")){let r=Math.min(n.length,4);e.classList.add("stnd-layout-gallery",`stnd-layout-gallery-${r}`);let o=document.createElement("div");o.className=`stnd-images-grid stnd-images-grid-${r}`,n.forEach(l=>o.appendChild(l)),e.appendChild(o),e.dataset.stndLayoutApplied="true";return}if(a&&n.length>0){e.classList.add("stnd-layout-split");let r=document.createElement("div");r.className="stnd-slide-split";let o=document.createElement("div");o.className="stnd-slide-text";let l=document.createElement("div");l.className="stnd-slide-media";let c=s.find(u=>u.matches("h1, h2, h3"));s.filter(u=>u!==c).forEach(u=>o.appendChild(u)),n.forEach(u=>l.appendChild(u)),r.appendChild(o),r.appendChild(l),c&&e.appendChild(c),e.appendChild(r),e.dataset.stndLayoutApplied="true";return}if(n.length===1&&!a){e.classList.add("stnd-layout-hero"),e.dataset.stndLayoutApplied="true";return}e.dataset.stndLayoutApplied="true"}fitAllSlides(){if(!this.revealContainer)return;let e=Array.from(this.revealContainer.querySelectorAll(".slides section")).filter(t=>t.querySelectorAll("section").length===0);for(let t of e)this.fitSlide(t)}fitSlide(e){!e||!e.isConnected||(e.style.zoom="",e.style.width="")}};Ir.exports={SlidesFeature:Us}});var Ae=O((Np,_r)=>{"use strict";var{setIcon:Ld}=require("obsidian");function Md(i,e){let t=i.createDiv({cls:"stnd-modal-header"}),n=t.createSpan({cls:"stnd-modal-icon"});Ld(n,"stnd-garden");let s=t.createEl("h3",{text:e,cls:"stnd-modal-title"});return{headerEl:t,iconEl:n,titleEl:s}}_r.exports={renderModalHeader:Md}});var Tn=O((Ap,Fr)=>{"use strict";var Id=require("obsidian"),{renderModalHeader:_d}=Ae(),Ks=class extends Id.Modal{constructor(e,t,n,s,a,r="Standard Garden"){super(e),this.message=t,this.confirmText=n,this.onConfirm=s,this.onCancel=a||(()=>{}),this.title=r}onOpen(){let{contentEl:e}=this;e.addClass("stnd-modal"),_d(e,this.title),this.message.split(`
-`).filter(Boolean).forEach((a,r)=>{let o=e.createEl("p",{text:a,cls:r===0?"stnd-modal-message":"stnd-modal-detail"})});let t=e.createEl("div",{cls:"stnd-modal-btns"});t.createEl("button",{text:"Cancel",cls:"stnd-modal-btn-cancel"}).addEventListener("click",()=>{this._settled=!0,this.close(),this.onCancel()}),t.createEl("button",{text:this.confirmText,cls:"mod-cta"}).addEventListener("click",()=>{this._settled=!0,this.close(),this.onConfirm()})}onClose(){this.contentEl.empty(),this._settled||(this._settled=!0,this.onCancel())}};Fr.exports={StndConfirmModal:Ks}});var Dr=O((Lp,Or)=>{"use strict";var{Modal:Fd}=require("obsidian"),{renderModalHeader:Od}=Ae(),Vs=[{id:"public",icon:"\u{1F310}",title:"Public",desc:"Visible to anyone visiting your garden. Listed in index & search.",btnText:"Publish Public"},{id:"unlisted",icon:"\u{1F517}",title:"Unlisted",desc:"Secret link only. Hidden from search engines & garden index.",btnText:"Publish Unlisted"},{id:"private",icon:"\u{1F512}",title:"Private",desc:"Syncs to your garden account for yourself. Inaccessible to visitors.",btnText:"Publish Private"}],Hs=class extends Fd{constructor(e,t){super(e),this.file=t.file,this.username=t.username||"",this.slug=t.slug||"",this.selectedVisibility=t.initialVisibility||"public",this.warnings=t.warnings||[],this.onConfirm=t.onConfirm,this.onCancel=t.onCancel||(()=>{}),this._settled=!1}onOpen(){let{contentEl:e}=this;if(e.addClass("stnd-modal"),e.addClass("stnd-publish-modal"),Od(e,`Standard Garden: Publish "${this.file.basename}"`),this.warnings&&this.warnings.length>0){let p=e.createDiv({cls:"stnd-modal-warning-box"});p.style.cssText="margin-bottom: 12px; padding: 10px 14px; border-radius: 6px; background: var(--background-modifier-error-hover, rgba(235, 87, 87, 0.12)); border: 1px solid var(--text-error, #eb5757); font-size: var(--font-ui-smaller); color: var(--text-normal);";let f=p.createEl("div",{text:"Note was marked not to publish:"});f.style.cssText="font-weight: 600; margin-bottom: 4px; color: var(--text-error, #eb5757);",this.warnings.forEach(g=>{p.createEl("div",{text:g.replace(/^[•\s-]+/,"")})})}e.createEl("p",{text:"Standard Garden is local-first. Notes remain private in your vault until you publish them. Choose the visibility level for this note:",cls:"stnd-modal-detail"});let t=e.createDiv({cls:"stnd-publish-vis-options"}),n={};Vs.forEach(p=>{let f=t.createDiv({cls:`stnd-publish-vis-option ${this.selectedVisibility===p.id?"selected":""}`});n[p.id]=f,f.createDiv({cls:"stnd-publish-vis-title"}).createSpan({text:`${p.icon} ${p.title}`}),f.createDiv({cls:"stnd-publish-vis-desc",text:p.desc}),f.addEventListener("click",()=>{m(p.id)})});let s=e.createDiv({cls:"stnd-modal-detail"});s.style.cssText="margin-bottom: 4px; font-weight: 500;",s.setText("Frontmatter that will be updated in your note:");let r=e.createEl("pre",{cls:"stnd-modal-code"}).createEl("code"),o=()=>{r.setText(`---
-publish: true
-visibility: ${this.selectedVisibility}
----`)};o();let l=e.createEl("p",{cls:"stnd-modal-detail",text:"You stay in control: you can update, change visibility, or unpublish at any time from Obsidian."});l.style.cssText="margin-top: 8px; font-size: var(--font-smallest);";let c=e.createDiv({cls:"stnd-modal-btns stnd-modal-btns-split"}),d=c.createEl("button",{text:"Cancel",cls:"stnd-modal-btn-cancel"});d.setAttribute("title","Abort publishing and keep note local"),d.addEventListener("click",()=>{this._settled=!0,this.close(),this.onCancel()});let u=c.createDiv({cls:"stnd-modal-btns-group"}),h={};Vs.forEach(p=>{let f=u.createEl("button",{text:p.btnText,cls:p.id===this.selectedVisibility?"mod-cta":""});h[p.id]=f,f.addEventListener("click",()=>{this.selectedVisibility=p.id,this._settled=!0,this.close(),this.onConfirm(this.selectedVisibility)})});let m=p=>{this.selectedVisibility=p,Vs.forEach(f=>{f.id===p?(n[f.id]?.addClass("selected"),h[f.id]?.addClass("mod-cta")):(n[f.id]?.removeClass("selected"),h[f.id]?.removeClass("mod-cta"))}),o()}}onClose(){this.contentEl.empty(),this._settled||(this._settled=!0,this.onCancel())}};Or.exports={StndPublishModal:Hs}});var Pr=O((Mp,$r)=>{"use strict";var Dt=require("obsidian"),{renderModalHeader:Dd}=Ae(),Gs=class extends Dt.Modal{constructor(e,t){super(e),this.plugin=t}onOpen(){let{contentEl:e}=this;e.addClass("stnd-modal"),e.addClass("stnd-ask-modal"),Dd(e,"Standard Garden: Ask Hyphe"),e.createEl("p",{text:"Ask Hyphe a question about your digital garden. Hyphe runs in the cloud on standard.garden and searches only across your published notes.",cls:"stnd-modal-detail"});let t=e.createEl("div",{cls:"stnd-ask-cloud-notice"});t.setText("Online AI \xB7 Only searches notes published to standard.garden. Local drafts remain strictly private."),t.style.fontSize="11px",t.style.color="var(--text-muted)",t.style.marginBottom="14px",t.style.display="inline-flex",t.style.alignItems="center",t.style.gap="6px",t.style.padding="4px 8px",t.style.borderRadius="4px",t.style.background="var(--background-secondary)",t.style.border="1px solid var(--background-modifier-border)";let n=e.createEl("textarea",{cls:"stnd-modal-textarea",placeholder:"e.g., What did I learn about permaculture recently?"});n.style.width="100%",n.style.height="100px",n.style.marginBottom="15px",n.style.padding="10px",n.style.borderRadius="4px",n.style.border="1px solid var(--background-modifier-border)",n.style.background="var(--background-primary)",n.style.color="var(--text-normal)";let s=e.createEl("div",{cls:"stnd-modal-result-container"});s.style.display="none",s.style.marginTop="15px",s.style.padding="15px",s.style.borderRadius="4px",s.style.background="var(--background-secondary)",s.style.borderLeft="4px solid var(--interactive-accent)",s.style.maxHeight="300px",s.style.overflowY="auto";let a=s.createEl("div",{cls:"stnd-modal-result-text"});a.style.lineHeight="1.5",a.style.color="var(--text-normal)";let r=e.createEl("div",{cls:"stnd-modal-btns"});r.createEl("button",{text:"Close",cls:"stnd-modal-btn-cancel"}).addEventListener("click",()=>{this.close()});let l=r.createEl("button",{text:"Ask Hyphe",cls:"mod-cta"}),c=e.createEl("div",{cls:"stnd-ask-horizon"});c.setAttribute("aria-hidden","true"),c.innerHTML=`
-      <svg viewBox="0 0 400 44" preserveAspectRatio="xMidYMax meet">
-        <path d="M18,44 Q20,26 14,12" />
-        <path d="M34,44 Q33,32 38,24" />
-        <path d="M92,44 Q95,22 90,6" />
-        <path d="M108,44 Q106,34 112,28" />
-        <path d="M170,44 Q173,30 168,18" />
-        <path d="M232,44 Q229,24 236,10" />
-        <path d="M247,44 Q248,36 244,30" />
-        <path d="M310,44 Q312,28 306,16" />
-        <path d="M368,44 Q365,34 370,22" />
-        <path d="M383,44 Q384,38 380,32" />
-      </svg>
-    `;let d=async(u,h="garden")=>{let m=this.plugin.settings.apiKey;if(!m){new Dt.Notice("Please connect your standard.garden account in Settings first."),s.style.display="block",a.empty(),a.style.fontStyle="normal",a.setText("Please connect your standard.garden account in Settings first to query Hyphe.");return}s.querySelectorAll(".stnd-modal-mycelium-prompt").forEach(p=>p.remove()),l.disabled=!0,n.disabled=!0,l.text=h==="mycelium"?"Searching Mycelium...":"Hyphe is searching...",s.style.display="block",a.empty(),a.setText(h==="mycelium"?"Hyphe is exploring the public Mycelium and weaving an answer...":"Hyphe is searching your published notes and generating an answer..."),a.style.fontStyle="italic";try{let p=await Dt.requestUrl({url:`${this.plugin.settings.apiUrl}/ai/ask`,method:"POST",headers:{"Content-Type":"application/json","x-api-key":m},body:JSON.stringify({question:u,scope:h}),throw:!1});if(p.status<200||p.status>=300){let g=p.text;try{let b=JSON.parse(p.text||"{}");b.error&&(g=b.error)}catch{}throw new Error(g||`Server error (${p.status})`)}let f=p.json;if(a.style.fontStyle="normal",f.answer){if(a.empty(),await Dt.MarkdownRenderer.renderMarkdown(f.answer,a,"",this),a.querySelectorAll("a").forEach(g=>{g.addEventListener("click",b=>{let y=g.getAttribute("href");if(y&&y.startsWith("/")){b.preventDefault();let k=y.replace(/^\/+|\/+$/g,""),v=this.plugin.garden?.bySlug?.get(k)||this.plugin.garden?.byTitleSlug?.get(k)||this.plugin.garden?.byBasenameSlug?.get(k);v?(this.app.workspace.getLeaf(!1).openFile(v),this.close()):this.plugin.settings.apiUsername&&window.open(`https://standard.garden${y}`,"_blank")}})}),f.mycelium_hints?.count>0&&f.scope!=="mycelium"){let g=f.mycelium_hints.count,b=f.mycelium_hints.authors?.length?` (${f.mycelium_hints.authors.join(", ")})`:"",y=s.createEl("div",{cls:"stnd-modal-mycelium-prompt"});y.style.marginTop="14px",y.style.paddingTop="10px",y.style.borderTop="1px dashed var(--background-modifier-border)",y.style.display="flex",y.style.alignItems="center",y.style.justifyContent="space-between",y.style.gap="8px";let k=y.createEl("span",{text:`\u{1F344} The public Mycelium has ${g} related note${g>1?"s":""}${b}`});k.style.fontSize="11px",k.style.color="var(--text-muted)";let v=y.createEl("button",{cls:"mod-cta",text:"Explore the Mycelium \u2192"});v.style.fontSize="11px",v.style.padding="3px 8px",v.style.cursor="pointer",v.addEventListener("click",()=>{d(u,"mycelium")})}}else a.setText("No response was returned by Hyphe.")}catch(p){a.style.fontStyle="normal",a.setText(`Error: ${p.message}`),console.error("Error during Hyphe query:",p)}finally{l.disabled=!1,n.disabled=!1,l.text="Ask Hyphe"}};l.addEventListener("click",()=>{let u=n.value.trim();if(!u){new Dt.Notice("Please enter a question.");return}d(u,"garden")})}onClose(){this.contentEl.empty()}};$r.exports={StndAskModal:Gs}});var zs=O((Ip,Rr)=>{"use strict";var $d=require("obsidian"),{renderModalHeader:Pd}=Ae(),Ws=class extends $d.Modal{constructor(e,t,n){super(e),this.noteTitle=t,this.liveUrl=n}onOpen(){let{contentEl:e}=this;e.addClass("stnd-modal"),e.style.cssText="max-width: 480px; padding: 20px;",Pd(e,`Standard Garden: Share "${this.noteTitle}"`);let t=(o,l)=>{let c=e.createEl("div");c.style.cssText="margin-bottom: 16px;";let d=c.createEl("div");d.style.cssText="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;",d.createEl("span",{text:o,cls:"stnd-panel-meta"});let u=c.createEl("div");u.style.cssText="display: flex; gap: 8px; align-items: center;";let h=u.createEl("input",{cls:"stnd-panel-input",type:"text",value:l});h.readOnly=!0,h.style.cssText="flex: 1; width: 100%; text-align: left; font-size: var(--font-ui-smaller); font-family: var(--font-monospace);";let m=u.createEl("button",{text:"Copy",cls:"stnd-panel-btn stnd-panel-btn-secondary"});m.style.cssText="flex-shrink: 0; font-size: var(--font-ui-smaller);",m.addEventListener("click",()=>{navigator.clipboard.writeText(l),m.setText("Copied!"),setTimeout(()=>m.setText("Copy"),1500)})};t("Direct URL",this.liveUrl);let n=`[${this.noteTitle}](${this.liveUrl})`;t("Markdown Link",n);let s=`<iframe src="${this.liveUrl}" width="100%" height="600" frameborder="0"></iframe>`;t("Embed Iframe",s);let a=e.createEl("div");a.style.cssText="display: flex; justify-content: flex-end; margin-top: 12px;",a.createEl("button",{text:"Close",cls:"stnd-panel-btn"}).addEventListener("click",()=>this.close())}onClose(){this.contentEl.empty()}};Rr.exports={StndShareModal:Ws}});var qr=O((_p,Br)=>{"use strict";var rt=require("obsidian"),{renderModalHeader:Xs}=Ae(),Ys=class extends rt.Modal{constructor(e,t,n){super(e),this.total=t,this.breakdown=n||{},this.cancelled=!1,this.finished=!1,this.syncedNotes=[],this.pulledNotes=[],this.createdNotes=[],this.unpublishedNotes=[],this.skippedNotes=[],this.failedNotes=[],this.logs=[],this.startTime=Date.now()}onOpen(){let{contentEl:e,titleEl:t}=this;e.addClass("stnd-modal"),t.empty(),Xs(e,"Standard Garden: Sync"),this.statusEl=e.createEl("p",{text:`Preparing... 0 / ${this.total}`,cls:"stnd-modal-message"});let n=e.createDiv();n.style.cssText="height:8px;border-radius:4px;background:var(--background-modifier-border);overflow:hidden;margin:0.5em 0;",this.barEl=n.createDiv(),this.barEl.style.cssText="height:100%;width:0%;background:var(--interactive-accent);transition:width .15s ease;";let s=this.breakdown,a=e.createDiv();a.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:0.5em 0 0.75em;";let r=(c,d,u)=>{if(!d)return;let h=a.createEl("span");h.style.cssText=`display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:var(--font-ui-smaller);background:var(--background-secondary);color:${u};border:1px solid currentColor;opacity:.85;`,h.setText(`${c} ${d}`)};r("\u2191 To publish",s.toPublish,"var(--color-green)"),r("\u2212 To unpublish",s.toUnpublish,"var(--color-orange)"),r("\u2193 To download",s.toCreate,"var(--color-blue)"),this.currentEl=e.createEl("div",{cls:"stnd-modal-detail",text:"Checking existing notes..."}),this.currentEl.style.cssText="opacity:.7;font-size:var(--font-ui-smaller);min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";let o=e.createEl("div",{text:"Sync log:",cls:"stnd-modal-detail"});o.style.cssText="margin-top: 0.75em; margin-bottom: 0.25em; font-weight: 600; font-size: var(--font-ui-smaller);",this.logContainer=e.createDiv(),this.logContainer.style.cssText="height: 160px; overflow-y: auto; background: var(--background-primary-alt); border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 6px 10px; font-family: var(--font-monospace); font-size: 11px; line-height: 1.5;",this.reconciliationEl=e.createEl("div"),this.reconciliationEl.style.cssText="margin-top: 0.75em; max-height: 180px; overflow-y: auto; font-size: var(--font-ui-smaller);";let l=e.createEl("div",{cls:"stnd-modal-btns"});this.copyBtn=l.createEl("button",{text:"Copier le log",cls:"stnd-modal-btn-cancel"}),this.copyBtn.addEventListener("click",()=>{if(this.logs.length===0){new rt.Notice("The log is empty for now.");return}let c=this.logs.map(d=>`[${d.time}] [${d.tag}] ${d.name}${d.detail?" \u2014 "+d.detail:""}`).join(`
-`);navigator.clipboard.writeText(c),new rt.Notice(`Log copied (${this.logs.length} entries)!`)}),this.actionBtn=l.createEl("button",{text:"Cancel",cls:"mod-warning"}),this.actionBtn.addEventListener("click",()=>{if(this.finished)return this.close();this.cancelled=!0,this.actionBtn.disabled=!0,this.actionBtn.setText("Cancelling...")})}update({index:e,current:t,synced:n,pulled:s,created:a,unpublished:r,skipped:o,failed:l}){if(!this.barEl)return;let c=this.total?Math.round(e/this.total*100):0;this.barEl.style.width=c+"%";let d=n+s+a+r;this.statusEl.setText(`${e} / ${this.total} (${c}%) \u2014 ${d} action(s), ${o} unchanged`+(l?`, ${l} failed`:"")),this.currentEl.setText(t?`Processing: ${t}`:"")}recordResult(e,t,n=""){let s=new Date().toLocaleTimeString(),a="INFO",r="var(--text-muted)",o="var(--text-normal)";if(e==="synced"?(this.syncedNotes.push(t),a="\u2191 PUBLISHED",r="var(--color-green)"):e==="pulled"?(this.pulledNotes.push(t),a="\u2193 DOWNLOADED",r="var(--color-blue)"):e==="created"?(this.createdNotes.push(t),a="+ CREATED",r="var(--color-blue)"):e==="unpublished"?(this.unpublishedNotes.push(t),a="\u2212 UNPUBLISHED",r="var(--color-orange)"):e==="skipped"?(this.skippedNotes.push(t),a="\u25CB IDENTIQUE",r="var(--text-faint)",o="var(--text-muted)"):e==="failed"&&(this.failedNotes.push({name:t,detail:n}),a="\u2717 FAILED",r="var(--color-red)",o="var(--color-red)"),this.logs.push({time:s,tag:a,type:e,name:t,detail:n}),this.logContainer){let l=this.logContainer.createDiv();l.style.cssText="display: flex; gap: 6px; align-items: baseline; word-break: break-all; margin-bottom: 2px;";let c=l.createSpan();c.style.cssText="color: var(--text-faint); font-size: 10px; flex-shrink: 0;",c.setText(s);let d=l.createSpan();d.style.cssText=`color: ${r}; font-weight: 600; flex-shrink: 0; font-size: 10px;`,d.setText(a);let u=l.createSpan();u.style.cssText=`color: ${o}; flex: 1;`,u.setText(t+(n?` \u2014 ${n}`:"")),this.logContainer.scrollTop=this.logContainer.scrollHeight}}done({synced:e,pulled:t,created:n,unpublished:s,skipped:a,failed:r,notesOnline:o,stats:l}){if(this.finished=!0,!this.barEl)return;let c=Math.round((Date.now()-this.startTime)/1e3);this.barEl.style.width="100%";let d=this.cancelled?"Cancelled":"Finished";this.statusEl.setText(`Sync ${d.toLowerCase()} \xB7 ${c}s`),this.currentEl.setText(""),this.reconciliationEl.empty();let u=this.reconciliationEl.createEl("h4",{text:"Reconciliation report:",cls:"stnd-reconciliation-title"});u.style.cssText="margin: 0 0 0.5em 0;";let h=o??e+a,m=l?.imagesReused||0,p=l?.imagesUploaded||0,f=l?.imagesFailed||0,g=m+p,b=r||0,y=b+f,k=l&&l.imagesChecked>0?` + ${g} image(s) online${m>0?` (${m} reused)`:""}`:"",v=this.reconciliationEl.createDiv({cls:"stnd-reconciliation-summary"});if(v.style.cssText="padding: 10px 14px; border-radius: 8px; background: var(--background-secondary-alt); border: 1px solid var(--background-modifier-border); margin-bottom: 12px; font-weight: 500; font-size: var(--font-ui-small);",y===0)v.setText(`\u2713 ${h} note(s)${k}, 0 missing.`);else{let I=[];b>0&&I.push(`${b} note(s) missing`),f>0&&I.push(`${f} image(s) not uploaded`),v.setText(`\u26A0 ${h} note(s)${k}, ${I.join(", ")}.`)}let T=this.reconciliationEl.createEl("ul");T.style.cssText="list-style-type: none; padding-left: 0; margin: 0;";let C=(I,S,x,w)=>{if(I.length===0)return;let E=T.createEl("li");E.style.cssText=`${x} font-weight: bold; margin-bottom: 0.25em;`,E.setText(`${w} ${S} (${I.length}) :`);let N=T.createEl("ul");N.style.cssText="padding-left: 1.5em; margin-bottom: 0.5em; list-style-type: circle;";for(let M of I){let F=typeof M=="object"?`${M.name}${M.detail?" \u2014 "+M.detail:""}`:M;N.createEl("li",{text:F})}};C(this.syncedNotes,"Sent / updated online","color: var(--text-success);","\u2191"),C(this.pulledNotes,"Downloaded / updated locally","color: var(--text-success);","\u2193"),C(this.createdNotes,"Created locally","color: var(--text-success);","+"),C(this.unpublishedNotes,"Unpublished locally (set back to draft)","color: var(--text-warning);","-"),C(this.skippedNotes,"Already up to date","color: var(--text-muted);","\u25CB"),C(this.failedNotes,"Sync failures","color: var(--text-error);","\u2717"),l?.failedImages?.length>0&&C(l.failedImages,"Images not uploaded","color: var(--text-error);","\u2717"),this.actionBtn.disabled=!1,this.actionBtn.setText("Close"),this.actionBtn.removeClass("mod-warning"),this.actionBtn.addClass("mod-cta")}onClose(){this.finished||(this.cancelled=!0),this.contentEl.empty()}},Js=class extends rt.Modal{constructor(e,t,n,s){super(e),this.rows=t,this.upToDate=n,this.onDone=s,this.answered=!1}onOpen(){let{contentEl:e,titleEl:t}=this;if(e.addClass("stnd-modal"),t.empty(),Xs(e,"Standard Garden: Sync preview"),e.createEl("p",{text:"Nothing has been changed yet. Untick what you do not want, then apply.",cls:"stnd-modal-message"}),this.upToDate){let o=e.createEl("p",{text:`\u25CB ${this.upToDate} note(s) already up to date \u2014 not listed.`});o.style.cssText="color:var(--text-muted);font-size:var(--font-ui-small);"}let n=[["publish","\u2191 Send to the garden (new)","var(--text-success)"],["update","\u2191 Update online copy","var(--text-success)"],["pull","\u2193 Overwrite the note in your vault with the online copy","var(--text-warning)"],["create","+ Download as new notes in your vault","var(--text-success)"],["local","\u270E Change your vault note only (set back to draft)","var(--text-warning)"],["remove","\u2717 Remove from the garden (deletes the online page)","var(--text-error)"]];this.countEl=null;let s=e.createDiv();s.style.cssText="max-height:50vh;overflow:auto;margin:0.5em 0;";for(let[o,l,c]of n){let d=this.rows.filter(p=>p.group===o);if(!d.length)continue;let u=s.createDiv();u.style.cssText=`display:flex;justify-content:space-between;align-items:center;margin:0.9em 0 0.25em;color:${c};font-weight:600;`,u.createSpan({text:`${l} (${d.length})`});let h=u.createEl("a",{text:"all / none"});h.style.cssText="font-weight:400;font-size:var(--font-ui-smaller);cursor:pointer;";let m=[];for(let p of d){let f=s.createEl("label");f.style.cssText="display:flex;gap:8px;align-items:baseline;padding:2px 0;cursor:pointer;";let g=f.createEl("input",{type:"checkbox"});if(g.checked=p.checked,g.addEventListener("change",()=>{p.checked=g.checked,this.refreshCount()}),m.push({cb:g,r:p}),f.createSpan({text:p.task.name}),p.detail){let b=f.createSpan({text:` \u2014 ${p.detail}`});b.style.cssText="color:var(--text-muted);font-size:var(--font-ui-smaller);"}}h.addEventListener("click",()=>{let p=m.every(f=>f.cb.checked);for(let f of m)f.cb.checked=!p,f.r.checked=!p;this.refreshCount()})}let a=e.createDiv();a.style.cssText="display:flex;justify-content:flex-end;gap:8px;margin-top:0.75em;",a.createEl("button",{text:"Cancel"}).addEventListener("click",()=>this.finish(null)),this.applyBtn=a.createEl("button",{cls:"mod-cta"}),this.applyBtn.addEventListener("click",()=>{this.finish(new Set(this.rows.filter(o=>o.checked).map(o=>o.task)))}),this.refreshCount()}refreshCount(){let e=this.rows.filter(t=>t.checked).length;this.applyBtn.setText(e?`Apply ${e} action${e>1?"s":""}`:"Nothing selected"),this.applyBtn.disabled=e===0}finish(e){this.answered||(this.answered=!0,this.onDone(e),this.close())}onClose(){this.answered||(this.answered=!0,this.onDone(null)),this.contentEl.empty()}},Qs=class extends rt.Modal{constructor(e,t,n){super(e),this.garden=t,this.items=n,this.cancelled=!1,this.inProgress=!1}onOpen(){let{contentEl:e,titleEl:t}=this;e.addClass("stnd-modal"),t.empty(),Xs(e,"Standard Garden: Clean up notes"),e.createEl("p",{text:`The following ${this.items.length} note(s) are still online in your garden or carry stale publishing metadata, but are no longer public locally:`,cls:"stnd-modal-detail"});let n=e.createDiv();n.style.cssText="max-height: 220px; overflow-y: auto; border: 1px solid var(--background-modifier-border); border-radius: 6px; padding: 8px 12px; margin: 12px 0; background: var(--background-primary-alt);";let s=n.createEl("ul");s.style.cssText="list-style-type: none; padding: 0; margin: 0;";for(let o of this.items){let l=s.createEl("li");l.style.cssText="display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--background-modifier-border-focus); font-size: var(--font-ui-smaller);";let c=l.createEl("span",{text:o.title});c.style.cssText="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 68%;";let d="Local draft";o.reason==="orphan"?d="Orphaned online":o.reason==="stale_local"&&(d="Stale local link");let u=l.createEl("span",{text:d});u.style.cssText="color: var(--text-warning); font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--background-modifier-hover); flex-shrink: 0;"}this.progressContainer=e.createDiv(),this.progressContainer.style.display="none",this.progressContainer.style.margin="12px 0";let a=this.progressContainer.createDiv();a.style.cssText="height: 8px; border-radius: 4px; background: var(--background-modifier-border); overflow: hidden;",this.barEl=a.createDiv(),this.barEl.style.cssText="height: 100%; width: 0%; background: var(--interactive-accent); transition: width .15s ease;",this.progressText=this.progressContainer.createEl("div",{cls:"stnd-modal-detail",text:"Processing..."}),this.progressText.style.cssText="margin-top: 6px; font-size: var(--font-ui-smaller);";let r=e.createEl("div",{cls:"stnd-modal-btns"});this.cancelBtn=r.createEl("button",{text:"Cancel",cls:"stnd-modal-btn-cancel"}),this.cancelBtn.addEventListener("click",()=>{this.close()}),this.confirmBtn=r.createEl("button",{text:`Remove from garden (${this.items.length})`,cls:"mod-warning"}),this.confirmBtn.addEventListener("click",async()=>{await this.runPrune()})}async runPrune(){this.inProgress=!0,this.confirmBtn.disabled=!0,this.cancelBtn.disabled=!0,this.confirmBtn.setText("Cleaning up..."),this.progressContainer.style.display="block";let e=0,t=0,n=this.items.length;for(let s=0;s<n&&!this.cancelled;s++){let a=this.items[s],r=Math.round((s+1)/n*100);this.barEl.style.width=r+"%",this.progressText.setText(`${s+1} / ${n} : ${a.title}`);try{await this.garden.unpublishNote(a.file,a.slug)?e++:t++}catch{t++}}this.progressText.setText(`Done: ${e} note(s) cleaned up${t>0?`, ${t} failed`:""}.`),this.confirmBtn.style.display="none",this.cancelBtn.disabled=!1,this.cancelBtn.setText("Close"),this.cancelBtn.removeClass("stnd-modal-btn-cancel"),this.cancelBtn.addClass("mod-cta"),new rt.Notice(`Standard: ${e} note(s) unpublished from your garden.`)}onClose(){this.cancelled=!0,this.contentEl.empty()}};Br.exports={SyncProgressModal:Ys,SyncPreviewModal:Js,PruneUnpublishedModal:Qs}});function K(i){if(i&&typeof i=="object")switch(i[ee]){case fe:case Le:return!0}return!1}function R(i){if(i&&typeof i=="object")switch(i[ee]){case Cn:case fe:case ie:case Le:return!0}return!1}var Cn,Nn,fe,Zs,ie,Le,ee,ae,re,oe,P,$,le,An,j=A(()=>{Cn=Symbol.for("yaml.alias"),Nn=Symbol.for("yaml.document"),fe=Symbol.for("yaml.map"),Zs=Symbol.for("yaml.pair"),ie=Symbol.for("yaml.scalar"),Le=Symbol.for("yaml.seq"),ee=Symbol.for("yaml.node.type"),ae=i=>!!i&&typeof i=="object"&&i[ee]===Cn,re=i=>!!i&&typeof i=="object"&&i[ee]===Nn,oe=i=>!!i&&typeof i=="object"&&i[ee]===fe,P=i=>!!i&&typeof i=="object"&&i[ee]===Zs,$=i=>!!i&&typeof i=="object"&&i[ee]===ie,le=i=>!!i&&typeof i=="object"&&i[ee]===Le;An=i=>($(i)||K(i))&&!!i.anchor});function de(i,e){let t=jr(e);re(i)?ot(null,i.contents,t,Object.freeze([i]))===ve&&(i.contents=null):ot(null,i,t,Object.freeze([]))}function ot(i,e,t,n){let s=Kr(i,e,t,n);if(R(s)||P(s))return Vr(i,n,s),ot(i,s,t,n);if(typeof s!="symbol"){if(K(e)){n=Object.freeze(n.concat(e));for(let a=0;a<e.items.length;++a){let r=ot(a,e.items[a],t,n);if(typeof r=="number")a=r-1;else{if(r===ne)return ne;r===ve&&(e.items.splice(a,1),a-=1)}}}else if(P(e)){n=Object.freeze(n.concat(e));let a=ot("key",e.key,t,n);if(a===ne)return ne;a===ve&&(e.key=null);let r=ot("value",e.value,t,n);if(r===ne)return ne;r===ve&&(e.value=null)}}return s}async function ct(i,e){let t=jr(e);re(i)?await lt(null,i.contents,t,Object.freeze([i]))===ve&&(i.contents=null):await lt(null,i,t,Object.freeze([]))}async function lt(i,e,t,n){let s=await Kr(i,e,t,n);if(R(s)||P(s))return Vr(i,n,s),lt(i,s,t,n);if(typeof s!="symbol"){if(K(e)){n=Object.freeze(n.concat(e));for(let a=0;a<e.items.length;++a){let r=await lt(a,e.items[a],t,n);if(typeof r=="number")a=r-1;else{if(r===ne)return ne;r===ve&&(e.items.splice(a,1),a-=1)}}}else if(P(e)){n=Object.freeze(n.concat(e));let a=await lt("key",e.key,t,n);if(a===ne)return ne;a===ve&&(e.key=null);let r=await lt("value",e.value,t,n);if(r===ne)return ne;r===ve&&(e.value=null)}}return s}function jr(i){return typeof i=="object"&&(i.Collection||i.Node||i.Value)?Object.assign({Alias:i.Node,Map:i.Node,Scalar:i.Node,Seq:i.Node},i.Value&&{Map:i.Value,Scalar:i.Value,Seq:i.Value},i.Collection&&{Map:i.Collection,Seq:i.Collection},i):i}function Kr(i,e,t,n){if(typeof t=="function")return t(i,e,n);if(oe(e))return t.Map?.(i,e,n);if(le(e))return t.Seq?.(i,e,n);if(P(e))return t.Pair?.(i,e,n);if($(e))return t.Scalar?.(i,e,n);if(ae(e))return t.Alias?.(i,e,n)}function Vr(i,e,t){let n=e[e.length-1];if(K(n))n.items[i]=t;else if(P(n))i==="key"?n.key=t:n.value=t;else if(re(n))n.contents=t;else{let s=ae(n)?"alias":"scalar";throw new Error(`Cannot replace node with ${s} parent`)}}var ne,Ur,ve,$t=A(()=>{j();ne=Symbol("break visit"),Ur=Symbol("skip children"),ve=Symbol("remove node");de.BREAK=ne;de.SKIP=Ur;de.REMOVE=ve;ct.BREAK=ne;ct.SKIP=Ur;ct.REMOVE=ve});var Rd,Bd,Se,ei=A(()=>{j();$t();Rd={"!":"%21",",":"%2C","[":"%5B","]":"%5D","{":"%7B","}":"%7D"},Bd=i=>i.replace(/[!,[\]{}]/g,e=>Rd[e]),Se=class i{constructor(e,t){this.docStart=null,this.docEnd=!1,this.yaml=Object.assign({},i.defaultYaml,e),this.tags=Object.assign({},i.defaultTags,t)}clone(){let e=new i(this.yaml,this.tags);return e.docStart=this.docStart,e}atDocument(){let e=new i(this.yaml,this.tags);switch(this.yaml.version){case"1.1":this.atNextDocument=!0;break;case"1.2":this.atNextDocument=!1,this.yaml={explicit:i.defaultYaml.explicit,version:"1.2"},this.tags=Object.assign({},i.defaultTags);break}return e}add(e,t){this.atNextDocument&&(this.yaml={explicit:i.defaultYaml.explicit,version:"1.1"},this.tags=Object.assign({},i.defaultTags),this.atNextDocument=!1);let n=e.trim().split(/[ \t]+/),s=n.shift();switch(s){case"%TAG":{if(n.length!==2&&(t(0,"%TAG directive should contain exactly two parts"),n.length<2))return!1;let[a,r]=n;return this.tags[a]=r,!0}case"%YAML":{if(this.yaml.explicit=!0,n.length!==1)return t(0,"%YAML directive should contain exactly one part"),!1;let[a]=n;if(a==="1.1"||a==="1.2")return this.yaml.version=a,!0;{let r=/^\d+\.\d+$/.test(a);return t(6,`Unsupported YAML version ${a}`,r),!1}}default:return t(0,`Unknown directive ${s}`,!0),!1}}tagName(e,t){if(e==="!")return"!";if(e[0]!=="!")return t(`Not a valid tag: ${e}`),null;if(e[1]==="<"){let r=e.slice(2,-1);return r==="!"||r==="!!"?(t(`Verbatim tags aren't resolved, so ${e} is invalid.`),null):(e[e.length-1]!==">"&&t("Verbatim tags must end with a >"),r)}let[,n,s]=e.match(/^(.*!)([^!]*)$/s);s||t(`The ${e} tag has no suffix`);let a=this.tags[n];if(a)try{return a+decodeURIComponent(s)}catch(r){return t(String(r)),null}return n==="!"?e:(t(`Could not resolve tag: ${e}`),null)}tagString(e){for(let[t,n]of Object.entries(this.tags))if(e.startsWith(n))return t+Bd(e.substring(n.length));return e[0]==="!"?e:`!<${e}>`}toString(e){let t=this.yaml.explicit?[`%YAML ${this.yaml.version||"1.2"}`]:[],n=Object.entries(this.tags),s;if(e&&n.length>0&&R(e.contents)){let a={};de(e.contents,(r,o)=>{R(o)&&o.tag&&(a[o.tag]=!0)}),s=Object.keys(a)}else s=[];for(let[a,r]of n)a==="!!"&&r==="tag:yaml.org,2002:"||(!e||s.some(o=>o.startsWith(r)))&&t.push(`%TAG ${a} ${r}`);return t.join(`
-`)}};Se.defaultYaml={explicit:!1,version:"1.2"};Se.defaultTags={"!!":"tag:yaml.org,2002:"}});function Ln(i){if(/[\x00-\x19\s,[\]{}]/.test(i)){let t=`Anchor must not contain whitespace or control characters: ${JSON.stringify(i)}`;throw new Error(t)}return!0}function ti(i){let e=new Set;return de(i,{Value(t,n){n.anchor&&e.add(n.anchor)}}),e}function ni(i,e){for(let t=1;;++t){let n=`${i}${t}`;if(!e.has(n))return n}}function Hr(i,e){let t=[],n=new Map,s=null;return{onAnchor:a=>{t.push(a),s??(s=ti(i));let r=ni(e,s);return s.add(r),r},setAnchors:()=>{for(let a of t){let r=n.get(a);if(typeof r=="object"&&r.anchor&&($(r.node)||K(r.node)))r.node.anchor=r.anchor;else{let o=new Error("Failed to resolve repeated object (this should not happen)");throw o.source=a,o}}},sourceObjects:n}}var Mn=A(()=>{j();$t()});function $e(i,e,t,n){if(n&&typeof n=="object")if(Array.isArray(n))for(let s=0,a=n.length;s<a;++s){let r=n[s],o=$e(i,n,String(s),r);o===void 0?delete n[s]:o!==r&&(n[s]=o)}else if(n instanceof Map)for(let s of Array.from(n.keys())){let a=n.get(s),r=$e(i,n,s,a);r===void 0?n.delete(s):r!==a&&n.set(s,r)}else if(n instanceof Set)for(let s of Array.from(n)){let a=$e(i,n,s,s);a===void 0?n.delete(s):a!==s&&(n.delete(s),n.add(a))}else for(let[s,a]of Object.entries(n)){let r=$e(i,n,s,a);r===void 0?delete n[s]:r!==a&&(n[s]=r)}return i.call(e,t,n)}var si=A(()=>{});function z(i,e,t){if(Array.isArray(i))return i.map((n,s)=>z(n,String(s),t));if(i&&typeof i.toJSON=="function"){if(!t||!An(i))return i.toJSON(e,t);let n={aliasCount:0,count:1,res:void 0};t.anchors.set(i,n),t.onCreate=a=>{n.res=a,delete t.onCreate};let s=i.toJSON(e,t);return t.onCreate&&t.onCreate(s),s}return typeof i=="bigint"&&!t?.keep?Number(i):i}var Pe=A(()=>{j()});var Re,In=A(()=>{si();j();Pe();Re=class{constructor(e){Object.defineProperty(this,ee,{value:e})}clone(){let e=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return this.range&&(e.range=this.range.slice()),e}toJS(e,{mapAsMap:t,maxAliasCount:n,onAnchor:s,reviver:a}={}){if(!re(e))throw new TypeError("A document argument is required");let r={anchors:new Map,doc:e,keep:!0,mapAsMap:t===!0,mapKeyWarned:!1,maxAliasCount:typeof n=="number"?n:100},o=z(this,"",r);if(typeof s=="function")for(let{count:l,res:c}of r.anchors.values())s(c,l);return typeof a=="function"?$e(a,{"":o},"",o):o}}});function _n(i,e,t){if(ae(e)){let n=e.resolve(i),s=t&&n&&t.get(n);return s?s.count*s.aliasCount:0}else if(K(e)){let n=0;for(let s of e.items){let a=_n(i,s,t);a>n&&(n=a)}return n}else if(P(e)){let n=_n(i,e.key,t),s=_n(i,e.value,t);return Math.max(n,s)}return 1}var me,Pt=A(()=>{Mn();$t();j();In();Pe();me=class extends Re{constructor(e){super(Cn),this.source=e,Object.defineProperty(this,"tag",{set(){throw new Error("Alias nodes cannot have tags")}})}resolve(e,t){if(t?.maxAliasCount===0)throw new ReferenceError("Alias resolution is disabled");let n;t?.aliasResolveCache?n=t.aliasResolveCache:(n=[],de(e,{Node:(a,r)=>{(ae(r)||An(r))&&n.push(r)}}),t&&(t.aliasResolveCache=n));let s;for(let a of n){if(a===this)break;a.anchor===this.source&&(s=a)}return s}toJSON(e,t){if(!t)return{source:this.source};let{anchors:n,doc:s,maxAliasCount:a}=t,r=this.resolve(s,t);if(!r){let l=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw new ReferenceError(l)}let o=n.get(r);if(o||(z(r,null,t),o=n.get(r)),o?.res===void 0){let l="This should not happen: Alias anchor was not resolved?";throw new ReferenceError(l)}if(a>=0&&(o.count+=1,o.aliasCount===0&&(o.aliasCount=_n(s,r,n)),o.count*o.aliasCount>a)){let l="Excessive alias count indicates a resource exhaustion attack";throw new ReferenceError(l)}return o.res}toString(e,t,n){let s=`*${this.source}`;if(e){if(Ln(this.source),e.options.verifyAliasOrder&&!e.anchors.has(this.source)){let a=`Unresolved alias (the anchor must be set before the alias): ${this.source}`;throw new Error(a)}if(e.implicitKey)return`${s} `}return s}}});var Fn,L,G=A(()=>{j();In();Pe();Fn=i=>!i||typeof i!="function"&&typeof i!="object",L=class extends Re{constructor(e){super(ie),this.value=e}toJSON(e,t){return t?.keep?this.value:z(this.value,e,t)}toString(){return String(this.value)}};L.BLOCK_FOLDED="BLOCK_FOLDED";L.BLOCK_LITERAL="BLOCK_LITERAL";L.PLAIN="PLAIN";L.QUOTE_DOUBLE="QUOTE_DOUBLE";L.QUOTE_SINGLE="QUOTE_SINGLE"});function Ud(i,e,t){if(e){let n=t.filter(a=>a.tag===e),s=n.find(a=>!a.format)??n[0];if(!s)throw new Error(`Tag ${e} not found`);return s}return t.find(n=>n.identify?.(i)&&!n.format)}function Me(i,e,t){if(re(i)&&(i=i.contents),R(i))return i;if(P(i)){let u=t.schema[fe].createNode?.(t.schema,null,t);return u.items.push(i),u}(i instanceof String||i instanceof Number||i instanceof Boolean||typeof BigInt<"u"&&i instanceof BigInt)&&(i=i.valueOf());let{aliasDuplicateObjects:n,onAnchor:s,onTagObj:a,schema:r,sourceObjects:o}=t,l;if(n&&i&&typeof i=="object"){if(l=o.get(i),l)return l.anchor??(l.anchor=s(i)),new me(l.anchor);l={anchor:null,node:null},o.set(i,l)}e?.startsWith("!!")&&(e=qd+e.slice(2));let c=Ud(i,e,r.tags);if(!c){if(i&&typeof i.toJSON=="function"&&(i=i.toJSON()),!i||typeof i!="object"){let u=new L(i);return l&&(l.node=u),u}c=i instanceof Map?r[fe]:Symbol.iterator in Object(i)?r[Le]:r[fe]}a&&(a(c),delete t.onTagObj);let d=c?.createNode?c.createNode(t.schema,i,t):typeof c?.nodeClass?.from=="function"?c.nodeClass.from(t.schema,i,t):new L(i);return e?d.tag=e:c.default||(d.tag=c.tag),l&&(l.node=d),d}var qd,Rt=A(()=>{Pt();j();G();qd="tag:yaml.org,2002:"});function Bt(i,e,t){let n=t;for(let s=e.length-1;s>=0;--s){let a=e[s];if(typeof a=="number"&&Number.isInteger(a)&&a>=0){let r=[];r[a]=n,n=r}else n=new Map([[a,n]])}return Me(n,void 0,{aliasDuplicateObjects:!1,keepUndefined:!1,onAnchor:()=>{throw new Error("This should not happen, please report a bug.")},schema:i,sourceObjects:new Map})}var ut,dt,On=A(()=>{Rt();j();In();ut=i=>i==null||typeof i=="object"&&!!i[Symbol.iterator]().next().done,dt=class extends Re{constructor(e,t){super(e),Object.defineProperty(this,"schema",{value:t,configurable:!0,enumerable:!1,writable:!0})}clone(e){let t=Object.create(Object.getPrototypeOf(this),Object.getOwnPropertyDescriptors(this));return e&&(t.schema=e),t.items=t.items.map(n=>R(n)||P(n)?n.clone(e):n),this.range&&(t.range=this.range.slice()),t}addIn(e,t){if(ut(e))this.add(t);else{let[n,...s]=e,a=this.get(n,!0);if(K(a))a.addIn(s,t);else if(a===void 0&&this.schema)this.set(n,Bt(this.schema,s,t));else throw new Error(`Expected YAML collection at ${n}. Remaining path: ${s}`)}}deleteIn(e){let[t,...n]=e;if(n.length===0)return this.delete(t);let s=this.get(t,!0);if(K(s))return s.deleteIn(n);throw new Error(`Expected YAML collection at ${t}. Remaining path: ${n}`)}getIn(e,t){let[n,...s]=e,a=this.get(n,!0);return s.length===0?!t&&$(a)?a.value:a:K(a)?a.getIn(s,t):void 0}hasAllNullValues(e){return this.items.every(t=>{if(!P(t))return!1;let n=t.value;return n==null||e&&$(n)&&n.value==null&&!n.commentBefore&&!n.comment&&!n.tag})}hasIn(e){let[t,...n]=e;if(n.length===0)return this.has(t);let s=this.get(t,!0);return K(s)?s.hasIn(n):!1}setIn(e,t){let[n,...s]=e;if(s.length===0)this.set(n,t);else{let a=this.get(n,!0);if(K(a))a.setIn(s,t);else if(a===void 0&&this.schema)this.set(n,Bt(this.schema,s,t));else throw new Error(`Expected YAML collection at ${n}. Remaining path: ${s}`)}}}});function ue(i,e){return/^\n+$/.test(i)?i.substring(1):e?i.replace(/^(?! *$)/gm,e):i}var Gr,xe,qt=A(()=>{Gr=i=>i.replace(/^(?!$)(?: $)?/gm,"#");xe=(i,e,t)=>i.endsWith(`
-`)?ue(t,e):t.includes(`
-`)?`
-`+ue(t,e):(i.endsWith(" ")?"":" ")+t});function jt(i,e,t="flow",{indentAtStart:n,lineWidth:s=80,minContentWidth:a=20,onFold:r,onOverflow:o}={}){if(!s||s<0)return i;s<a&&(a=0);let l=Math.max(1+a,1+s-e.length);if(i.length<=l)return i;let c=[],d={},u=s-e.length;typeof n=="number"&&(n>s-Math.max(2,a)?c.push(0):u=s-n);let h,m,p=!1,f=-1,g=-1,b=-1;t===Dn&&(f=Wr(i,f,e.length),f!==-1&&(u=f+l));for(let k;k=i[f+=1];){if(t===Ut&&k==="\\"){switch(g=f,i[f+1]){case"x":f+=3;break;case"u":f+=5;break;case"U":f+=9;break;default:f+=1}b=f}if(k===`
-`)t===Dn&&(f=Wr(i,f,e.length)),u=f+e.length+l,h=void 0;else{if(k===" "&&m&&m!==" "&&m!==`
-`&&m!=="	"){let v=i[f+1];v&&v!==" "&&v!==`
-`&&v!=="	"&&(h=f)}if(f>=u)if(h)c.push(h),u=h+l,h=void 0;else if(t===Ut){for(;m===" "||m==="	";)m=k,k=i[f+=1],p=!0;let v=f>b+1?f-2:g-1;if(d[v])return i;c.push(v),d[v]=!0,u=v+l,h=void 0}else p=!0}m=k}if(p&&o&&o(),c.length===0)return i;r&&r();let y=i.slice(0,c[0]);for(let k=0;k<c.length;++k){let v=c[k],T=c[k+1]||i.length;v===0?y=`
-${e}${i.slice(0,T)}`:(t===Ut&&d[v]&&(y+=`${i[v]}\\`),y+=`
-${e}${i.slice(v+1,T)}`)}return y}function Wr(i,e,t){let n=e,s=e+1,a=i[s];for(;a===" "||a==="	";)if(e<s+t)a=i[++e];else{do a=i[++e];while(a&&a!==`
-`);n=e,s=e+1,a=i[s]}return n}var ii,Dn,Ut,zr=A(()=>{ii="flow",Dn="block",Ut="quoted"});function jd(i,e,t){if(!e||e<0)return!1;let n=e-t,s=i.length;if(s<=n)return!1;for(let a=0,r=0;a<s;++a)if(i[a]===`
-`){if(a-r>n)return!0;if(r=a+1,s-r<=n)return!1}return!0}function Kt(i,e){let t=JSON.stringify(i);if(e.options.doubleQuotedAsJSON)return t;let{implicitKey:n}=e,s=e.options.doubleQuotedMinMultiLineLength,a=e.indent||(Rn(i)?"  ":""),r="",o=0;for(let l=0,c=t[l];c;c=t[++l])if(c===" "&&t[l+1]==="\\"&&t[l+2]==="n"&&(r+=t.slice(o,l)+"\\ ",l+=1,o=l,c="\\"),c==="\\")switch(t[l+1]){case"u":{r+=t.slice(o,l);let d=t.substr(l+2,4);switch(d){case"0000":r+="\\0";break;case"0007":r+="\\a";break;case"000b":r+="\\v";break;case"001b":r+="\\e";break;case"0085":r+="\\N";break;case"00a0":r+="\\_";break;case"2028":r+="\\L";break;case"2029":r+="\\P";break;default:d.substr(0,2)==="00"?r+="\\x"+d.substr(2):r+=t.substr(l,6)}l+=5,o=l+1}break;case"n":if(n||t[l+2]==='"'||t.length<s)l+=1;else{for(r+=t.slice(o,l)+`
-
-`;t[l+2]==="\\"&&t[l+3]==="n"&&t[l+4]!=='"';)r+=`
-`,l+=2;r+=a,t[l+2]===" "&&(r+="\\"),l+=1,o=l+1}break;default:l+=1}return r=o?r+t.slice(o):t,n?r:jt(r,a,Ut,Pn(e,!1))}function ai(i,e){if(e.options.singleQuote===!1||e.implicitKey&&i.includes(`
-`)||/[ \t]\n|\n[ \t]/.test(i))return Kt(i,e);let t=e.indent||(Rn(i)?"  ":""),n="'"+i.replace(/'/g,"''").replace(/\n+/g,`$&
-${t}`)+"'";return e.implicitKey?n:jt(n,t,ii,Pn(e,!1))}function ht(i,e){let{singleQuote:t}=e.options,n;if(t===!1)n=Kt;else{let s=i.includes('"'),a=i.includes("'");s&&!a?n=ai:a&&!s?n=Kt:n=t?ai:Kt}return n(i,e)}function $n({comment:i,type:e,value:t},n,s,a){let{blockQuote:r,commentString:o,lineWidth:l}=n.options;if(!r||/\n[\t ]+$/.test(t))return ht(t,n);let c=n.indent||(n.forceBlockIndent||Rn(t)?"  ":""),d=r==="literal"?!0:r==="folded"||e===L.BLOCK_FOLDED?!1:e===L.BLOCK_LITERAL?!0:!jd(t,l,c.length);if(!t)return d?`|
-`:`>
-`;let u,h;for(h=t.length;h>0;--h){let T=t[h-1];if(T!==`
-`&&T!=="	"&&T!==" ")break}let m=t.substring(h),p=m.indexOf(`
-`);p===-1?u="-":t===m||p!==m.length-1?(u="+",a&&a()):u="",m&&(t=t.slice(0,-m.length),m[m.length-1]===`
-`&&(m=m.slice(0,-1)),m=m.replace(ri,`$&${c}`));let f=!1,g,b=-1;for(g=0;g<t.length;++g){let T=t[g];if(T===" ")f=!0;else if(T===`
-`)b=g;else break}let y=t.substring(0,b<g?b+1:g);y&&(t=t.substring(y.length),y=y.replace(/\n+/g,`$&${c}`));let v=(f?c?"2":"1":"")+u;if(i&&(v+=" "+o(i.replace(/ ?[\r\n]+/g," ")),s&&s()),!d){let T=t.replace(/\n+/g,`
-$&`).replace(/(?:^|\n)([\t ].*)(?:([\n\t ]*)\n(?![\n\t ]))?/g,"$1$2").replace(/\n+/g,`$&${c}`),C=!1,I=Pn(n,!0);r!=="folded"&&e!==L.BLOCK_FOLDED&&(I.onOverflow=()=>{C=!0});let S=jt(`${y}${T}${m}`,c,Dn,I);if(!C)return`>${v}
-${c}${S}`}return t=t.replace(/\n+/g,`$&${c}`),`|${v}
-${c}${y}${t}${m}`}function Kd(i,e,t,n){let{type:s,value:a}=i,{actualString:r,implicitKey:o,indent:l,indentStep:c,inFlow:d}=e;if(o&&a.includes(`
-`)||d&&/[[\]{},]/.test(a))return ht(a,e);if(/^[\n\t ,[\]{}#&*!|>'"%@`]|^[?-]$|^[?-][ \t]|[\n:][ \t]|[ \t]\n|[\n\t ]#|[\n\t :]$/.test(a))return o||d||!a.includes(`
-`)?ht(a,e):$n(i,e,t,n);if(!o&&!d&&s!==L.PLAIN&&a.includes(`
-`))return $n(i,e,t,n);if(Rn(a)){if(l==="")return e.forceBlockIndent=!0,$n(i,e,t,n);if(o&&l===c)return ht(a,e)}let u=a.replace(/\n+/g,`$&
-${l}`);if(r){let h=f=>f.default&&f.tag!=="tag:yaml.org,2002:str"&&f.test?.test(u),{compat:m,tags:p}=e.doc.schema;if(p.some(h)||m?.some(h))return ht(a,e)}return o?u:jt(u,l,ii,Pn(e,!1))}function Ie(i,e,t,n){let{implicitKey:s,inFlow:a}=e,r=typeof i.value=="string"?i:Object.assign({},i,{value:String(i.value)}),{type:o}=i;o!==L.QUOTE_DOUBLE&&/[\x00-\x08\x0b-\x1f\x7f-\x9f\u{D800}-\u{DFFF}]/u.test(r.value)&&(o=L.QUOTE_DOUBLE);let l=d=>{switch(d){case L.BLOCK_FOLDED:case L.BLOCK_LITERAL:return s||a?ht(r.value,e):$n(r,e,t,n);case L.QUOTE_DOUBLE:return Kt(r.value,e);case L.QUOTE_SINGLE:return ai(r.value,e);case L.PLAIN:return Kd(r,e,t,n);default:return null}},c=l(o);if(c===null){let{defaultKeyType:d,defaultStringType:u}=e.options,h=s&&d||u;if(c=l(h),c===null)throw new Error(`Unsupported default string type ${h}`)}return c}var Pn,Rn,ri,Vt=A(()=>{G();zr();Pn=(i,e)=>({indentAtStart:e?i.indent.length:i.indentAtStart,lineWidth:i.options.lineWidth,minContentWidth:i.options.minContentWidth}),Rn=i=>/^(%|---|\.\.\.)/m.test(i);try{ri=new RegExp(`(^|(?<!
-))
-+(?!
-|$)`,"g")}catch{ri=/\n+(?!\n|$)/g}});function Bn(i,e){let t=Object.assign({blockQuote:!0,commentString:Gr,defaultKeyType:null,defaultStringType:"PLAIN",directives:null,doubleQuotedAsJSON:!1,doubleQuotedMinMultiLineLength:40,falseStr:"false",flowCollectionPadding:!0,indentSeq:!0,lineWidth:80,minContentWidth:20,nullStr:"null",simpleKeys:!1,singleQuote:null,trailingComma:!1,trueStr:"true",verifyAliasOrder:!0},i.schema.toStringOptions,e),n;switch(t.collectionStyle){case"block":n=!1;break;case"flow":n=!0;break;default:n=null}return{anchors:new Set,doc:i,flowCollectionPadding:t.flowCollectionPadding?" ":"",indent:"",indentStep:typeof t.indent=="number"?" ".repeat(t.indent):"  ",inFlow:n,options:t}}function Vd(i,e){if(e.tag){let s=i.filter(a=>a.tag===e.tag);if(s.length>0)return s.find(a=>a.format===e.format)??s[0]}let t,n;if($(e)){n=e.value;let s=i.filter(a=>a.identify?.(n));if(s.length>1){let a=s.filter(r=>r.test);a.length>0&&(s=a)}t=s.find(a=>a.format===e.format)??s.find(a=>!a.format)}else n=e,t=i.find(s=>s.nodeClass&&n instanceof s.nodeClass);if(!t){let s=n?.constructor?.name??(n===null?"null":typeof n);throw new Error(`Tag not resolved for ${s} value`)}return t}function Hd(i,e,{anchors:t,doc:n}){if(!n.directives)return"";let s=[],a=($(i)||K(i))&&i.anchor;a&&Ln(a)&&(t.add(a),s.push(`&${a}`));let r=i.tag??(e.default?null:e.tag);return r&&s.push(n.directives.tagString(r)),s.join(" ")}function _e(i,e,t,n){if(P(i))return i.toString(e,t,n);if(ae(i)){if(e.doc.directives)return i.toString(e);if(e.resolvedAliases?.has(i))throw new TypeError("Cannot stringify circular structure without alias nodes");e.resolvedAliases?e.resolvedAliases.add(i):e.resolvedAliases=new Set([i]),i=i.resolve(e.doc)}let s,a=R(i)?i:e.doc.createNode(i,{onTagObj:l=>s=l});s??(s=Vd(e.doc.schema.tags,a));let r=Hd(a,s,e);r.length>0&&(e.indentAtStart=(e.indentAtStart??0)+r.length+1);let o=typeof s.stringify=="function"?s.stringify(a,e,t,n):$(a)?Ie(a,e,t,n):a.toString(e,t,n);return r?$(a)||o[0]==="{"||o[0]==="["?`${r} ${o}`:`${r}
-${e.indent}${o}`:o}var Ht=A(()=>{Mn();j();qt();Vt()});function Yr({key:i,value:e},t,n,s){let{allNullValues:a,doc:r,indent:o,indentStep:l,options:{commentString:c,indentSeq:d,simpleKeys:u}}=t,h=R(i)&&i.comment||null;if(u){if(h)throw new Error("With simple keys, key nodes cannot have comments");if(K(i)||!R(i)&&typeof i=="object"){let I="With simple keys, collection cannot be used as a key value";throw new Error(I)}}let m=!u&&(!i||h&&e==null&&!t.inFlow||K(i)||($(i)?i.type===L.BLOCK_FOLDED||i.type===L.BLOCK_LITERAL:typeof i=="object"));t=Object.assign({},t,{allNullValues:!1,implicitKey:!m&&(u||!a),indent:o+l});let p=!1,f=!1,g=_e(i,t,()=>p=!0,()=>f=!0);if(!m&&!t.inFlow&&g.length>1024){if(u)throw new Error("With simple keys, single line scalar must not span more than 1024 characters");m=!0}if(t.inFlow){if(a||e==null)return p&&n&&n(),g===""?"?":m?`? ${g}`:g}else if(a&&!u||e==null&&m)return g=`? ${g}`,h&&!p?g+=xe(g,t.indent,c(h)):f&&s&&s(),g;p&&(h=null),m?(h&&(g+=xe(g,t.indent,c(h))),g=`? ${g}
-${o}:`):(g=`${g}:`,h&&(g+=xe(g,t.indent,c(h))));let b,y,k;R(e)?(b=!!e.spaceBefore,y=e.commentBefore,k=e.comment):(b=!1,y=null,k=null,e&&typeof e=="object"&&(e=r.createNode(e))),t.implicitKey=!1,!m&&!h&&$(e)&&(t.indentAtStart=g.length+1),f=!1,!d&&l.length>=2&&!t.inFlow&&!m&&le(e)&&!e.flow&&!e.tag&&!e.anchor&&(t.indent=t.indent.substring(2));let v=!1,T=_e(e,t,()=>v=!0,()=>f=!0),C=" ";if(h||b||y){if(C=b?`
-`:"",y){let I=c(y);C+=`
-${ue(I,t.indent)}`}T===""&&!t.inFlow?C===`
-`&&k&&(C=`
-
-`):C+=`
-${t.indent}`}else if(!m&&K(e)){let I=T[0],S=T.indexOf(`
-`),x=S!==-1,w=t.inFlow??e.flow??e.items.length===0;if(x||!w){let E=!1;if(x&&(I==="&"||I==="!")){let N=T.indexOf(" ");I==="&"&&N!==-1&&N<S&&T[N+1]==="!"&&(N=T.indexOf(" ",N+1)),(N===-1||S<N)&&(E=!0)}E||(C=`
-${t.indent}`)}}else(T===""||T[0]===`
-`)&&(C="");return g+=C+T,t.inFlow?v&&n&&n():k&&!v?g+=xe(g,t.indent,c(k)):f&&s&&s(),g}var Jr=A(()=>{j();G();Ht();qt()});function qn(i,e){(i==="debug"||i==="warn")&&console.warn(e)}var oi=A(()=>{});function ci(i,e,t){let n=Xr(i,t);if(le(n))for(let s of n.items)li(i,e,s);else if(Array.isArray(n))for(let s of n)li(i,e,s);else li(i,e,n)}function li(i,e,t){let n=Xr(i,t);if(!oe(n))throw new Error("Merge sources must be maps or map aliases");let s=n.toJSON(null,i,Map);for(let[a,r]of s)e instanceof Map?e.has(a)||e.set(a,r):e instanceof Set?e.add(a):Object.prototype.hasOwnProperty.call(e,a)||Object.defineProperty(e,a,{value:r,writable:!0,enumerable:!0,configurable:!0});return e}function Xr(i,e){return i&&ae(e)?e.resolve(i.doc,i):e}var Un,ge,Qr,jn=A(()=>{j();G();Un="<<",ge={identify:i=>i===Un||typeof i=="symbol"&&i.description===Un,default:"key",tag:"tag:yaml.org,2002:merge",test:/^<<$/,resolve:()=>Object.assign(new L(Symbol(Un)),{addToJSMap:ci}),stringify:()=>Un},Qr=(i,e)=>(ge.identify(e)||$(e)&&(!e.type||e.type===L.PLAIN)&&ge.identify(e.value))&&i?.doc.schema.tags.some(t=>t.tag===ge.tag&&t.default)});function Kn(i,e,{key:t,value:n}){if(R(t)&&t.addToJSMap)t.addToJSMap(i,e,n);else if(Qr(i,t))ci(i,e,n);else{let s=z(t,"",i);if(e instanceof Map)e.set(s,z(n,s,i));else if(e instanceof Set)e.add(s);else{let a=Gd(t,s,i),r=z(n,a,i);a in e?Object.defineProperty(e,a,{value:r,writable:!0,enumerable:!0,configurable:!0}):e[a]=r}}return e}function Gd(i,e,t){if(e===null)return"";if(typeof e!="object")return String(e);if(R(i)&&t?.doc){let n=Bn(t.doc,{});n.anchors=new Set;for(let a of t.anchors.keys())n.anchors.add(a.anchor);n.inFlow=!0,n.inStringifyKey=!0;let s=i.toString(n);if(!t.mapKeyWarned){let a=JSON.stringify(s);a.length>40&&(a=a.substring(0,36)+'..."'),qn(t.doc.options.logLevel,`Keys with collection values will be stringified due to JS Object restrictions: ${a}. Set mapAsMap: true to use object keys.`),t.mapKeyWarned=!0}return s}return JSON.stringify(e)}var di=A(()=>{oi();jn();Ht();j();Pe()});function pt(i,e,t){let n=Me(i,void 0,t),s=Me(e,void 0,t);return new V(n,s)}var V,Be=A(()=>{Rt();Jr();di();j();V=class i{constructor(e,t=null){Object.defineProperty(this,ee,{value:Zs}),this.key=e,this.value=t}clone(e){let{key:t,value:n}=this;return R(t)&&(t=t.clone(e)),R(n)&&(n=n.clone(e)),new i(t,n)}toJSON(e,t){let n=t?.mapAsMap?new Map:{};return Kn(t,n,this)}toString(e,t,n){return e?.doc?Yr(this,e,t,n):JSON.stringify(this)}}});function Hn(i,e,t){return(e.inFlow??i.flow?zd:Wd)(i,e,t)}function Wd({comment:i,items:e},t,{blockItemPrefix:n,flowChars:s,itemIndent:a,onChompKeep:r,onComment:o}){let{indent:l,options:{commentString:c}}=t,d=Object.assign({},t,{indent:a,type:null}),u=!1,h=[];for(let p=0;p<e.length;++p){let f=e[p],g=null;if(R(f))!u&&f.spaceBefore&&h.push(""),Vn(t,h,f.commentBefore,u),f.comment&&(g=f.comment);else if(P(f)){let y=R(f.key)?f.key:null;y&&(!u&&y.spaceBefore&&h.push(""),Vn(t,h,y.commentBefore,u))}u=!1;let b=_e(f,d,()=>g=null,()=>u=!0);g&&(b+=xe(b,a,c(g))),u&&g&&(u=!1),h.push(n+b)}let m;if(h.length===0)m=s.start+s.end;else{m=h[0];for(let p=1;p<h.length;++p){let f=h[p];m+=f?`
-${l}${f}`:`
-`}}return i?(m+=`
-`+ue(c(i),l),o&&o()):u&&r&&r(),m}function zd({items:i},e,{flowChars:t,itemIndent:n}){let{indent:s,indentStep:a,flowCollectionPadding:r,options:{commentString:o}}=e;n+=a;let l=Object.assign({},e,{indent:n,inFlow:!0,type:null}),c=!1,d=0,u=[];for(let p=0;p<i.length;++p){let f=i[p],g=null;if(R(f))f.spaceBefore&&u.push(""),Vn(e,u,f.commentBefore,!1),f.comment&&(g=f.comment);else if(P(f)){let y=R(f.key)?f.key:null;y&&(y.spaceBefore&&u.push(""),Vn(e,u,y.commentBefore,!1),y.comment&&(c=!0));let k=R(f.value)?f.value:null;k?(k.comment&&(g=k.comment),k.commentBefore&&(c=!0)):f.value==null&&y?.comment&&(g=y.comment)}g&&(c=!0);let b=_e(f,l,()=>g=null);c||(c=u.length>d||b.includes(`
-`)),p<i.length-1?b+=",":e.options.trailingComma&&(e.options.lineWidth>0&&(c||(c=u.reduce((y,k)=>y+k.length+2,2)+(b.length+2)>e.options.lineWidth)),c&&(b+=",")),g&&(b+=xe(b,n,o(g))),u.push(b),d=u.length}let{start:h,end:m}=t;if(u.length===0)return h+m;if(!c){let p=u.reduce((f,g)=>f+g.length+2,2);c=e.options.lineWidth>0&&p>e.options.lineWidth}if(c){let p=h;for(let f of u)p+=f?`
-${a}${s}${f}`:`
-`;return`${p}
-${s}${m}`}else return`${h}${r}${u.join(" ")}${r}${m}`}function Vn({indent:i,options:{commentString:e}},t,n,s){if(n&&s&&(n=n.replace(/^\n+/,"")),n){let a=ue(e(n),i);t.push(a.trimStart())}}var ui=A(()=>{j();Ht();qt()});function qe(i,e){let t=$(e)?e.value:e;for(let n of i)if(P(n)&&(n.key===e||n.key===t||$(n.key)&&n.key.value===t))return n}var H,Ue=A(()=>{ui();di();On();j();Be();G();H=class extends dt{static get tagName(){return"tag:yaml.org,2002:map"}constructor(e){super(fe,e),this.items=[]}static from(e,t,n){let{keepUndefined:s,replacer:a}=n,r=new this(e),o=(l,c)=>{if(typeof a=="function")c=a.call(t,l,c);else if(Array.isArray(a)&&!a.includes(l))return;(c!==void 0||s)&&r.items.push(pt(l,c,n))};if(t instanceof Map)for(let[l,c]of t)o(l,c);else if(t&&typeof t=="object")for(let l of Object.keys(t))o(l,t[l]);return typeof e.sortMapEntries=="function"&&r.items.sort(e.sortMapEntries),r}add(e,t){let n;P(e)?n=e:!e||typeof e!="object"||!("key"in e)?n=new V(e,e?.value):n=new V(e.key,e.value);let s=qe(this.items,n.key),a=this.schema?.sortMapEntries;if(s){if(!t)throw new Error(`Key ${n.key} already set`);$(s.value)&&Fn(n.value)?s.value.value=n.value:s.value=n.value}else if(a){let r=this.items.findIndex(o=>a(n,o)<0);r===-1?this.items.push(n):this.items.splice(r,0,n)}else this.items.push(n)}delete(e){let t=qe(this.items,e);return t?this.items.splice(this.items.indexOf(t),1).length>0:!1}get(e,t){let s=qe(this.items,e)?.value;return(!t&&$(s)?s.value:s)??void 0}has(e){return!!qe(this.items,e)}set(e,t){this.add(new V(e,t),!0)}toJSON(e,t,n){let s=n?new n:t?.mapAsMap?new Map:{};t?.onCreate&&t.onCreate(s);for(let a of this.items)Kn(t,s,a);return s}toString(e,t,n){if(!e)return JSON.stringify(this);for(let s of this.items)if(!P(s))throw new Error(`Map items must all be pairs; found ${JSON.stringify(s)} instead`);return!e.allNullValues&&this.hasAllNullValues(!1)&&(e=Object.assign({},e,{allNullValues:!0})),Hn(this,e,{blockItemPrefix:"",flowChars:{start:"{",end:"}"},itemIndent:e.indent||"",onChompKeep:n,onComment:t})}}});var ye,ft=A(()=>{j();Ue();ye={collection:"map",default:!0,nodeClass:H,tag:"tag:yaml.org,2002:map",resolve(i,e){return oe(i)||e("Expected a mapping for this tag"),i},createNode:(i,e,t)=>H.from(i,e,t)}});function Gn(i){let e=$(i)?i.value:i;return e&&typeof e=="string"&&(e=Number(e)),typeof e=="number"&&Number.isInteger(e)&&e>=0?e:null}var Y,je=A(()=>{Rt();ui();On();j();G();Pe();Y=class extends dt{static get tagName(){return"tag:yaml.org,2002:seq"}constructor(e){super(Le,e),this.items=[]}add(e){this.items.push(e)}delete(e){let t=Gn(e);return typeof t!="number"?!1:this.items.splice(t,1).length>0}get(e,t){let n=Gn(e);if(typeof n!="number")return;let s=this.items[n];return!t&&$(s)?s.value:s}has(e){let t=Gn(e);return typeof t=="number"&&t<this.items.length}set(e,t){let n=Gn(e);if(typeof n!="number")throw new Error(`Expected a valid index, not ${e}.`);let s=this.items[n];$(s)&&Fn(t)?s.value=t:this.items[n]=t}toJSON(e,t){let n=[];t?.onCreate&&t.onCreate(n);let s=0;for(let a of this.items)n.push(z(a,String(s++),t));return n}toString(e,t,n){return e?Hn(this,e,{blockItemPrefix:"- ",flowChars:{start:"[",end:"]"},itemIndent:(e.indent||"")+"  ",onChompKeep:n,onComment:t}):JSON.stringify(this)}static from(e,t,n){let{replacer:s}=n,a=new this(e);if(t&&Symbol.iterator in Object(t)){let r=0;for(let o of t){if(typeof s=="function"){let l=t instanceof Set?o:String(r++);o=s.call(t,l,o)}a.items.push(Me(o,void 0,n))}}return a}}});var be,mt=A(()=>{j();je();be={collection:"seq",default:!0,nodeClass:Y,tag:"tag:yaml.org,2002:seq",resolve(i,e){return le(i)||e("Expected a sequence for this tag"),i},createNode:(i,e,t)=>Y.from(i,e,t)}});var Ke,Gt=A(()=>{Vt();Ke={identify:i=>typeof i=="string",default:!0,tag:"tag:yaml.org,2002:str",resolve:i=>i,stringify(i,e,t,n){return e=Object.assign({actualString:!0},e),Ie(i,e,t,n)}}});var Qe,Wn=A(()=>{G();Qe={identify:i=>i==null,createNode:()=>new L(null),default:!0,tag:"tag:yaml.org,2002:null",test:/^(?:~|[Nn]ull|NULL)?$/,resolve:()=>new L(null),stringify:({source:i},e)=>typeof i=="string"&&Qe.test.test(i)?i:e.options.nullStr}});var Wt,hi=A(()=>{G();Wt={identify:i=>typeof i=="boolean",default:!0,tag:"tag:yaml.org,2002:bool",test:/^(?:[Tt]rue|TRUE|[Ff]alse|FALSE)$/,resolve:i=>new L(i[0]==="t"||i[0]==="T"),stringify({source:i,value:e},t){if(i&&Wt.test.test(i)){let n=i[0]==="t"||i[0]==="T";if(e===n)return i}return e?t.options.trueStr:t.options.falseStr}}});function Q({format:i,minFractionDigits:e,tag:t,value:n}){if(typeof n=="bigint")return String(n);let s=typeof n=="number"?n:Number(n);if(!isFinite(s))return isNaN(s)?".nan":s<0?"-.inf":".inf";let a=Object.is(n,-0)?"-0":JSON.stringify(n);if(!i&&e&&(!t||t==="tag:yaml.org,2002:float")&&/^-?\d/.test(a)&&!a.includes("e")){let r=a.indexOf(".");r<0&&(r=a.length,a+=".");let o=e-(a.length-r-1);for(;o-- >0;)a+="0"}return a}var gt=A(()=>{});var zn,Yn,Jn,pi=A(()=>{G();gt();zn={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",test:/^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,resolve:i=>i.slice(-3).toLowerCase()==="nan"?NaN:i[0]==="-"?Number.NEGATIVE_INFINITY:Number.POSITIVE_INFINITY,stringify:Q},Yn={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",format:"EXP",test:/^[-+]?(?:\.[0-9]+|[0-9]+(?:\.[0-9]*)?)[eE][-+]?[0-9]+$/,resolve:i=>parseFloat(i),stringify(i){let e=Number(i.value);return isFinite(e)?e.toExponential():Q(i)}},Jn={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",test:/^[-+]?(?:\.[0-9]+|[0-9]+\.[0-9]*)$/,resolve(i){let e=new L(parseFloat(i)),t=i.indexOf(".");return t!==-1&&i[i.length-1]==="0"&&(e.minFractionDigits=i.length-t-1),e},stringify:Q}});function Zr(i,e,t){let{value:n}=i;return Qn(n)&&n>=0?t+n.toString(e):Q(i)}var Qn,fi,Xn,Zn,es,mi=A(()=>{gt();Qn=i=>typeof i=="bigint"||Number.isInteger(i),fi=(i,e,t,{intAsBigInt:n})=>n?BigInt(i):parseInt(i.substring(e),t);Xn={identify:i=>Qn(i)&&i>=0,default:!0,tag:"tag:yaml.org,2002:int",format:"OCT",test:/^0o[0-7]+$/,resolve:(i,e,t)=>fi(i,2,8,t),stringify:i=>Zr(i,8,"0o")},Zn={identify:Qn,default:!0,tag:"tag:yaml.org,2002:int",test:/^[-+]?[0-9]+$/,resolve:(i,e,t)=>fi(i,0,10,t),stringify:Q},es={identify:i=>Qn(i)&&i>=0,default:!0,tag:"tag:yaml.org,2002:int",format:"HEX",test:/^0x[0-9a-fA-F]+$/,resolve:(i,e,t)=>fi(i,2,16,t),stringify:i=>Zr(i,16,"0x")}});var eo,to=A(()=>{ft();Wn();mt();Gt();hi();pi();mi();eo=[ye,be,Ke,Qe,Wt,Xn,Zn,es,zn,Yn,Jn]});function no(i){return typeof i=="bigint"||Number.isInteger(i)}var ts,Yd,Jd,so,io=A(()=>{G();ft();mt();ts=({value:i})=>JSON.stringify(i),Yd=[{identify:i=>typeof i=="string",default:!0,tag:"tag:yaml.org,2002:str",resolve:i=>i,stringify:ts},{identify:i=>i==null,createNode:()=>new L(null),default:!0,tag:"tag:yaml.org,2002:null",test:/^null$/,resolve:()=>null,stringify:ts},{identify:i=>typeof i=="boolean",default:!0,tag:"tag:yaml.org,2002:bool",test:/^true$|^false$/,resolve:i=>i==="true",stringify:ts},{identify:no,default:!0,tag:"tag:yaml.org,2002:int",test:/^-?(?:0|[1-9][0-9]*)$/,resolve:(i,e,{intAsBigInt:t})=>t?BigInt(i):parseInt(i,10),stringify:({value:i})=>no(i)?i.toString():JSON.stringify(i)},{identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",test:/^-?(?:0|[1-9][0-9]*)(?:\.[0-9]*)?(?:[eE][-+]?[0-9]+)?$/,resolve:i=>parseFloat(i),stringify:ts}],Jd={default:!0,tag:"",test:/^/,resolve(i,e){return e(`Unresolved plain scalar ${JSON.stringify(i)}`),i}},so=[ye,be].concat(Yd,Jd)});var zt,gi=A(()=>{G();Vt();zt={identify:i=>i instanceof Uint8Array,default:!1,tag:"tag:yaml.org,2002:binary",resolve(i,e){if(typeof atob=="function"){let t=atob(i.replace(/[\n\r]/g,"")),n=new Uint8Array(t.length);for(let s=0;s<t.length;++s)n[s]=t.charCodeAt(s);return n}else return e("This environment does not support reading binary tags; either Buffer or atob is required"),i},stringify({comment:i,type:e,value:t},n,s,a){if(!t)return"";let r=t,o;if(typeof btoa=="function"){let l="";for(let c=0;c<r.length;++c)l+=String.fromCharCode(r[c]);o=btoa(l)}else throw new Error("This environment does not support writing binary tags; either Buffer or btoa is required");if(e??(e=L.BLOCK_LITERAL),e!==L.QUOTE_DOUBLE){let l=Math.max(n.options.lineWidth-n.indent.length,n.options.minContentWidth),c=Math.ceil(o.length/l),d=new Array(c);for(let u=0,h=0;u<c;++u,h+=l)d[u]=o.substr(h,l);o=d.join(e===L.BLOCK_LITERAL?`
-`:" ")}return Ie({comment:i,type:e,value:o},n,s,a)}}});function yi(i,e){if(le(i))for(let t=0;t<i.items.length;++t){let n=i.items[t];if(!P(n)){if(oe(n)){n.items.length>1&&e("Each pair must have its own sequence indicator");let s=n.items[0]||new V(new L(null));if(n.commentBefore&&(s.key.commentBefore=s.key.commentBefore?`${n.commentBefore}
-${s.key.commentBefore}`:n.commentBefore),n.comment){let a=s.value??s.key;a.comment=a.comment?`${n.comment}
-${a.comment}`:n.comment}n=s}i.items[t]=P(n)?n:new V(n)}}else e("Expected a sequence for this tag");return i}function bi(i,e,t){let{replacer:n}=t,s=new Y(i);s.tag="tag:yaml.org,2002:pairs";let a=0;if(e&&Symbol.iterator in Object(e))for(let r of e){typeof n=="function"&&(r=n.call(e,String(a++),r));let o,l;if(Array.isArray(r))if(r.length===2)o=r[0],l=r[1];else throw new TypeError(`Expected [key, value] tuple: ${r}`);else if(r&&r instanceof Object){let c=Object.keys(r);if(c.length===1)o=c[0],l=r[o];else throw new TypeError(`Expected tuple with one key, not ${c.length} keys`)}else o=r;s.items.push(pt(o,l,t))}return s}var Yt,ns=A(()=>{j();Be();G();je();Yt={collection:"seq",default:!1,tag:"tag:yaml.org,2002:pairs",resolve:yi,createNode:bi}});var yt,Jt,wi=A(()=>{j();Pe();Ue();je();ns();yt=class i extends Y{constructor(){super(),this.add=H.prototype.add.bind(this),this.delete=H.prototype.delete.bind(this),this.get=H.prototype.get.bind(this),this.has=H.prototype.has.bind(this),this.set=H.prototype.set.bind(this),this.tag=i.tag}toJSON(e,t){if(!t)return super.toJSON(e);let n=new Map;t?.onCreate&&t.onCreate(n);for(let s of this.items){let a,r;if(P(s)?(a=z(s.key,"",t),r=z(s.value,a,t)):a=z(s,"",t),n.has(a))throw new Error("Ordered maps must not include duplicate keys");n.set(a,r)}return n}static from(e,t,n){let s=bi(e,t,n),a=new this;return a.items=s.items,a}};yt.tag="tag:yaml.org,2002:omap";Jt={collection:"seq",identify:i=>i instanceof Map,nodeClass:yt,default:!1,tag:"tag:yaml.org,2002:omap",resolve(i,e){let t=yi(i,e),n=[];for(let{key:s}of t.items)$(s)&&(n.includes(s.value)?e(`Ordered maps must not include duplicate keys: ${s.value}`):n.push(s.value));return Object.assign(new yt,t)},createNode:(i,e,t)=>yt.from(i,e,t)}});function ao({value:i,source:e},t){return e&&(i?ki:vi).test.test(e)?e:i?t.options.trueStr:t.options.falseStr}var ki,vi,ro=A(()=>{G();ki={identify:i=>i===!0,default:!0,tag:"tag:yaml.org,2002:bool",test:/^(?:Y|y|[Yy]es|YES|[Tt]rue|TRUE|[Oo]n|ON)$/,resolve:()=>new L(!0),stringify:ao},vi={identify:i=>i===!1,default:!0,tag:"tag:yaml.org,2002:bool",test:/^(?:N|n|[Nn]o|NO|[Ff]alse|FALSE|[Oo]ff|OFF)$/,resolve:()=>new L(!1),stringify:ao}});var oo,lo,co,uo=A(()=>{G();gt();oo={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",test:/^(?:[-+]?\.(?:inf|Inf|INF)|\.nan|\.NaN|\.NAN)$/,resolve:i=>i.slice(-3).toLowerCase()==="nan"?NaN:i[0]==="-"?Number.NEGATIVE_INFINITY:Number.POSITIVE_INFINITY,stringify:Q},lo={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",format:"EXP",test:/^[-+]?(?:[0-9][0-9_]*)?(?:\.[0-9_]*)?[eE][-+]?[0-9]+$/,resolve:i=>parseFloat(i.replace(/_/g,"")),stringify(i){let e=Number(i.value);return isFinite(e)?e.toExponential():Q(i)}},co={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",test:/^[-+]?(?:[0-9][0-9_]*)?\.[0-9_]*$/,resolve(i){let e=new L(parseFloat(i.replace(/_/g,""))),t=i.indexOf(".");if(t!==-1){let n=i.substring(t+1).replace(/_/g,"");n[n.length-1]==="0"&&(e.minFractionDigits=n.length)}return e},stringify:Q}});function ss(i,e,t,{intAsBigInt:n}){let s=i[0];if((s==="-"||s==="+")&&(e+=1),i=i.substring(e).replace(/_/g,""),n){switch(t){case 2:i=`0b${i}`;break;case 8:i=`0o${i}`;break;case 16:i=`0x${i}`;break}let r=BigInt(i);return s==="-"?BigInt(-1)*r:r}let a=parseInt(i,t);return s==="-"?-1*a:a}function Si(i,e,t){let{value:n}=i;if(Qt(n)){let s=n.toString(e);return n<0?"-"+t+s.substr(1):t+s}return Q(i)}var Qt,ho,po,fo,mo,go=A(()=>{gt();Qt=i=>typeof i=="bigint"||Number.isInteger(i);ho={identify:Qt,default:!0,tag:"tag:yaml.org,2002:int",format:"BIN",test:/^[-+]?0b[0-1_]+$/,resolve:(i,e,t)=>ss(i,2,2,t),stringify:i=>Si(i,2,"0b")},po={identify:Qt,default:!0,tag:"tag:yaml.org,2002:int",format:"OCT",test:/^[-+]?0[0-7_]+$/,resolve:(i,e,t)=>ss(i,1,8,t),stringify:i=>Si(i,8,"0")},fo={identify:Qt,default:!0,tag:"tag:yaml.org,2002:int",test:/^[-+]?[0-9][0-9_]*$/,resolve:(i,e,t)=>ss(i,0,10,t),stringify:Q},mo={identify:Qt,default:!0,tag:"tag:yaml.org,2002:int",format:"HEX",test:/^[-+]?0x[0-9a-fA-F_]+$/,resolve:(i,e,t)=>ss(i,2,16,t),stringify:i=>Si(i,16,"0x")}});var bt,Xt,xi=A(()=>{j();Be();Ue();bt=class i extends H{constructor(e){super(e),this.tag=i.tag}add(e){let t;P(e)?t=e:e&&typeof e=="object"&&"key"in e&&"value"in e&&e.value===null?t=new V(e.key,null):t=new V(e,null),qe(this.items,t.key)||this.items.push(t)}get(e,t){let n=qe(this.items,e);return!t&&P(n)?$(n.key)?n.key.value:n.key:n}set(e,t){if(typeof t!="boolean")throw new Error(`Expected boolean value for set(key, value) in a YAML set, not ${typeof t}`);let n=qe(this.items,e);n&&!t?this.items.splice(this.items.indexOf(n),1):!n&&t&&this.items.push(new V(e))}toJSON(e,t){return super.toJSON(e,t,Set)}toString(e,t,n){if(!e)return JSON.stringify(this);if(this.hasAllNullValues(!0))return super.toString(Object.assign({},e,{allNullValues:!0}),t,n);throw new Error("Set items must all have null values")}static from(e,t,n){let{replacer:s}=n,a=new this(e);if(t&&Symbol.iterator in Object(t))for(let r of t)typeof s=="function"&&(r=s.call(t,r,r)),a.items.push(pt(r,null,n));return a}};bt.tag="tag:yaml.org,2002:set";Xt={collection:"map",identify:i=>i instanceof Set,nodeClass:bt,default:!1,tag:"tag:yaml.org,2002:set",createNode:(i,e,t)=>bt.from(i,e,t),resolve(i,e){if(oe(i)){if(i.hasAllNullValues(!0))return Object.assign(new bt,i);e("Set items must all have null values")}else e("Expected a mapping for this tag");return i}}});function Ei(i,e){let t=i[0],n=t==="-"||t==="+"?i.substring(1):i,s=r=>e?BigInt(r):Number(r),a=n.replace(/_/g,"").split(":").reduce((r,o)=>r*s(60)+s(o),s(0));return t==="-"?s(-1)*a:a}function yo(i){let{value:e}=i,t=r=>r;if(typeof e=="bigint")t=r=>BigInt(r);else if(isNaN(e)||!isFinite(e))return Q(i);let n="";e<0&&(n="-",e*=t(-1));let s=t(60),a=[e%s];return e<60?a.unshift(0):(e=(e-a[0])/s,a.unshift(e%s),e>=60&&(e=(e-a[0])/s,a.unshift(e))),n+a.map(r=>String(r).padStart(2,"0")).join(":").replace(/000000\d*$/,"")}var is,as,wt,Ti=A(()=>{gt();is={identify:i=>typeof i=="bigint"||Number.isInteger(i),default:!0,tag:"tag:yaml.org,2002:int",format:"TIME",test:/^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+$/,resolve:(i,e,{intAsBigInt:t})=>Ei(i,t),stringify:yo},as={identify:i=>typeof i=="number",default:!0,tag:"tag:yaml.org,2002:float",format:"TIME",test:/^[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*$/,resolve:i=>Ei(i,!1),stringify:yo},wt={identify:i=>i instanceof Date,default:!0,tag:"tag:yaml.org,2002:timestamp",test:RegExp("^([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})(?:(?:t|T|[ \\t]+)([0-9]{1,2}):([0-9]{1,2}):([0-9]{1,2}(\\.[0-9]+)?)(?:[ \\t]*(Z|[-+][012]?[0-9](?::[0-9]{2})?))?)?$"),resolve(i){let e=i.match(wt.test);if(!e)throw new Error("!!timestamp expects a date, starting with yyyy-mm-dd");let[,t,n,s,a,r,o]=e.map(Number),l=e[7]?Number((e[7]+"00").substr(1,3)):0,c=Date.UTC(t,n-1,s,a||0,r||0,o||0,l),d=e[8];if(d&&d!=="Z"){let u=Ei(d,!1);Math.abs(u)<30&&(u*=60),c-=6e4*u}return new Date(c)},stringify:({value:i})=>i?.toISOString().replace(/(T00:00:00)?\.000Z$/,"")??""}});var Ci,bo=A(()=>{ft();Wn();mt();Gt();gi();ro();uo();go();jn();wi();ns();xi();Ti();Ci=[ye,be,Ke,Qe,ki,vi,ho,po,fo,mo,oo,lo,co,zt,ge,Jt,Yt,Xt,is,as,wt]});function rs(i,e,t){let n=wo.get(e);if(n&&!i)return t&&!n.includes(ge)?n.concat(ge):n.slice();let s=n;if(!s)if(Array.isArray(i))s=[];else{let a=Array.from(wo.keys()).filter(r=>r!=="yaml11").map(r=>JSON.stringify(r)).join(", ");throw new Error(`Unknown schema "${e}"; use one of ${a} or define customTags array`)}if(Array.isArray(i))for(let a of i)s=s.concat(a);else typeof i=="function"&&(s=i(s.slice()));return t&&(s=s.concat(ge)),s.reduce((a,r)=>{let o=typeof r=="string"?ko[r]:r;if(!o){let l=JSON.stringify(r),c=Object.keys(ko).map(d=>JSON.stringify(d)).join(", ");throw new Error(`Unknown custom tag ${l}; use one of ${c}`)}return a.includes(o)||a.push(o),a},[])}var wo,ko,vo,So=A(()=>{ft();Wn();mt();Gt();hi();pi();mi();to();io();gi();jn();wi();ns();bo();xi();Ti();wo=new Map([["core",eo],["failsafe",[ye,be,Ke]],["json",so],["yaml11",Ci],["yaml-1.1",Ci]]),ko={binary:zt,bool:Wt,float:Jn,floatExp:Yn,floatNaN:zn,floatTime:as,int:Zn,intHex:es,intOct:Xn,intTime:is,map:ye,merge:ge,null:Qe,omap:Jt,pairs:Yt,seq:be,set:Xt,timestamp:wt},vo={"tag:yaml.org,2002:binary":zt,"tag:yaml.org,2002:merge":ge,"tag:yaml.org,2002:omap":Jt,"tag:yaml.org,2002:pairs":Yt,"tag:yaml.org,2002:set":Xt,"tag:yaml.org,2002:timestamp":wt}});var Qd,Xe,Ni=A(()=>{j();ft();mt();Gt();So();Qd=(i,e)=>i.key<e.key?-1:i.key>e.key?1:0,Xe=class i{constructor({compat:e,customTags:t,merge:n,resolveKnownTags:s,schema:a,sortMapEntries:r,toStringDefaults:o}){this.compat=Array.isArray(e)?rs(e,"compat"):e?rs(null,e):null,this.name=typeof a=="string"&&a||"core",this.knownTags=s?vo:{},this.tags=rs(t,this.name,n),this.toStringOptions=o??null,Object.defineProperty(this,fe,{value:ye}),Object.defineProperty(this,ie,{value:Ke}),Object.defineProperty(this,Le,{value:be}),this.sortMapEntries=typeof r=="function"?r:r===!0?Qd:null}clone(){let e=Object.create(i.prototype,Object.getOwnPropertyDescriptors(this));return e.tags=this.tags.slice(),e}}});function xo(i,e){let t=[],n=e.directives===!0;if(e.directives!==!1&&i.directives){let l=i.directives.toString(i);l?(t.push(l),n=!0):i.directives.docStart&&(n=!0)}n&&t.push("---");let s=Bn(i,e),{commentString:a}=s.options;if(i.commentBefore){t.length!==1&&t.unshift("");let l=a(i.commentBefore);t.unshift(ue(l,""))}let r=!1,o=null;if(i.contents){if(R(i.contents)){if(i.contents.spaceBefore&&n&&t.push(""),i.contents.commentBefore){let d=a(i.contents.commentBefore);t.push(ue(d,""))}s.forceBlockIndent=!!i.comment,o=i.contents.comment}let l=o?void 0:()=>r=!0,c=_e(i.contents,s,()=>o=null,l);o&&(c+=xe(c,"",a(o))),(c[0]==="|"||c[0]===">")&&t[t.length-1]==="---"?t[t.length-1]=`--- ${c}`:t.push(c)}else t.push(_e(i.contents,s));if(i.directives?.docEnd)if(i.comment){let l=a(i.comment);l.includes(`
-`)?(t.push("..."),t.push(ue(l,""))):t.push(`... ${l}`)}else t.push("...");else{let l=i.comment;l&&r&&(l=l.replace(/^\n+/,"")),l&&((!r||o)&&t[t.length-1]!==""&&t.push(""),t.push(ue(a(l),"")))}return t.join(`
-`)+`
-`}var Eo=A(()=>{j();Ht();qt()});function kt(i){if(K(i))return!0;throw new Error("Expected a YAML collection as document contents")}var we,Zt=A(()=>{Pt();On();j();Be();Pe();Ni();Eo();Mn();si();Rt();ei();we=class i{constructor(e,t,n){this.commentBefore=null,this.comment=null,this.errors=[],this.warnings=[],Object.defineProperty(this,ee,{value:Nn});let s=null;typeof t=="function"||Array.isArray(t)?s=t:n===void 0&&t&&(n=t,t=void 0);let a=Object.assign({intAsBigInt:!1,keepSourceTokens:!1,logLevel:"warn",prettyErrors:!0,strict:!0,stringKeys:!1,uniqueKeys:!0,version:"1.2"},n);this.options=a;let{version:r}=a;n?._directives?(this.directives=n._directives.atDocument(),this.directives.yaml.explicit&&(r=this.directives.yaml.version)):this.directives=new Se({version:r}),this.setSchema(r,n),this.contents=e===void 0?null:this.createNode(e,s,n)}clone(){let e=Object.create(i.prototype,{[ee]:{value:Nn}});return e.commentBefore=this.commentBefore,e.comment=this.comment,e.errors=this.errors.slice(),e.warnings=this.warnings.slice(),e.options=Object.assign({},this.options),this.directives&&(e.directives=this.directives.clone()),e.schema=this.schema.clone(),e.contents=R(this.contents)?this.contents.clone(e.schema):this.contents,this.range&&(e.range=this.range.slice()),e}add(e){kt(this.contents)&&this.contents.add(e)}addIn(e,t){kt(this.contents)&&this.contents.addIn(e,t)}createAlias(e,t){if(!e.anchor){let n=ti(this);e.anchor=!t||n.has(t)?ni(t||"a",n):t}return new me(e.anchor)}createNode(e,t,n){let s;if(typeof t=="function")e=t.call({"":e},"",e),s=t;else if(Array.isArray(t)){let g=y=>typeof y=="number"||y instanceof String||y instanceof Number,b=t.filter(g).map(String);b.length>0&&(t=t.concat(b)),s=t}else n===void 0&&t&&(n=t,t=void 0);let{aliasDuplicateObjects:a,anchorPrefix:r,flow:o,keepUndefined:l,onTagObj:c,tag:d}=n??{},{onAnchor:u,setAnchors:h,sourceObjects:m}=Hr(this,r||"a"),p={aliasDuplicateObjects:a??!0,keepUndefined:l??!1,onAnchor:u,onTagObj:c,replacer:s,schema:this.schema,sourceObjects:m},f=Me(e,d,p);return o&&K(f)&&(f.flow=!0),h(),f}createPair(e,t,n={}){let s=this.createNode(e,null,n),a=this.createNode(t,null,n);return new V(s,a)}delete(e){return kt(this.contents)?this.contents.delete(e):!1}deleteIn(e){return ut(e)?this.contents==null?!1:(this.contents=null,!0):kt(this.contents)?this.contents.deleteIn(e):!1}get(e,t){return K(this.contents)?this.contents.get(e,t):void 0}getIn(e,t){return ut(e)?!t&&$(this.contents)?this.contents.value:this.contents:K(this.contents)?this.contents.getIn(e,t):void 0}has(e){return K(this.contents)?this.contents.has(e):!1}hasIn(e){return ut(e)?this.contents!==void 0:K(this.contents)?this.contents.hasIn(e):!1}set(e,t){this.contents==null?this.contents=Bt(this.schema,[e],t):kt(this.contents)&&this.contents.set(e,t)}setIn(e,t){ut(e)?this.contents=t:this.contents==null?this.contents=Bt(this.schema,Array.from(e),t):kt(this.contents)&&this.contents.setIn(e,t)}setSchema(e,t={}){typeof e=="number"&&(e=String(e));let n;switch(e){case"1.1":this.directives?this.directives.yaml.version="1.1":this.directives=new Se({version:"1.1"}),n={resolveKnownTags:!1,schema:"yaml-1.1"};break;case"1.2":case"next":this.directives?this.directives.yaml.version=e:this.directives=new Se({version:e}),n={resolveKnownTags:!0,schema:"core"};break;case null:this.directives&&delete this.directives,n=null;break;default:{let s=JSON.stringify(e);throw new Error(`Expected '1.1', '1.2' or null as first argument, but found: ${s}`)}}if(t.schema instanceof Object)this.schema=t.schema;else if(n)this.schema=new Xe(Object.assign(n,t));else throw new Error("With a null YAML version, the { schema: Schema } option is required")}toJS({json:e,jsonArg:t,mapAsMap:n,maxAliasCount:s,onAnchor:a,reviver:r}={}){let o={anchors:new Map,doc:this,keep:!e,mapAsMap:n===!0,mapKeyWarned:!1,maxAliasCount:typeof s=="number"?s:100},l=z(this.contents,t??"",o);if(typeof a=="function")for(let{count:c,res:d}of o.anchors.values())a(d,c);return typeof r=="function"?$e(r,{"":l},"",l):l}toJSON(e,t){return this.toJS({json:!0,jsonArg:e,mapAsMap:!1,onAnchor:t})}toString(e={}){if(this.errors.length>0)throw new Error("Document with errors cannot be stringified");if("indent"in e&&(!Number.isInteger(e.indent)||Number(e.indent)<=0)){let t=JSON.stringify(e.indent);throw new Error(`"indent" option must be a positive integer, not ${t}`)}return xo(this,e)}}});var Ze,se,et,en,tn=A(()=>{Ze=class extends Error{constructor(e,t,n,s){super(),this.name=e,this.code=n,this.message=s,this.pos=t}},se=class extends Ze{constructor(e,t,n){super("YAMLParseError",e,t,n)}},et=class extends Ze{constructor(e,t,n){super("YAMLWarning",e,t,n)}},en=(i,e)=>t=>{if(t.pos[0]===-1)return;t.linePos=t.pos.map(o=>e.linePos(o));let{line:n,col:s}=t.linePos[0];t.message+=` at line ${n}, column ${s}`;let a=s-1,r=i.substring(e.lineStarts[n-1],e.lineStarts[n]).replace(/[\n\r]+$/,"");if(a>=60&&r.length>80){let o=Math.min(a-39,r.length-79);r="\u2026"+r.substring(o),a-=o-1}if(r.length>80&&(r=r.substring(0,79)+"\u2026"),n>1&&/^ *$/.test(r.substring(0,a))){let o=i.substring(e.lineStarts[n-2],e.lineStarts[n-1]);o.length>80&&(o=o.substring(0,79)+`\u2026
-`),r=o+r}if(/[^ ]/.test(r)){let o=1,l=t.linePos[1];l?.line===n&&l.col>s&&(o=Math.max(1,Math.min(l.col-s,80-a)));let c=" ".repeat(a)+"^".repeat(o);t.message+=`:
-
-${r}
-${c}
-`}}});function Ee(i,{flow:e,indicator:t,next:n,offset:s,onError:a,parentIndent:r,startOnNewline:o}){let l=!1,c=o,d=o,u="",h="",m=!1,p=!1,f=null,g=null,b=null,y=null,k=null,v=null,T=null;for(let S of i)switch(p&&(S.type!=="space"&&S.type!=="newline"&&S.type!=="comma"&&a(S.offset,"MISSING_CHAR","Tags and anchors must be separated from the next token by white space"),p=!1),f&&(c&&S.type!=="comment"&&S.type!=="newline"&&a(f,"TAB_AS_INDENT","Tabs are not allowed as indentation"),f=null),S.type){case"space":!e&&(t!=="doc-start"||n?.type!=="flow-collection")&&S.source.includes("	")&&(f=S),d=!0;break;case"comment":{d||a(S,"MISSING_CHAR","Comments must be separated from other tokens by white space characters");let x=S.source.substring(1)||" ";u?u+=h+x:u=x,h="",c=!1;break}case"newline":c?u?u+=S.source:(!v||t!=="seq-item-ind")&&(l=!0):h+=S.source,c=!0,m=!0,(g||b)&&(y=S),d=!0;break;case"anchor":g&&a(S,"MULTIPLE_ANCHORS","A node can have at most one anchor"),S.source.endsWith(":")&&a(S.offset+S.source.length-1,"BAD_ALIAS","Anchor ending in : is ambiguous",!0),g=S,T??(T=S.offset),c=!1,d=!1,p=!0;break;case"tag":{b&&a(S,"MULTIPLE_TAGS","A node can have at most one tag"),b=S,T??(T=S.offset),c=!1,d=!1,p=!0;break}case t:(g||b)&&a(S,"BAD_PROP_ORDER",`Anchors and tags must be after the ${S.source} indicator`),v&&a(S,"UNEXPECTED_TOKEN",`Unexpected ${S.source} in ${e??"collection"}`),v=S,c=t==="seq-item-ind"||t==="explicit-key-ind",d=!1;break;case"comma":if(e){k&&a(S,"UNEXPECTED_TOKEN",`Unexpected , in ${e}`),k=S,c=!1,d=!1;break}default:a(S,"UNEXPECTED_TOKEN",`Unexpected ${S.type} token`),c=!1,d=!1}let C=i[i.length-1],I=C?C.offset+C.source.length:s;return p&&n&&n.type!=="space"&&n.type!=="newline"&&n.type!=="comma"&&(n.type!=="scalar"||n.source!=="")&&a(n.offset,"MISSING_CHAR","Tags and anchors must be separated from the next token by white space"),f&&(c&&f.indent<=r||n?.type==="block-map"||n?.type==="block-seq")&&a(f,"TAB_AS_INDENT","Tabs are not allowed as indentation"),{comma:k,found:v,spaceBefore:l,comment:u,hasNewline:m,anchor:g,tag:b,newlineAfterProp:y,end:I,start:T??I}}var nn=A(()=>{});function Ve(i){if(!i)return null;switch(i.type){case"alias":case"scalar":case"double-quoted-scalar":case"single-quoted-scalar":if(i.source.includes(`
-`))return!0;if(i.end){for(let e of i.end)if(e.type==="newline")return!0}return!1;case"flow-collection":for(let e of i.items){for(let t of e.start)if(t.type==="newline")return!0;if(e.sep){for(let t of e.sep)if(t.type==="newline")return!0}if(Ve(e.key)||Ve(e.value))return!0}return!1;default:return!0}}var os=A(()=>{});function sn(i,e,t){if(e?.type==="flow-collection"){let n=e.end[0];n.indent===i&&(n.source==="]"||n.source==="}")&&Ve(e)&&t(n,"BAD_INDENT","Flow end indicator should be more indented than parent",!0)}}var Ai=A(()=>{os()});function ls(i,e,t){let{uniqueKeys:n}=i.options;if(n===!1)return!1;let s=typeof n=="function"?n:(a,r)=>a===r||$(a)&&$(r)&&a.value===r.value;return e.some(a=>s(a.key,t))}var Li=A(()=>{j()});function Co({composeNode:i,composeEmptyNode:e},t,n,s,a){let r=a?.nodeClass??H,o=new r(t.schema);t.atRoot&&(t.atRoot=!1);let l=n.offset,c=null;for(let d of n.items){let{start:u,key:h,sep:m,value:p}=d,f=Ee(u,{indicator:"explicit-key-ind",next:h??m?.[0],offset:l,onError:s,parentIndent:n.indent,startOnNewline:!0}),g=!f.found;if(g){if(h&&(h.type==="block-seq"?s(l,"BLOCK_AS_IMPLICIT_KEY","A block sequence may not be used as an implicit map key"):"indent"in h&&h.indent!==n.indent&&s(l,"BAD_INDENT",To)),!f.anchor&&!f.tag&&!m){c=f.end,f.comment&&(o.comment?o.comment+=`
-`+f.comment:o.comment=f.comment);continue}(f.newlineAfterProp||Ve(h))&&s(h??u[u.length-1],"MULTILINE_IMPLICIT_KEY","Implicit keys need to be on a single line")}else f.found?.indent!==n.indent&&s(l,"BAD_INDENT",To);t.atKey=!0;let b=f.end,y=h?i(t,h,f,s):e(t,b,u,null,f,s);t.schema.compat&&sn(n.indent,h,s),t.atKey=!1,ls(t,o.items,y)&&s(b,"DUPLICATE_KEY","Map keys must be unique");let k=Ee(m??[],{indicator:"map-value-ind",next:p,offset:y.range[2],onError:s,parentIndent:n.indent,startOnNewline:!h||h.type==="block-scalar"});if(l=k.end,k.found){g&&(p?.type==="block-map"&&!k.hasNewline&&s(l,"BLOCK_AS_IMPLICIT_KEY","Nested mappings are not allowed in compact mappings"),t.options.strict&&f.start<k.found.offset-1024&&s(y.range,"KEY_OVER_1024_CHARS","The : indicator must be at most 1024 chars after the start of an implicit block mapping key"));let v=p?i(t,p,k,s):e(t,l,m,null,k,s);t.schema.compat&&sn(n.indent,p,s),l=v.range[2];let T=new V(y,v);t.options.keepSourceTokens&&(T.srcToken=d),o.items.push(T)}else{g&&s(y.range,"MISSING_CHAR","Implicit map keys need to be followed by map values"),k.comment&&(y.comment?y.comment+=`
-`+k.comment:y.comment=k.comment);let v=new V(y);t.options.keepSourceTokens&&(v.srcToken=d),o.items.push(v)}}return c&&c<l&&s(c,"IMPOSSIBLE","Map comment with trailing content"),o.range=[n.offset,l,c??l],o}var To,No=A(()=>{Be();Ue();nn();os();Ai();Li();To="All mapping items must start at the same column"});function Ao({composeNode:i,composeEmptyNode:e},t,n,s,a){let r=a?.nodeClass??Y,o=new r(t.schema);t.atRoot&&(t.atRoot=!1),t.atKey&&(t.atKey=!1);let l=n.offset,c=null;for(let{start:d,value:u}of n.items){let h=Ee(d,{indicator:"seq-item-ind",next:u,offset:l,onError:s,parentIndent:n.indent,startOnNewline:!0});if(!h.found)if(h.anchor||h.tag||u)u?.type==="block-seq"?s(h.end,"BAD_INDENT","All sequence items must start at the same column"):s(l,"MISSING_CHAR","Sequence item without - indicator");else{c=h.end,h.comment&&(o.comment=h.comment);continue}let m=u?i(t,u,h,s):e(t,h.end,d,null,h,s);t.schema.compat&&sn(n.indent,u,s),l=m.range[2],o.items.push(m)}return o.range=[n.offset,l,c??l],o}var Lo=A(()=>{je();nn();Ai()});function Te(i,e,t,n){let s="";if(i){let a=!1,r="";for(let o of i){let{source:l,type:c}=o;switch(c){case"space":a=!0;break;case"comment":{t&&!a&&n(o,"MISSING_CHAR","Comments must be separated from other tokens by white space characters");let d=l.substring(1)||" ";s?s+=r+d:s=d,r="";break}case"newline":s&&(r+=l),a=!0;break;default:n(o,"UNEXPECTED_TOKEN",`Unexpected ${c} at node end`)}e+=l.length}}return{comment:s,offset:e}}var vt=A(()=>{});function Mo({composeNode:i,composeEmptyNode:e},t,n,s,a){let r=n.start.source==="{",o=r?"flow map":"flow sequence",l=a?.nodeClass??(r?H:Y),c=new l(t.schema);c.flow=!0;let d=t.atRoot;d&&(t.atRoot=!1),t.atKey&&(t.atKey=!1);let u=n.offset+n.start.source.length;for(let g=0;g<n.items.length;++g){let b=n.items[g],{start:y,key:k,sep:v,value:T}=b,C=Ee(y,{flow:o,indicator:"explicit-key-ind",next:k??v?.[0],offset:u,onError:s,parentIndent:n.indent,startOnNewline:!1});if(!C.found){if(!C.anchor&&!C.tag&&!v&&!T){g===0&&C.comma?s(C.comma,"UNEXPECTED_TOKEN",`Unexpected , in ${o}`):g<n.items.length-1&&s(C.start,"UNEXPECTED_TOKEN",`Unexpected empty item in ${o}`),C.comment&&(c.comment?c.comment+=`
-`+C.comment:c.comment=C.comment),u=C.end;continue}!r&&t.options.strict&&Ve(k)&&s(k,"MULTILINE_IMPLICIT_KEY","Implicit keys of flow sequence pairs need to be on a single line")}if(g===0)C.comma&&s(C.comma,"UNEXPECTED_TOKEN",`Unexpected , in ${o}`);else if(C.comma||s(C.start,"MISSING_CHAR",`Missing , between ${o} items`),C.comment){let I="";e:for(let S of y)switch(S.type){case"comma":case"space":break;case"comment":I=S.source.substring(1);break e;default:break e}if(I){let S=c.items[c.items.length-1];P(S)&&(S=S.value??S.key),S.comment?S.comment+=`
-`+I:S.comment=I,C.comment=C.comment.substring(I.length+1)}}if(!r&&!v&&!C.found){let I=T?i(t,T,C,s):e(t,C.end,v,null,C,s);c.items.push(I),u=I.range[2],Ii(T)&&s(I.range,"BLOCK_IN_FLOW",Mi)}else{t.atKey=!0;let I=C.end,S=k?i(t,k,C,s):e(t,I,y,null,C,s);Ii(k)&&s(S.range,"BLOCK_IN_FLOW",Mi),t.atKey=!1;let x=Ee(v??[],{flow:o,indicator:"map-value-ind",next:T,offset:S.range[2],onError:s,parentIndent:n.indent,startOnNewline:!1});if(x.found){if(!r&&!C.found&&t.options.strict){if(v)for(let N of v){if(N===x.found)break;if(N.type==="newline"){s(N,"MULTILINE_IMPLICIT_KEY","Implicit keys of flow sequence pairs need to be on a single line");break}}C.start<x.found.offset-1024&&s(x.found,"KEY_OVER_1024_CHARS","The : indicator must be at most 1024 chars after the start of an implicit flow sequence key")}}else T&&("source"in T&&T.source?.[0]===":"?s(T,"MISSING_CHAR",`Missing space after : in ${o}`):s(x.start,"MISSING_CHAR",`Missing , or : between ${o} items`));let w=T?i(t,T,x,s):x.found?e(t,x.end,v,null,x,s):null;w?Ii(T)&&s(w.range,"BLOCK_IN_FLOW",Mi):x.comment&&(S.comment?S.comment+=`
-`+x.comment:S.comment=x.comment);let E=new V(S,w);if(t.options.keepSourceTokens&&(E.srcToken=b),r){let N=c;ls(t,N.items,S)&&s(I,"DUPLICATE_KEY","Map keys must be unique"),N.items.push(E)}else{let N=new H(t.schema);N.flow=!0,N.items.push(E);let M=(w??S).range;N.range=[S.range[0],M[1],M[2]],c.items.push(N)}u=w?w.range[2]:x.end}}let h=r?"}":"]",[m,...p]=n.end,f=u;if(m?.source===h)f=m.offset+m.source.length;else{let g=o[0].toUpperCase()+o.substring(1),b=d?`${g} must end with a ${h}`:`${g} in block collection must be sufficiently indented and end with a ${h}`;s(u,d?"MISSING_CHAR":"BAD_INDENT",b),m&&m.source.length!==1&&p.unshift(m)}if(p.length>0){let g=Te(p,f,t.options.strict,s);g.comment&&(c.comment?c.comment+=`
-`+g.comment:c.comment=g.comment),c.range=[n.offset,f,g.offset]}else c.range=[n.offset,f,f];return c}var Mi,Ii,Io=A(()=>{j();Be();Ue();je();vt();nn();os();Li();Mi="Block collections are not allowed within flow collections",Ii=i=>i&&(i.type==="block-map"||i.type==="block-seq")});function _i(i,e,t,n,s,a){let r=t.type==="block-map"?Co(i,e,t,n,a):t.type==="block-seq"?Ao(i,e,t,n,a):Mo(i,e,t,n,a),o=r.constructor;return s==="!"||s===o.tagName?(r.tag=o.tagName,r):(s&&(r.tag=s),r)}function _o(i,e,t,n,s){let a=n.tag,r=a?e.directives.tagName(a.source,h=>s(a,"TAG_RESOLVE_FAILED",h)):null;if(t.type==="block-seq"){let{anchor:h,newlineAfterProp:m}=n,p=h&&a?h.offset>a.offset?h:a:h??a;p&&(!m||m.offset<p.offset)&&s(p,"MISSING_CHAR","Missing newline after block sequence props")}let o=t.type==="block-map"?"map":t.type==="block-seq"?"seq":t.start.source==="{"?"map":"seq";if(!a||!r||r==="!"||r===H.tagName&&o==="map"||r===Y.tagName&&o==="seq")return _i(i,e,t,s,r);let l=e.schema.tags.find(h=>h.tag===r&&h.collection===o);if(!l){let h=e.schema.knownTags[r];if(h?.collection===o)e.schema.tags.push(Object.assign({},h,{default:!1})),l=h;else return h?s(a,"BAD_COLLECTION_TYPE",`${h.tag} used for ${o} collection, but expects ${h.collection??"scalar"}`,!0):s(a,"TAG_RESOLVE_FAILED",`Unresolved tag: ${r}`,!0),_i(i,e,t,s,r)}let c=_i(i,e,t,s,r,l),d=l.resolve?.(c,h=>s(a,"TAG_RESOLVE_FAILED",h),e.options)??c,u=R(d)?d:new L(d);return u.range=c.range,u.tag=r,l?.format&&(u.format=l.format),u}var Fo=A(()=>{j();G();Ue();je();No();Lo();Io()});function cs(i,e,t){let n=e.offset,s=Xd(e,i.options.strict,t);if(!s)return{value:"",type:null,comment:"",range:[n,n,n]};let a=s.mode===">"?L.BLOCK_FOLDED:L.BLOCK_LITERAL,r=e.source?Zd(e.source):[],o=r.length;for(let f=r.length-1;f>=0;--f){let g=r[f][1];if(g===""||g==="\r")o=f;else break}if(o===0){let f=s.chomp==="+"&&r.length>0?`
-`.repeat(Math.max(1,r.length-1)):"",g=n+s.length;return e.source&&(g+=e.source.length),{value:f,type:a,comment:s.comment,range:[n,g,g]}}let l=e.indent+s.indent,c=e.offset+s.length,d=0;for(let f=0;f<o;++f){let[g,b]=r[f];if(b===""||b==="\r")s.indent===0&&g.length>l&&(l=g.length);else{g.length<l&&t(c+g.length,"MISSING_CHAR","Block scalars with more-indented leading empty lines must use an explicit indentation indicator"),s.indent===0&&(l=g.length),d=f,l===0&&!i.atRoot&&t(c,"BAD_INDENT","Block scalar values in collections must be indented");break}c+=g.length+b.length+1}for(let f=r.length-1;f>=o;--f)r[f][0].length>l&&(o=f+1);let u="",h="",m=!1;for(let f=0;f<d;++f)u+=r[f][0].slice(l)+`
-`;for(let f=d;f<o;++f){let[g,b]=r[f];c+=g.length+b.length+1;let y=b[b.length-1]==="\r";if(y&&(b=b.slice(0,-1)),b&&g.length<l){let v=`Block scalar lines must not be less indented than their ${s.indent?"explicit indentation indicator":"first line"}`;t(c-b.length-(y?2:1),"BAD_INDENT",v),g=""}a===L.BLOCK_LITERAL?(u+=h+g.slice(l)+b,h=`
-`):g.length>l||b[0]==="	"?(h===" "?h=`
-`:!m&&h===`
-`&&(h=`
-
-`),u+=h+g.slice(l)+b,h=`
-`,m=!0):b===""?h===`
-`?u+=`
-`:h=`
-`:(u+=h+b,h=" ",m=!1)}switch(s.chomp){case"-":break;case"+":for(let f=o;f<r.length;++f)u+=`
-`+r[f][0].slice(l);u[u.length-1]!==`
-`&&(u+=`
-`);break;default:u+=`
-`}let p=n+s.length+e.source.length;return{value:u,type:a,comment:s.comment,range:[n,p,p]}}function Xd({offset:i,props:e},t,n){if(e[0].type!=="block-scalar-header")return n(e[0],"IMPOSSIBLE","Block scalar header not found"),null;let{source:s}=e[0],a=s[0],r=0,o="",l=-1;for(let h=1;h<s.length;++h){let m=s[h];if(!o&&(m==="-"||m==="+"))o=m;else{let p=Number(m);!r&&p?r=p:l===-1&&(l=i+h)}}l!==-1&&n(l,"UNEXPECTED_TOKEN",`Block scalar header includes extra characters: ${s}`);let c=!1,d="",u=s.length;for(let h=1;h<e.length;++h){let m=e[h];switch(m.type){case"space":c=!0;case"newline":u+=m.source.length;break;case"comment":t&&!c&&n(m,"MISSING_CHAR","Comments must be separated from other tokens by white space characters"),u+=m.source.length,d=m.source.substring(1);break;case"error":n(m,"UNEXPECTED_TOKEN",m.message),u+=m.source.length;break;default:{let p=`Unexpected token in block scalar header: ${m.type}`;n(m,"UNEXPECTED_TOKEN",p);let f=m.source;f&&typeof f=="string"&&(u+=f.length)}}}return{mode:a,indent:r,chomp:o,comment:d,length:u}}function Zd(i){let e=i.split(/\n( *)/),t=e[0],n=t.match(/^( *)/),a=[n?.[1]?[n[1],t.slice(n[1].length)]:["",t]];for(let r=1;r<e.length;r+=2)a.push([e[r],e[r+1]]);return a}var Fi=A(()=>{G()});function ds(i,e,t){let{offset:n,type:s,source:a,end:r}=i,o,l,c=(h,m,p)=>t(n+h,m,p);switch(s){case"scalar":o=L.PLAIN,l=eu(a,c);break;case"single-quoted-scalar":o=L.QUOTE_SINGLE,l=tu(a,c);break;case"double-quoted-scalar":o=L.QUOTE_DOUBLE,l=nu(a,c);break;default:return t(i,"UNEXPECTED_TOKEN",`Expected a flow scalar value, but found: ${s}`),{value:"",type:null,comment:"",range:[n,n+a.length,n+a.length]}}let d=n+a.length,u=Te(r,d,e,t);return{value:l,type:o,comment:u.comment,range:[n,d,u.offset]}}function eu(i,e){let t="";switch(i[0]){case"	":t="a tab character";break;case",":t="flow indicator character ,";break;case"%":t="directive indicator character %";break;case"|":case">":{t=`block scalar indicator ${i[0]}`;break}case"@":case"`":{t=`reserved character ${i[0]}`;break}}return t&&e(0,"BAD_SCALAR_START",`Plain value cannot start with ${t}`),Oo(i)}function tu(i,e){return(i[i.length-1]!=="'"||i.length===1)&&e(i.length,"MISSING_CHAR","Missing closing 'quote"),Oo(i.slice(1,-1)).replace(/''/g,"'")}function Oo(i){let e,t;try{e=new RegExp(`(.*?)(?<![ 	])[ 	]*\r?
-`,"sy"),t=new RegExp(`[ 	]*(.*?)(?:(?<![ 	])[ 	]*)?\r?
-`,"sy")}catch{e=/(.*?)[ \t]*\r?\n/sy,t=/[ \t]*(.*?)[ \t]*\r?\n/sy}let n=e.exec(i);if(!n)return i;let s=n[1],a=" ",r=e.lastIndex;for(t.lastIndex=r;n=t.exec(i);)n[1]===""?a===`
-`?s+=a:a=`
-`:(s+=a+n[1],a=" "),r=t.lastIndex;let o=/[ \t]*(.*)/sy;return o.lastIndex=r,n=o.exec(i),s+a+(n?.[1]??"")}function nu(i,e){let t="";for(let n=1;n<i.length-1;++n){let s=i[n];if(!(s==="\r"&&i[n+1]===`
-`))if(s===`
-`){let{fold:a,offset:r}=su(i,n);t+=a,n=r}else if(s==="\\"){let a=i[++n],r=iu[a];if(r)t+=r;else if(a===`
-`)for(a=i[n+1];a===" "||a==="	";)a=i[++n+1];else if(a==="\r"&&i[n+1]===`
-`)for(a=i[++n+1];a===" "||a==="	";)a=i[++n+1];else if(a==="x"||a==="u"||a==="U"){let o=a==="x"?2:a==="u"?4:8;t+=au(i,n+1,o,e),n+=o}else{let o=i.substr(n-1,2);e(n-1,"BAD_DQ_ESCAPE",`Invalid escape sequence ${o}`),t+=o}}else if(s===" "||s==="	"){let a=n,r=i[n+1];for(;r===" "||r==="	";)r=i[++n+1];r!==`
-`&&!(r==="\r"&&i[n+2]===`
-`)&&(t+=n>a?i.slice(a,n+1):s)}else t+=s}return(i[i.length-1]!=='"'||i.length===1)&&e(i.length,"MISSING_CHAR",'Missing closing "quote'),t}function su(i,e){let t="",n=i[e+1];for(;(n===" "||n==="	"||n===`
-`||n==="\r")&&!(n==="\r"&&i[e+2]!==`
-`);)n===`
-`&&(t+=`
-`),e+=1,n=i[e+1];return t||(t=" "),{fold:t,offset:e}}function au(i,e,t,n){let s=i.substr(e,t),r=s.length===t&&/^[0-9a-fA-F]+$/.test(s)?parseInt(s,16):NaN;try{return String.fromCodePoint(r)}catch{let o=i.substr(e-2,t+2);return n(e-2,"BAD_DQ_ESCAPE",`Invalid escape sequence ${o}`),o}}var iu,Oi=A(()=>{G();vt();iu={0:"\0",a:"\x07",b:"\b",e:"\x1B",f:"\f",n:`
-`,r:"\r",t:"	",v:"\v",N:"\x85",_:"\xA0",L:"\u2028",P:"\u2029"," ":" ",'"':'"',"/":"/","\\":"\\","	":"	"}});function Di(i,e,t,n){let{value:s,type:a,comment:r,range:o}=e.type==="block-scalar"?cs(i,e,n):ds(e,i.options.strict,n),l=t?i.directives.tagName(t.source,u=>n(t,"TAG_RESOLVE_FAILED",u)):null,c;i.options.stringKeys&&i.atKey?c=i.schema[ie]:l?c=ru(i.schema,s,l,t,n):e.type==="scalar"?c=ou(i,s,e,n):c=i.schema[ie];let d;try{let u=c.resolve(s,h=>n(t??e,"TAG_RESOLVE_FAILED",h),i.options);d=$(u)?u:new L(u)}catch(u){let h=u instanceof Error?u.message:String(u);n(t??e,"TAG_RESOLVE_FAILED",h),d=new L(s)}return d.range=o,d.source=s,a&&(d.type=a),l&&(d.tag=l),c.format&&(d.format=c.format),r&&(d.comment=r),d}function ru(i,e,t,n,s){if(t==="!")return i[ie];let a=[];for(let o of i.tags)if(!o.collection&&o.tag===t)if(o.default&&o.test)a.push(o);else return o;for(let o of a)if(o.test?.test(e))return o;let r=i.knownTags[t];return r&&!r.collection?(i.tags.push(Object.assign({},r,{default:!1,test:void 0})),r):(s(n,"TAG_RESOLVE_FAILED",`Unresolved tag: ${t}`,t!=="tag:yaml.org,2002:str"),i[ie])}function ou({atKey:i,directives:e,schema:t},n,s,a){let r=t.tags.find(o=>(o.default===!0||i&&o.default==="key")&&o.test?.test(n))||t[ie];if(t.compat){let o=t.compat.find(l=>l.default&&l.test?.test(n))??t[ie];if(r.tag!==o.tag){let l=e.tagString(r.tag),c=e.tagString(o.tag),d=`Value may be parsed as either ${l} or ${c}`;a(s,"TAG_RESOLVE_FAILED",d,!0)}}return r}var Do=A(()=>{j();G();Fi();Oi()});function $o(i,e,t){if(e){t??(t=e.length);for(let n=t-1;n>=0;--n){let s=e[n];switch(s.type){case"space":case"comment":case"newline":i-=s.source.length;continue}for(s=e[++n];s?.type==="space";)i+=s.source.length,s=e[++n];break}}return i}var Po=A(()=>{});function $i(i,e,t,n){let s=i.atKey,{spaceBefore:a,comment:r,anchor:o,tag:l}=t,c,d=!0;switch(e.type){case"alias":c=cu(i,e,n),(o||l)&&n(e,"ALIAS_PROPS","An alias node must not specify any properties");break;case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":case"block-scalar":c=Di(i,e,l,n),o&&(c.anchor=o.source.substring(1));break;case"block-map":case"block-seq":case"flow-collection":try{c=_o(lu,i,e,t,n),o&&(c.anchor=o.source.substring(1))}catch(u){let h=u instanceof Error?u.message:String(u);n(e,"RESOURCE_EXHAUSTION",h)}break;default:{let u=e.type==="error"?e.message:`Unsupported token (type: ${e.type})`;n(e,"UNEXPECTED_TOKEN",u),d=!1}}return c??(c=us(i,e.offset,void 0,null,t,n)),o&&c.anchor===""&&n(o,"BAD_ALIAS","Anchor cannot be an empty string"),s&&i.options.stringKeys&&(!$(c)||typeof c.value!="string"||c.tag&&c.tag!=="tag:yaml.org,2002:str")&&n(l??e,"NON_STRING_KEY","With stringKeys, all keys must be strings"),a&&(c.spaceBefore=!0),r&&(e.type==="scalar"&&e.source===""?c.comment=r:c.commentBefore=r),i.options.keepSourceTokens&&d&&(c.srcToken=e),c}function us(i,e,t,n,{spaceBefore:s,comment:a,anchor:r,tag:o,end:l},c){let d={type:"scalar",offset:$o(e,t,n),indent:-1,source:""},u=Di(i,d,o,c);return r&&(u.anchor=r.source.substring(1),u.anchor===""&&c(r,"BAD_ALIAS","Anchor cannot be an empty string")),s&&(u.spaceBefore=!0),a&&(u.comment=a,u.range[2]=l),u}function cu({options:i},{offset:e,source:t,end:n},s){let a=new me(t.substring(1));a.source===""&&s(e,"BAD_ALIAS","Alias cannot be an empty string"),a.source.endsWith(":")&&s(e+t.length-1,"BAD_ALIAS","Alias ending in : is ambiguous",!0);let r=e+t.length,o=Te(n,r,i.strict,s);return a.range=[e,r,o.offset],o.comment&&(a.comment=o.comment),a}var lu,Ro=A(()=>{Pt();j();Fo();Do();vt();Po();lu={composeNode:$i,composeEmptyNode:us}});function Bo(i,e,{offset:t,start:n,value:s,end:a},r){let o=Object.assign({_directives:e},i),l=new we(void 0,o),c={atKey:!1,atRoot:!0,directives:l.directives,options:l.options,schema:l.schema},d=Ee(n,{indicator:"doc-start",next:s??a?.[0],offset:t,onError:r,parentIndent:0,startOnNewline:!0});d.found&&(l.directives.docStart=!0,s&&(s.type==="block-map"||s.type==="block-seq")&&!d.hasNewline&&r(d.end,"MISSING_CHAR","Block collection cannot start on same line with directives-end marker")),l.contents=s?$i(c,s,d,r):us(c,d.end,n,null,d,r);let u=l.contents.range[2],h=Te(a,u,!1,r);return h.comment&&(l.comment=h.comment),l.range=[t,u,h.offset],l}var qo=A(()=>{Zt();Ro();vt();nn()});function an(i){if(typeof i=="number")return[i,i+1];if(Array.isArray(i))return i.length===2?i:[i[0],i[1]];let{offset:e,source:t}=i;return[e,e+(typeof t=="string"?t.length:1)]}function Uo(i){let e="",t=!1,n=!1;for(let s=0;s<i.length;++s){let a=i[s];switch(a[0]){case"#":e+=(e===""?"":n?`
-
-`:`
-`)+(a.substring(1)||" "),t=!0,n=!1;break;case"%":i[s+1]?.[0]!=="#"&&(s+=1),t=!1;break;default:t||(n=!0),t=!1}}return{comment:e,afterEmptyLine:n}}var He,Pi=A(()=>{ei();Zt();tn();j();qo();vt();He=class{constructor(e={}){this.doc=null,this.atDirectives=!1,this.prelude=[],this.errors=[],this.warnings=[],this.onError=(t,n,s,a)=>{let r=an(t);a?this.warnings.push(new et(r,n,s)):this.errors.push(new se(r,n,s))},this.directives=new Se({version:e.version||"1.2"}),this.options=e}decorate(e,t){let{comment:n,afterEmptyLine:s}=Uo(this.prelude);if(n){let a=e.contents;if(t)e.comment=e.comment?`${e.comment}
-${n}`:n;else if(s||e.directives.docStart||!a)e.commentBefore=n;else if(K(a)&&!a.flow&&a.items.length>0){let r=a.items[0];P(r)&&(r=r.key);let o=r.commentBefore;r.commentBefore=o?`${n}
-${o}`:n}else{let r=a.commentBefore;a.commentBefore=r?`${n}
-${r}`:n}}if(t){for(let a=0;a<this.errors.length;++a)e.errors.push(this.errors[a]);for(let a=0;a<this.warnings.length;++a)e.warnings.push(this.warnings[a])}else e.errors=this.errors,e.warnings=this.warnings;this.prelude=[],this.errors=[],this.warnings=[]}streamInfo(){return{comment:Uo(this.prelude).comment,directives:this.directives,errors:this.errors,warnings:this.warnings}}*compose(e,t=!1,n=-1){for(let s of e)yield*this.next(s);yield*this.end(t,n)}*next(e){switch(e.type){case"directive":this.directives.add(e.source,(t,n,s)=>{let a=an(e);a[0]+=t,this.onError(a,"BAD_DIRECTIVE",n,s)}),this.prelude.push(e.source),this.atDirectives=!0;break;case"document":{let t=Bo(this.options,this.directives,e,this.onError);this.atDirectives&&!t.directives.docStart&&this.onError(e,"MISSING_CHAR","Missing directives-end/doc-start indicator line"),this.decorate(t,!1),this.doc&&(yield this.doc),this.doc=t,this.atDirectives=!1;break}case"byte-order-mark":case"space":break;case"comment":case"newline":this.prelude.push(e.source);break;case"error":{let t=e.source?`${e.message}: ${JSON.stringify(e.source)}`:e.message,n=new se(an(e),"UNEXPECTED_TOKEN",t);this.atDirectives||!this.doc?this.errors.push(n):this.doc.errors.push(n);break}case"doc-end":{if(!this.doc){let n="Unexpected doc-end without preceding document";this.errors.push(new se(an(e),"UNEXPECTED_TOKEN",n));break}this.doc.directives.docEnd=!0;let t=Te(e.end,e.offset+e.source.length,this.doc.options.strict,this.onError);if(this.decorate(this.doc,!0),t.comment){let n=this.doc.comment;this.doc.comment=n?`${n}
-${t.comment}`:t.comment}this.doc.range[2]=t.offset;break}default:this.errors.push(new se(an(e),"UNEXPECTED_TOKEN",`Unsupported token ${e.type}`))}}*end(e=!1,t=-1){if(this.doc)this.decorate(this.doc,!0),yield this.doc,this.doc=null;else if(e){let n=Object.assign({_directives:this.directives},this.options),s=new we(void 0,n);this.atDirectives&&this.onError(t,"MISSING_CHAR","Missing directives-end indicator line"),s.range=[0,t,t],this.decorate(s,!1),yield s}}}});function jo(i,e=!0,t){if(i){let n=(s,a,r)=>{let o=typeof s=="number"?s:Array.isArray(s)?s[0]:s.offset;if(t)t(o,a,r);else throw new se([o,o+1],a,r)};switch(i.type){case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":return ds(i,e,n);case"block-scalar":return cs({options:{strict:e}},i,n)}}return null}function Ko(i,e){let{implicitKey:t=!1,indent:n,inFlow:s=!1,offset:a=-1,type:r="PLAIN"}=e,o=Ie({type:r,value:i},{implicitKey:t,indent:n>0?" ".repeat(n):"",inFlow:s,options:{blockQuote:!0,lineWidth:-1}}),l=e.end??[{type:"newline",offset:-1,indent:n,source:`
-`}];switch(o[0]){case"|":case">":{let c=o.indexOf(`
-`),d=o.substring(0,c),u=o.substring(c+1)+`
-`,h=[{type:"block-scalar-header",offset:a,indent:n,source:d}];return Ho(h,l)||h.push({type:"newline",offset:-1,indent:n,source:`
-`}),{type:"block-scalar",offset:a,indent:n,props:h,source:u}}case'"':return{type:"double-quoted-scalar",offset:a,indent:n,source:o,end:l};case"'":return{type:"single-quoted-scalar",offset:a,indent:n,source:o,end:l};default:return{type:"scalar",offset:a,indent:n,source:o,end:l}}}function Vo(i,e,t={}){let{afterKey:n=!1,implicitKey:s=!1,inFlow:a=!1,type:r}=t,o="indent"in i?i.indent:null;if(n&&typeof o=="number"&&(o+=2),!r)switch(i.type){case"single-quoted-scalar":r="QUOTE_SINGLE";break;case"double-quoted-scalar":r="QUOTE_DOUBLE";break;case"block-scalar":{let c=i.props[0];if(c.type!=="block-scalar-header")throw new Error("Invalid block scalar header");r=c.source[0]===">"?"BLOCK_FOLDED":"BLOCK_LITERAL";break}default:r="PLAIN"}let l=Ie({type:r,value:e},{implicitKey:s||o===null,indent:o!==null&&o>0?" ".repeat(o):"",inFlow:a,options:{blockQuote:!0,lineWidth:-1}});switch(l[0]){case"|":case">":du(i,l);break;case'"':Ri(i,l,"double-quoted-scalar");break;case"'":Ri(i,l,"single-quoted-scalar");break;default:Ri(i,l,"scalar")}}function du(i,e){let t=e.indexOf(`
-`),n=e.substring(0,t),s=e.substring(t+1)+`
-`;if(i.type==="block-scalar"){let a=i.props[0];if(a.type!=="block-scalar-header")throw new Error("Invalid block scalar header");a.source=n,i.source=s}else{let{offset:a}=i,r="indent"in i?i.indent:-1,o=[{type:"block-scalar-header",offset:a,indent:r,source:n}];Ho(o,"end"in i?i.end:void 0)||o.push({type:"newline",offset:-1,indent:r,source:`
-`});for(let l of Object.keys(i))l!=="type"&&l!=="offset"&&delete i[l];Object.assign(i,{type:"block-scalar",indent:r,props:o,source:s})}}function Ho(i,e){if(e)for(let t of e)switch(t.type){case"space":case"comment":i.push(t);break;case"newline":return i.push(t),!0}return!1}function Ri(i,e,t){switch(i.type){case"scalar":case"double-quoted-scalar":case"single-quoted-scalar":i.type=t,i.source=e;break;case"block-scalar":{let n=i.props.slice(1),s=e.length;i.props[0].type==="block-scalar-header"&&(s-=i.props[0].source.length);for(let a of n)a.offset+=s;delete i.props,Object.assign(i,{type:t,source:e,end:n});break}case"block-map":case"block-seq":{let s={type:"newline",offset:i.offset+e.length,indent:i.indent,source:`
-`};delete i.items,Object.assign(i,{type:t,source:e,end:[s]});break}default:{let n="indent"in i?i.indent:-1,s="end"in i&&Array.isArray(i.end)?i.end.filter(a=>a.type==="space"||a.type==="comment"||a.type==="newline"):[];for(let a of Object.keys(i))a!=="type"&&a!=="offset"&&delete i[a];Object.assign(i,{type:t,indent:n,source:e,end:s})}}}var Go=A(()=>{Fi();Oi();tn();Vt()});function ps(i){switch(i.type){case"block-scalar":{let e="";for(let t of i.props)e+=ps(t);return e+i.source}case"block-map":case"block-seq":{let e="";for(let t of i.items)e+=hs(t);return e}case"flow-collection":{let e=i.start.source;for(let t of i.items)e+=hs(t);for(let t of i.end)e+=t.source;return e}case"document":{let e=hs(i);if(i.end)for(let t of i.end)e+=t.source;return e}default:{let e=i.source;if("end"in i&&i.end)for(let t of i.end)e+=t.source;return e}}}function hs({start:i,key:e,sep:t,value:n}){let s="";for(let a of i)s+=a.source;if(e&&(s+=ps(e)),t)for(let a of t)s+=a.source;return n&&(s+=ps(n)),s}var Wo,zo=A(()=>{Wo=i=>"type"in i?ps(i):hs(i)});function Ge(i,e){"type"in i&&i.type==="document"&&(i={start:i.start,value:i.value}),Jo(Object.freeze([]),i,e)}function Jo(i,e,t){let n=t(e,i);if(typeof n=="symbol")return n;for(let s of["key","value"]){let a=e[s];if(a&&"items"in a){for(let r=0;r<a.items.length;++r){let o=Jo(Object.freeze(i.concat([[s,r]])),a.items[r],t);if(typeof o=="number")r=o-1;else{if(o===Bi)return Bi;o===Yo&&(a.items.splice(r,1),r-=1)}}typeof n=="function"&&s==="key"&&(n=n(e,i))}}return typeof n=="function"?n(e,i):n}var Bi,uu,Yo,Qo=A(()=>{Bi=Symbol("break visit"),uu=Symbol("skip children"),Yo=Symbol("remove item");Ge.BREAK=Bi;Ge.SKIP=uu;Ge.REMOVE=Yo;Ge.itemAtPath=(i,e)=>{let t=i;for(let[n,s]of e){let a=t?.[n];if(a&&"items"in a)t=a.items[s];else return}return t};Ge.parentCollection=(i,e)=>{let t=Ge.itemAtPath(i,e.slice(0,-1)),n=e[e.length-1][0],s=t?.[n];if(s&&"items"in s)return s;throw new Error("Parent collection not found")}});var fs={};Je(fs,{BOM:()=>rn,DOCUMENT:()=>on,FLOW_END:()=>ln,SCALAR:()=>St,createScalarToken:()=>Ko,isCollection:()=>hu,isScalar:()=>pu,prettyToken:()=>fu,resolveAsScalar:()=>jo,setScalarValue:()=>Vo,stringify:()=>Wo,tokenType:()=>qi,visit:()=>Ge});function fu(i){switch(i){case rn:return"<BOM>";case on:return"<DOC>";case ln:return"<FLOW_END>";case St:return"<SCALAR>";default:return JSON.stringify(i)}}function qi(i){switch(i){case rn:return"byte-order-mark";case on:return"doc-mode";case ln:return"flow-error-end";case St:return"scalar";case"---":return"doc-start";case"...":return"doc-end";case"":case`
-`:case`\r
-`:return"newline";case"-":return"seq-item-ind";case"?":return"explicit-key-ind";case":":return"map-value-ind";case"{":return"flow-map-start";case"}":return"flow-map-end";case"[":return"flow-seq-start";case"]":return"flow-seq-end";case",":return"comma"}switch(i[0]){case" ":case"	":return"space";case"#":return"comment";case"%":return"directive-line";case"*":return"alias";case"&":return"anchor";case"!":return"tag";case"'":return"single-quoted-scalar";case'"':return"double-quoted-scalar";case"|":case">":return"block-scalar-header"}return null}var rn,on,ln,St,hu,pu,ms=A(()=>{Go();zo();Qo();rn="\uFEFF",on="",ln="",St="",hu=i=>!!i&&"items"in i,pu=i=>!!i&&(i.type==="scalar"||i.type==="single-quoted-scalar"||i.type==="double-quoted-scalar"||i.type==="block-scalar")});function ke(i){switch(i){case void 0:case" ":case`
-`:case"\r":case"	":return!0;default:return!1}}var Xo,mu,gs,gu,Ui,tt,ji=A(()=>{ms();Xo=new Set("0123456789ABCDEFabcdef"),mu=new Set("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-#;/?:@&=+$_.!~*'()"),gs=new Set(",[]{}"),gu=new Set(` ,[]{}
-\r	`),Ui=i=>!i||gu.has(i),tt=class{constructor(){this.atEnd=!1,this.blockScalarIndent=-1,this.blockScalarKeep=!1,this.buffer="",this.flowKey=!1,this.flowLevel=0,this.indentNext=0,this.indentValue=0,this.lineEndPos=null,this.next=null,this.pos=0}*lex(e,t=!1){if(e){if(typeof e!="string")throw TypeError("source is not a string");this.buffer=this.buffer?this.buffer+e:e,this.lineEndPos=null}this.atEnd=!t;let n=this.next??"stream";for(;n&&(t||this.hasChars(1));)n=yield*this.parseNext(n)}atLineEnd(){let e=this.pos,t=this.buffer[e];for(;t===" "||t==="	";)t=this.buffer[++e];return!t||t==="#"||t===`
-`?!0:t==="\r"?this.buffer[e+1]===`
-`:!1}charAt(e){return this.buffer[this.pos+e]}continueScalar(e){let t=this.buffer[e];if(this.indentNext>0){let n=0;for(;t===" ";)t=this.buffer[++n+e];if(t==="\r"){let s=this.buffer[n+e+1];if(s===`
-`||!s&&!this.atEnd)return e+n+1}return t===`
-`||n>=this.indentNext||!t&&!this.atEnd?e+n:-1}if(t==="-"||t==="."){let n=this.buffer.substr(e,3);if((n==="---"||n==="...")&&ke(this.buffer[e+3]))return-1}return e}getLine(){let e=this.lineEndPos;return(typeof e!="number"||e!==-1&&e<this.pos)&&(e=this.buffer.indexOf(`
-`,this.pos),this.lineEndPos=e),e===-1?this.atEnd?this.buffer.substring(this.pos):null:(this.buffer[e-1]==="\r"&&(e-=1),this.buffer.substring(this.pos,e))}hasChars(e){return this.pos+e<=this.buffer.length}setNext(e){return this.buffer=this.buffer.substring(this.pos),this.pos=0,this.lineEndPos=null,this.next=e,null}peek(e){return this.buffer.substr(this.pos,e)}*parseNext(e){switch(e){case"stream":return yield*this.parseStream();case"line-start":return yield*this.parseLineStart();case"block-start":return yield*this.parseBlockStart();case"doc":return yield*this.parseDocument();case"flow":return yield*this.parseFlowCollection();case"quoted-scalar":return yield*this.parseQuotedScalar();case"block-scalar":return yield*this.parseBlockScalar();case"plain-scalar":return yield*this.parsePlainScalar()}}*parseStream(){let e=this.getLine();if(e===null)return this.setNext("stream");if(e[0]===rn&&(yield*this.pushCount(1),e=e.substring(1)),e[0]==="%"){let t=e.length,n=e.indexOf("#");for(;n!==-1;){let a=e[n-1];if(a===" "||a==="	"){t=n-1;break}else n=e.indexOf("#",n+1)}for(;;){let a=e[t-1];if(a===" "||a==="	")t-=1;else break}let s=(yield*this.pushCount(t))+(yield*this.pushSpaces(!0));return yield*this.pushCount(e.length-s),this.pushNewline(),"stream"}if(this.atLineEnd()){let t=yield*this.pushSpaces(!0);return yield*this.pushCount(e.length-t),yield*this.pushNewline(),"stream"}return yield on,yield*this.parseLineStart()}*parseLineStart(){let e=this.charAt(0);if(!e&&!this.atEnd)return this.setNext("line-start");if(e==="-"||e==="."){if(!this.atEnd&&!this.hasChars(4))return this.setNext("line-start");let t=this.peek(3);if((t==="---"||t==="...")&&ke(this.charAt(3)))return yield*this.pushCount(3),this.indentValue=0,this.indentNext=0,t==="---"?"doc":"stream"}return this.indentValue=yield*this.pushSpaces(!1),this.indentNext>this.indentValue&&!ke(this.charAt(1))&&(this.indentNext=this.indentValue),yield*this.parseBlockStart()}*parseBlockStart(){let[e,t]=this.peek(2);if(!t&&!this.atEnd)return this.setNext("block-start");if((e==="-"||e==="?"||e===":")&&ke(t)){let n=(yield*this.pushCount(1))+(yield*this.pushSpaces(!0));return this.indentNext=this.indentValue+1,this.indentValue+=n,"block-start"}return"doc"}*parseDocument(){yield*this.pushSpaces(!0);let e=this.getLine();if(e===null)return this.setNext("doc");let t=yield*this.pushIndicators();switch(e[t]){case"#":yield*this.pushCount(e.length-t);case void 0:return yield*this.pushNewline(),yield*this.parseLineStart();case"{":case"[":return yield*this.pushCount(1),this.flowKey=!1,this.flowLevel=1,"flow";case"}":case"]":return yield*this.pushCount(1),"doc";case"*":return yield*this.pushUntil(Ui),"doc";case'"':case"'":return yield*this.parseQuotedScalar();case"|":case">":return t+=yield*this.parseBlockScalarHeader(),t+=yield*this.pushSpaces(!0),yield*this.pushCount(e.length-t),yield*this.pushNewline(),yield*this.parseBlockScalar();default:return yield*this.parsePlainScalar()}}*parseFlowCollection(){let e,t,n=-1;do e=yield*this.pushNewline(),e>0?(t=yield*this.pushSpaces(!1),this.indentValue=n=t):t=0,t+=yield*this.pushSpaces(!0);while(e+t>0);let s=this.getLine();if(s===null)return this.setNext("flow");if((n!==-1&&n<this.indentNext&&s[0]!=="#"||n===0&&(s.startsWith("---")||s.startsWith("..."))&&ke(s[3]))&&!(n===this.indentNext-1&&this.flowLevel===1&&(s[0]==="]"||s[0]==="}")))return this.flowLevel=0,yield ln,yield*this.parseLineStart();let a=0;for(;s[a]===",";)a+=yield*this.pushCount(1),a+=yield*this.pushSpaces(!0),this.flowKey=!1;switch(a+=yield*this.pushIndicators(),s[a]){case void 0:return"flow";case"#":return yield*this.pushCount(s.length-a),"flow";case"{":case"[":return yield*this.pushCount(1),this.flowKey=!1,this.flowLevel+=1,"flow";case"}":case"]":return yield*this.pushCount(1),this.flowKey=!0,this.flowLevel-=1,this.flowLevel?"flow":"doc";case"*":return yield*this.pushUntil(Ui),"flow";case'"':case"'":return this.flowKey=!0,yield*this.parseQuotedScalar();case":":{let r=this.charAt(1);if(this.flowKey||ke(r)||r===",")return this.flowKey=!1,yield*this.pushCount(1),yield*this.pushSpaces(!0),"flow"}default:return this.flowKey=!1,yield*this.parsePlainScalar()}}*parseQuotedScalar(){let e=this.charAt(0),t=this.buffer.indexOf(e,this.pos+1);if(e==="'")for(;t!==-1&&this.buffer[t+1]==="'";)t=this.buffer.indexOf("'",t+2);else for(;t!==-1;){let a=0;for(;this.buffer[t-1-a]==="\\";)a+=1;if(a%2===0)break;t=this.buffer.indexOf('"',t+1)}let n=this.buffer.substring(0,t),s=n.indexOf(`
-`,this.pos);if(s!==-1){for(;s!==-1;){let a=this.continueScalar(s+1);if(a===-1)break;s=n.indexOf(`
-`,a)}s!==-1&&(t=s-(n[s-1]==="\r"?2:1))}if(t===-1){if(!this.atEnd)return this.setNext("quoted-scalar");t=this.buffer.length}return yield*this.pushToIndex(t+1,!1),this.flowLevel?"flow":"doc"}*parseBlockScalarHeader(){this.blockScalarIndent=-1,this.blockScalarKeep=!1;let e=this.pos;for(;;){let t=this.buffer[++e];if(t==="+")this.blockScalarKeep=!0;else if(t>"0"&&t<="9")this.blockScalarIndent=Number(t)-1;else if(t!=="-")break}return yield*this.pushUntil(t=>ke(t)||t==="#")}*parseBlockScalar(){let e=this.pos-1,t=0,n;e:for(let a=this.pos;n=this.buffer[a];++a)switch(n){case" ":t+=1;break;case`
-`:e=a,t=0;break;case"\r":{let r=this.buffer[a+1];if(!r&&!this.atEnd)return this.setNext("block-scalar");if(r===`
-`)break}default:break e}if(!n&&!this.atEnd)return this.setNext("block-scalar");if(t>=this.indentNext){this.blockScalarIndent===-1?this.indentNext=t:this.indentNext=this.blockScalarIndent+(this.indentNext===0?1:this.indentNext);do{let a=this.continueScalar(e+1);if(a===-1)break;e=this.buffer.indexOf(`
-`,a)}while(e!==-1);if(e===-1){if(!this.atEnd)return this.setNext("block-scalar");e=this.buffer.length}}let s=e+1;for(n=this.buffer[s];n===" ";)n=this.buffer[++s];if(n==="	"){for(;n==="	"||n===" "||n==="\r"||n===`
-`;)n=this.buffer[++s];e=s-1}else if(!this.blockScalarKeep)do{let a=e-1,r=this.buffer[a];r==="\r"&&(r=this.buffer[--a]);let o=a;for(;r===" ";)r=this.buffer[--a];if(r===`
-`&&a>=this.pos&&a+1+t>o)e=a;else break}while(!0);return yield St,yield*this.pushToIndex(e+1,!0),yield*this.parseLineStart()}*parsePlainScalar(){let e=this.flowLevel>0,t=this.pos-1,n=this.pos-1,s;for(;s=this.buffer[++n];)if(s===":"){let a=this.buffer[n+1];if(ke(a)||e&&gs.has(a))break;t=n}else if(ke(s)){let a=this.buffer[n+1];if(s==="\r"&&(a===`
-`?(n+=1,s=`
-`,a=this.buffer[n+1]):t=n),a==="#"||e&&gs.has(a))break;if(s===`
-`){let r=this.continueScalar(n+1);if(r===-1)break;n=Math.max(n,r-2)}}else{if(e&&gs.has(s))break;t=n}return!s&&!this.atEnd?this.setNext("plain-scalar"):(yield St,yield*this.pushToIndex(t+1,!0),e?"flow":"doc")}*pushCount(e){return e>0?(yield this.buffer.substr(this.pos,e),this.pos+=e,e):0}*pushToIndex(e,t){let n=this.buffer.slice(this.pos,e);return n?(yield n,this.pos+=n.length,n.length):(t&&(yield""),0)}*pushIndicators(){let e=0;e:for(;;){switch(this.charAt(0)){case"!":e+=yield*this.pushTag(),e+=yield*this.pushSpaces(!0);continue e;case"&":e+=yield*this.pushUntil(Ui),e+=yield*this.pushSpaces(!0);continue e;case"-":case"?":case":":{let t=this.flowLevel>0,n=this.charAt(1);if(ke(n)||t&&gs.has(n)){t?this.flowKey&&(this.flowKey=!1):this.indentNext=this.indentValue+1,e+=yield*this.pushCount(1),e+=yield*this.pushSpaces(!0);continue e}}}break e}return e}*pushTag(){if(this.charAt(1)==="<"){let e=this.pos+2,t=this.buffer[e];for(;!ke(t)&&t!==">";)t=this.buffer[++e];return yield*this.pushToIndex(t===">"?e+1:e,!1)}else{let e=this.pos+1,t=this.buffer[e];for(;t;)if(mu.has(t))t=this.buffer[++e];else if(t==="%"&&Xo.has(this.buffer[e+1])&&Xo.has(this.buffer[e+2]))t=this.buffer[e+=3];else break;return yield*this.pushToIndex(e,!1)}}*pushNewline(){let e=this.buffer[this.pos];return e===`
-`?yield*this.pushCount(1):e==="\r"&&this.charAt(1)===`
-`?yield*this.pushCount(2):0}*pushSpaces(e){let t=this.pos-1,n;do n=this.buffer[++t];while(n===" "||e&&n==="	");let s=t-this.pos;return s>0&&(yield this.buffer.substr(this.pos,s),this.pos=t),s}*pushUntil(e){let t=this.pos,n=this.buffer[t];for(;!e(n);)n=this.buffer[++t];return yield*this.pushToIndex(t,!1)}}});var nt,Ki=A(()=>{nt=class{constructor(){this.lineStarts=[],this.addNewLine=e=>this.lineStarts.push(e),this.linePos=e=>{let t=0,n=this.lineStarts.length;for(;t<n;){let a=t+n>>1;this.lineStarts[a]<e?t=a+1:n=a}if(this.lineStarts[t]===e)return{line:t+1,col:1};if(t===0)return{line:0,col:e};let s=this.lineStarts[t-1];return{line:t,col:e-s+1}}}}});function We(i,e){for(let t=0;t<i.length;++t)if(i[t].type===e)return!0;return!1}function Zo(i){for(let e=0;e<i.length;++e)switch(i[e].type){case"space":case"comment":case"newline":break;default:return e}return-1}function tl(i){switch(i?.type){case"alias":case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":case"flow-collection":return!0;default:return!1}}function ys(i){switch(i.type){case"document":return i.start;case"block-map":{let e=i.items[i.items.length-1];return e.sep??e.start}case"block-seq":return i.items[i.items.length-1].start;default:return[]}}function xt(i){if(i.length===0)return[];let e=i.length;e:for(;--e>=0;)switch(i[e].type){case"doc-start":case"explicit-key-ind":case"map-value-ind":case"seq-item-ind":case"newline":break e}for(;i[++e]?.type==="space";);return i.splice(e,i.length)}function bs(i,e){if(e.length<1e5)Array.prototype.push.apply(i,e);else for(let t=0;t<e.length;++t)i.push(e[t])}function el(i){if(i.start.type==="flow-seq-start")for(let e of i.items)e.sep&&!e.value&&!We(e.start,"explicit-key-ind")&&!We(e.sep,"map-value-ind")&&(e.key&&(e.value=e.key),delete e.key,tl(e.value)?e.value.end?bs(e.value.end,e.sep):e.value.end=e.sep:bs(e.start,e.sep),delete e.sep)}var ze,Vi=A(()=>{ms();ji();ze=class{constructor(e){this.atNewLine=!0,this.atScalar=!1,this.indent=0,this.offset=0,this.onKeyLine=!1,this.stack=[],this.source="",this.type="",this.lexer=new tt,this.onNewLine=e}*parse(e,t=!1){this.onNewLine&&this.offset===0&&this.onNewLine(0);for(let n of this.lexer.lex(e,t))yield*this.next(n);t||(yield*this.end())}*next(e){if(this.source=e,this.atScalar){this.atScalar=!1,yield*this.step(),this.offset+=e.length;return}let t=qi(e);if(t)if(t==="scalar")this.atNewLine=!1,this.atScalar=!0,this.type="scalar";else{switch(this.type=t,yield*this.step(),t){case"newline":this.atNewLine=!0,this.indent=0,this.onNewLine&&this.onNewLine(this.offset+e.length);break;case"space":this.atNewLine&&e[0]===" "&&(this.indent+=e.length);break;case"explicit-key-ind":case"map-value-ind":case"seq-item-ind":this.atNewLine&&(this.indent+=e.length);break;case"doc-mode":case"flow-error-end":return;default:this.atNewLine=!1}this.offset+=e.length}else{let n=`Not a YAML token: ${e}`;yield*this.pop({type:"error",offset:this.offset,message:n,source:e}),this.offset+=e.length}}*end(){for(;this.stack.length>0;)yield*this.pop()}get sourceToken(){return{type:this.type,offset:this.offset,indent:this.indent,source:this.source}}*step(){let e=this.peek(1);if(this.type==="doc-end"&&e?.type!=="doc-end"){for(;this.stack.length>0;)yield*this.pop();this.stack.push({type:"doc-end",offset:this.offset,source:this.source});return}if(!e)return yield*this.stream();switch(e.type){case"document":return yield*this.document(e);case"alias":case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":return yield*this.scalar(e);case"block-scalar":return yield*this.blockScalar(e);case"block-map":return yield*this.blockMap(e);case"block-seq":return yield*this.blockSequence(e);case"flow-collection":return yield*this.flowCollection(e);case"doc-end":return yield*this.documentEnd(e)}yield*this.pop()}peek(e){return this.stack[this.stack.length-e]}*pop(e){let t=e??this.stack.pop();if(!t)yield{type:"error",offset:this.offset,source:"",message:"Tried to pop an empty stack"};else if(this.stack.length===0)yield t;else{let n=this.peek(1);switch(t.type==="block-scalar"?t.indent="indent"in n?n.indent:0:t.type==="flow-collection"&&n.type==="document"&&(t.indent=0),t.type==="flow-collection"&&el(t),n.type){case"document":n.value=t;break;case"block-scalar":n.props.push(t);break;case"block-map":{let s=n.items[n.items.length-1];if(s.value){n.items.push({start:[],key:t,sep:[]}),this.onKeyLine=!0;return}else if(s.sep)s.value=t;else{Object.assign(s,{key:t,sep:[]}),this.onKeyLine=!s.explicitKey;return}break}case"block-seq":{let s=n.items[n.items.length-1];s.value?n.items.push({start:[],value:t}):s.value=t;break}case"flow-collection":{let s=n.items[n.items.length-1];!s||s.value?n.items.push({start:[],key:t,sep:[]}):s.sep?s.value=t:Object.assign(s,{key:t,sep:[]});return}default:yield*this.pop(),yield*this.pop(t)}if((n.type==="document"||n.type==="block-map"||n.type==="block-seq")&&(t.type==="block-map"||t.type==="block-seq")){let s=t.items[t.items.length-1];s&&!s.sep&&!s.value&&s.start.length>0&&Zo(s.start)===-1&&(t.indent===0||s.start.every(a=>a.type!=="comment"||a.indent<t.indent))&&(n.type==="document"?n.end=s.start:n.items.push({start:s.start}),t.items.splice(-1,1))}}}*stream(){switch(this.type){case"directive-line":yield{type:"directive",offset:this.offset,source:this.source};return;case"byte-order-mark":case"space":case"comment":case"newline":yield this.sourceToken;return;case"doc-mode":case"doc-start":{let e={type:"document",offset:this.offset,start:[]};this.type==="doc-start"&&e.start.push(this.sourceToken),this.stack.push(e);return}}yield{type:"error",offset:this.offset,message:`Unexpected ${this.type} token in YAML stream`,source:this.source}}*document(e){if(e.value)return yield*this.lineEnd(e);switch(this.type){case"doc-start":{Zo(e.start)!==-1?(yield*this.pop(),yield*this.step()):e.start.push(this.sourceToken);return}case"anchor":case"tag":case"space":case"comment":case"newline":e.start.push(this.sourceToken);return}let t=this.startBlockValue(e);t?this.stack.push(t):yield{type:"error",offset:this.offset,message:`Unexpected ${this.type} token in YAML document`,source:this.source}}*scalar(e){if(this.type==="map-value-ind"){let t=ys(this.peek(2)),n=xt(t),s;e.end?(s=e.end,s.push(this.sourceToken),delete e.end):s=[this.sourceToken];let a={type:"block-map",offset:e.offset,indent:e.indent,items:[{start:n,key:e,sep:s}]};this.onKeyLine=!0,this.stack[this.stack.length-1]=a}else yield*this.lineEnd(e)}*blockScalar(e){switch(this.type){case"space":case"comment":case"newline":e.props.push(this.sourceToken);return;case"scalar":if(e.source=this.source,this.atNewLine=!0,this.indent=0,this.onNewLine){let t=this.source.indexOf(`
-`)+1;for(;t!==0;)this.onNewLine(this.offset+t),t=this.source.indexOf(`
-`,t)+1}yield*this.pop();break;default:yield*this.pop(),yield*this.step()}}*blockMap(e){let t=e.items[e.items.length-1];switch(this.type){case"newline":if(this.onKeyLine=!1,t.value){let n="end"in t.value?t.value.end:void 0;(Array.isArray(n)?n[n.length-1]:void 0)?.type==="comment"?n?.push(this.sourceToken):e.items.push({start:[this.sourceToken]})}else t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case"space":case"comment":if(t.value)e.items.push({start:[this.sourceToken]});else if(t.sep)t.sep.push(this.sourceToken);else{if(this.atIndentedComment(t.start,e.indent)){let s=e.items[e.items.length-2]?.value?.end;if(Array.isArray(s)){bs(s,t.start),s.push(this.sourceToken),e.items.pop();return}}t.start.push(this.sourceToken)}return}if(this.indent>=e.indent){let n=!this.onKeyLine&&this.indent===e.indent,s=n&&(t.sep||t.explicitKey)&&this.type!=="seq-item-ind",a=[];if(s&&t.sep&&!t.value){let r=[];for(let o=0;o<t.sep.length;++o){let l=t.sep[o];switch(l.type){case"newline":r.push(o);break;case"space":break;case"comment":l.indent>e.indent&&(r.length=0);break;default:r.length=0}}r.length>=2&&(a=t.sep.splice(r[1]))}switch(this.type){case"anchor":case"tag":s||t.value?(a.push(this.sourceToken),e.items.push({start:a}),this.onKeyLine=!0):t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case"explicit-key-ind":!t.sep&&!t.explicitKey?(t.start.push(this.sourceToken),t.explicitKey=!0):s||t.value?(a.push(this.sourceToken),e.items.push({start:a,explicitKey:!0})):this.stack.push({type:"block-map",offset:this.offset,indent:this.indent,items:[{start:[this.sourceToken],explicitKey:!0}]}),this.onKeyLine=!0;return;case"map-value-ind":if(t.explicitKey)if(t.sep)if(t.value)e.items.push({start:[],key:null,sep:[this.sourceToken]});else if(We(t.sep,"map-value-ind"))this.stack.push({type:"block-map",offset:this.offset,indent:this.indent,items:[{start:a,key:null,sep:[this.sourceToken]}]});else if(tl(t.key)&&!We(t.sep,"newline")){let r=xt(t.start),o=t.key,l=t.sep;l.push(this.sourceToken),delete t.key,delete t.sep,this.stack.push({type:"block-map",offset:this.offset,indent:this.indent,items:[{start:r,key:o,sep:l}]})}else a.length>0?t.sep=t.sep.concat(a,this.sourceToken):t.sep.push(this.sourceToken);else if(We(t.start,"newline"))Object.assign(t,{key:null,sep:[this.sourceToken]});else{let r=xt(t.start);this.stack.push({type:"block-map",offset:this.offset,indent:this.indent,items:[{start:r,key:null,sep:[this.sourceToken]}]})}else t.sep?t.value||s?e.items.push({start:a,key:null,sep:[this.sourceToken]}):We(t.sep,"map-value-ind")?this.stack.push({type:"block-map",offset:this.offset,indent:this.indent,items:[{start:[],key:null,sep:[this.sourceToken]}]}):t.sep.push(this.sourceToken):Object.assign(t,{key:null,sep:[this.sourceToken]});this.onKeyLine=!0;return;case"alias":case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":{let r=this.flowScalar(this.type);s||t.value?(e.items.push({start:a,key:r,sep:[]}),this.onKeyLine=!0):t.sep?this.stack.push(r):(Object.assign(t,{key:r,sep:[]}),this.onKeyLine=!0);return}default:{let r=this.startBlockValue(e);if(r){if(r.type==="block-seq"){if(!t.explicitKey&&t.sep&&!We(t.sep,"newline")){yield*this.pop({type:"error",offset:this.offset,message:"Unexpected block-seq-ind on same line with key",source:this.source});return}}else n&&e.items.push({start:a});this.stack.push(r);return}}}}yield*this.pop(),yield*this.step()}*blockSequence(e){let t=e.items[e.items.length-1];switch(this.type){case"newline":if(t.value){let n="end"in t.value?t.value.end:void 0;(Array.isArray(n)?n[n.length-1]:void 0)?.type==="comment"?n?.push(this.sourceToken):e.items.push({start:[this.sourceToken]})}else t.start.push(this.sourceToken);return;case"space":case"comment":if(t.value)e.items.push({start:[this.sourceToken]});else{if(this.atIndentedComment(t.start,e.indent)){let s=e.items[e.items.length-2]?.value?.end;if(Array.isArray(s)){bs(s,t.start),s.push(this.sourceToken),e.items.pop();return}}t.start.push(this.sourceToken)}return;case"anchor":case"tag":if(t.value||this.indent<=e.indent)break;t.start.push(this.sourceToken);return;case"seq-item-ind":if(this.indent!==e.indent)break;t.value||We(t.start,"seq-item-ind")?e.items.push({start:[this.sourceToken]}):t.start.push(this.sourceToken);return}if(this.indent>e.indent){let n=this.startBlockValue(e);if(n){this.stack.push(n);return}}yield*this.pop(),yield*this.step()}*flowCollection(e){let t=e.items[e.items.length-1];if(this.type==="flow-error-end"){let n;do yield*this.pop(),n=this.peek(1);while(n?.type==="flow-collection")}else if(e.end.length===0){switch(this.type){case"comma":case"explicit-key-ind":!t||t.sep?e.items.push({start:[this.sourceToken]}):t.start.push(this.sourceToken);return;case"map-value-ind":!t||t.value?e.items.push({start:[],key:null,sep:[this.sourceToken]}):t.sep?t.sep.push(this.sourceToken):Object.assign(t,{key:null,sep:[this.sourceToken]});return;case"space":case"comment":case"newline":case"anchor":case"tag":!t||t.value?e.items.push({start:[this.sourceToken]}):t.sep?t.sep.push(this.sourceToken):t.start.push(this.sourceToken);return;case"alias":case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":{let s=this.flowScalar(this.type);!t||t.value?e.items.push({start:[],key:s,sep:[]}):t.sep?this.stack.push(s):Object.assign(t,{key:s,sep:[]});return}case"flow-map-end":case"flow-seq-end":e.end.push(this.sourceToken);return}let n=this.startBlockValue(e);n?this.stack.push(n):(yield*this.pop(),yield*this.step())}else{let n=this.peek(2);if(n.type==="block-map"&&(this.type==="map-value-ind"&&n.indent===e.indent||this.type==="newline"&&!n.items[n.items.length-1].sep))yield*this.pop(),yield*this.step();else if(this.type==="map-value-ind"&&n.type!=="flow-collection"){let s=ys(n),a=xt(s);el(e);let r=e.end.splice(1,e.end.length);r.push(this.sourceToken);let o={type:"block-map",offset:e.offset,indent:e.indent,items:[{start:a,key:e,sep:r}]};this.onKeyLine=!0,this.stack[this.stack.length-1]=o}else yield*this.lineEnd(e)}}flowScalar(e){if(this.onNewLine){let t=this.source.indexOf(`
-`)+1;for(;t!==0;)this.onNewLine(this.offset+t),t=this.source.indexOf(`
-`,t)+1}return{type:e,offset:this.offset,indent:this.indent,source:this.source}}startBlockValue(e){switch(this.type){case"alias":case"scalar":case"single-quoted-scalar":case"double-quoted-scalar":return this.flowScalar(this.type);case"block-scalar-header":return{type:"block-scalar",offset:this.offset,indent:this.indent,props:[this.sourceToken],source:""};case"flow-map-start":case"flow-seq-start":return{type:"flow-collection",offset:this.offset,indent:this.indent,start:this.sourceToken,items:[],end:[]};case"seq-item-ind":return{type:"block-seq",offset:this.offset,indent:this.indent,items:[{start:[this.sourceToken]}]};case"explicit-key-ind":{this.onKeyLine=!0;let t=ys(e),n=xt(t);return n.push(this.sourceToken),{type:"block-map",offset:this.offset,indent:this.indent,items:[{start:n,explicitKey:!0}]}}case"map-value-ind":{this.onKeyLine=!0;let t=ys(e),n=xt(t);return{type:"block-map",offset:this.offset,indent:this.indent,items:[{start:n,key:null,sep:[this.sourceToken]}]}}}return null}atIndentedComment(e,t){return this.type!=="comment"||this.indent<=t?!1:e.every(n=>n.type==="newline"||n.type==="space")}*documentEnd(e){this.type!=="doc-mode"&&(e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type==="newline"&&(yield*this.pop()))}*lineEnd(e){switch(this.type){case"comma":case"doc-start":case"doc-end":case"flow-seq-end":case"flow-map-end":case"map-value-ind":yield*this.pop(),yield*this.step();break;case"newline":this.onKeyLine=!1;default:e.end?e.end.push(this.sourceToken):e.end=[this.sourceToken],this.type==="newline"&&(yield*this.pop())}}}});function nl(i){let e=i.prettyErrors!==!1;return{lineCounter:i.lineCounter||e&&new nt||null,prettyErrors:e}}function Hi(i,e={}){let{lineCounter:t,prettyErrors:n}=nl(e),s=new ze(t?.addNewLine),a=new He(e),r=Array.from(a.compose(s.parse(i)));if(n&&t)for(let o of r)o.errors.forEach(en(i,t)),o.warnings.forEach(en(i,t));return r.length>0?r:Object.assign([],{empty:!0},a.streamInfo())}function ws(i,e={}){let{lineCounter:t,prettyErrors:n}=nl(e),s=new ze(t?.addNewLine),a=new He(e),r=null;for(let o of a.compose(s.parse(i),!0,i.length))if(!r)r=o;else if(r.options.logLevel!=="silent"){r.errors.push(new se(o.range.slice(0,2),"MULTIPLE_DOCS","Source contains multiple documents; please use YAML.parseAllDocuments()"));break}return n&&t&&(r.errors.forEach(en(i,t)),r.warnings.forEach(en(i,t))),r}function Gi(i,e,t){let n;typeof e=="function"?n=e:t===void 0&&e&&typeof e=="object"&&(t=e);let s=ws(i,t);if(!s)return null;if(s.warnings.forEach(a=>qn(s.options.logLevel,a)),s.errors.length>0){if(s.options.logLevel!=="silent")throw s.errors[0];s.errors=[]}return s.toJS(Object.assign({reviver:n},t))}function Wi(i,e,t){let n=null;if(typeof e=="function"||Array.isArray(e)?n=e:t===void 0&&e&&(t=e),typeof t=="string"&&(t=t.length),typeof t=="number"){let s=Math.round(t);t=s<1?void 0:s>8?{indent:8}:{indent:s}}if(i===void 0){let{keepUndefined:s}=t??e??{};if(!s)return}return re(i)&&!n?i.toString(t):new we(i,n,t).toString(t)}var sl=A(()=>{Pi();Zt();tn();oi();j();Ki();Vi()});var zi={};Je(zi,{Alias:()=>me,CST:()=>fs,Composer:()=>He,Document:()=>we,Lexer:()=>tt,LineCounter:()=>nt,Pair:()=>V,Parser:()=>ze,Scalar:()=>L,Schema:()=>Xe,YAMLError:()=>Ze,YAMLMap:()=>H,YAMLParseError:()=>se,YAMLSeq:()=>Y,YAMLWarning:()=>et,isAlias:()=>ae,isCollection:()=>K,isDocument:()=>re,isMap:()=>oe,isNode:()=>R,isPair:()=>P,isScalar:()=>$,isSeq:()=>le,parse:()=>Gi,parseAllDocuments:()=>Hi,parseDocument:()=>ws,stringify:()=>Wi,visit:()=>de,visitAsync:()=>ct});var Yi=A(()=>{Pi();Zt();Ni();tn();Pt();j();Be();G();Ue();je();ms();ji();Ki();Vi();sl();$t()});var il={};Je(il,{Alias:()=>me,CST:()=>fs,Composer:()=>He,Document:()=>we,Lexer:()=>tt,LineCounter:()=>nt,Pair:()=>V,Parser:()=>ze,Scalar:()=>L,Schema:()=>Xe,YAMLError:()=>Ze,YAMLMap:()=>H,YAMLParseError:()=>se,YAMLSeq:()=>Y,YAMLWarning:()=>et,default:()=>yu,isAlias:()=>ae,isCollection:()=>K,isDocument:()=>re,isMap:()=>oe,isNode:()=>R,isPair:()=>P,isScalar:()=>$,isSeq:()=>le,parse:()=>Gi,parseAllDocuments:()=>Hi,parseDocument:()=>ws,stringify:()=>Wi,visit:()=>de,visitAsync:()=>ct});var yu,al=A(()=>{Yi();Yi();yu=zi});var Et=O((lw,ll)=>{"use strict";var rl=require("obsidian"),cn=new Map;function Ji(i){if(!i)return null;let e=i.match(/^---\r?\n([\s\S]*?)\r?\n---/);return e?e[1]:null}function Qi(i){if(!i||!i.trim())return{};try{if(typeof rl.parseYaml=="function"){let n=rl.parseYaml(i);if(n&&typeof n=="object")return n}}catch{}try{let s=(al(),Mt(il)).parse(i);if(s&&typeof s=="object")return s}catch{}let e={},t=i.split(/\r?\n/);for(let n of t){let s=n.indexOf(":");if(s>0&&!n.startsWith(" ")&&!n.startsWith("	")){let a=n.slice(0,s).trim(),r=n.slice(s+1).trim();r==="true"?r=!0:r==="false"?r=!1:/^['"].*['"]$/.test(r)&&(r=r.slice(1,-1)),e[a]=r}}return e}function ol(i,e){if(!e)return{};let t=i?.metadataCache?.getFileCache(e)?.frontmatter;if(t&&typeof t=="object"&&Object.keys(t).length>0)return cn.set(e.path,{mtime:e.stat?.mtime||0,frontmatter:t}),t;let n=cn.get(e.path);if(n&&e.stat&&n.mtime===e.stat.mtime)return n.frontmatter;if(i?.workspace){let s=i.workspace.getLeavesOfType("markdown");for(let a of s)if(a.view&&a.view.file&&a.view.file.path===e.path&&typeof a.view.getViewData=="function"){let r=a.view.getViewData(),o=Ji(r);if(o!==null){let l=Qi(o);return cn.set(e.path,{mtime:e.stat?.mtime||0,frontmatter:l}),l}}}return n&&n.frontmatter?n.frontmatter:{}}async function bu(i,e){if(!e)return{};let t=ol(i,e);if(t&&Object.keys(t).length>0)return t;try{let n=typeof i.vault.cachedRead=="function"?await i.vault.cachedRead(e):await i.vault.read(e),s=Ji(n),a=s!==null?Qi(s):{};return cn.set(e.path,{mtime:e.stat?.mtime||0,frontmatter:a}),a}catch{return t||{}}}function wu(i){i&&cn.delete(i)}ll.exports={getNoteFrontmatter:ol,getNoteFrontmatterAsync:bu,invalidateFrontmatterCache:wu,extractFrontmatterString:Ji,parseFrontmatterText:Qi}});var ul=O((cw,dl)=>{"use strict";var{isPublishIntent:ku}=Z(),cl=new Set(["garden-url","garden-short","published","url_public","modified","password"]),Xi="__protected__";function vu(i,e){let t=/^(\uFEFF?---\r?\n)([\s\S]*?)(\r?\n---)/,n=/^password[ \t]*:[ \t]*(.*?)[ \t]*$/m,s=String(i||"").match(t),a=String(e||"").match(t);if(!s||!a)return e;let r=s[2].match(n),o=a[2].match(n);if(!r||!o)return e;let l=d=>d.trim().replace(/^["']|["']$/g,"");if(l(o[1])!==Xi||!l(r[1])||l(r[1])===Xi)return e;let c=a[2].replace(o[0],()=>r[0]);return e.replace(a[2],()=>c)}function Su(i,e=null){let t=String(i||"").replace(/\r\n/g,`
-`),n=t.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);if(n){let s=[],a=!1;for(let r of n[1].split(`
-`)){let o=r.match(/^([A-Za-z0-9_-]+)\s*:(.*)$/);if(o){let l=o[2].trim().replace(/^["']|["']$/g,"").replace(/^\/+|\/+$/g,"");if(a=cl.has(o[1])||o[1]==="permalink"&&e!=null&&l===e,a)continue}else{if(a&&/^\s/.test(r))continue;a=!1}s.push(r)}t=`---
-`+s.join(`
-`)+`
----
-`+t.slice(n[0].length)}return t=t.replace(/!\[\[([^\]]+)\]\]/g,(s,a)=>{let[r,o]=a.split("|").map(l=>l.trim());return`[IMAGE:${(o||r.substring(0,r.lastIndexOf("."))||r).toLowerCase()}]`}),t=t.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(s,a,r)=>{let o=r.split("/").pop()||"",l=o.substring(0,o.lastIndexOf("."))||o;return`[IMAGE:${(a.trim()||l).toLowerCase()}]`}),t.trim()}function ks(i){return String(i).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[æ]/gi,"ae").replace(/[œ]/gi,"oe").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}function Zi(i){let e=n=>String(n).padStart(2,"0"),t=new Date(i);return`${t.getFullYear()}-${e(t.getMonth()+1)}-${e(t.getDate())} ${e(t.getHours())}:${e(t.getMinutes())}`}function xu(i,{created:e,modified:t,visibility:n}={}){let s=!1,a=(r,o)=>{i[r]=o,s=!0};return ku(i)||a("publish",!0),(i.created==null||i.created==="")&&a("created",Zi(e??Date.now())),(i.modified==null||i.modified==="")&&a("modified",Zi(t??Date.now())),(i.visibility==null||i.visibility==="")&&a("visibility",n||"public"),s}function Eu(i){return String(i).split("/").map(encodeURIComponent).join("/")}var ea=class{constructor(e,t,n={},s=null){this.app=e,this.files=t,this.byNanoId=new Map,this.bySlug=new Map,this.byTitleSlug=new Map,this.byBasenameSlug=new Map,this.byGardenUrl=new Map;let a=s||Et().getNoteFrontmatter;for(let r of t){let o=a(e,r),l=n[r.path];if(l&&!this.bySlug.has(l)&&this.bySlug.set(l,r),o["garden-short"]){let u=String(o["garden-short"]).match(/stnd\.gd\/([a-zA-Z0-9_-]+)/);u&&this.byNanoId.set(u[1],r)}let c=o.permalink??o.slug;if(c!=null){let u=String(c).replace(/^\/+|\/+$/g,""),h=u===""?"~root":u;this.bySlug.set(h,r)}if(o.title){let u=ks(o.title);u&&this.byTitleSlug.set(u,r)}let d=ks(r.basename);if(d&&this.byBasenameSlug.set(d,r),o["garden-url"]){let u=String(o["garden-url"]).toLowerCase().trim().replace(/\/$/,"");this.byGardenUrl.set(u,r)}}}findMatchForRemote(e){if(!e)return null;if(e.nano_id&&this.byNanoId.has(e.nano_id))return this.byNanoId.get(e.nano_id);if(e.slug&&this.bySlug.has(e.slug))return this.bySlug.get(e.slug);if(e.slug&&this.byTitleSlug.has(e.slug))return this.byTitleSlug.get(e.slug);if(e.slug&&this.byBasenameSlug.has(e.slug))return this.byBasenameSlug.get(e.slug);if(e.title){let t=ks(e.title);if(t){if(this.bySlug.has(t))return this.bySlug.get(t);if(this.byTitleSlug.has(t))return this.byTitleSlug.get(t);if(this.byBasenameSlug.has(t))return this.byBasenameSlug.get(t)}}return null}};dl.exports={SYNC_MANAGED_KEYS:cl,PASSWORD_SENTINEL:Xi,restorePassword:vu,canonicalForSync:Su,slugify:ks,vaultDate:Zi,stampOnlineMeta:xu,slugPath:Eu,LocalNoteIndex:ea}});var ta=O((dw,hl)=>{"use strict";var Tu="stnd-garden",Fe={disconnected:{icon:"stnd-garden-local",color:"var(--stnd-status-local)",label:"Not connected",desc:"Connect your Standard Garden account to publish notes from here."},unpublished:{icon:"stnd-garden-local",color:"var(--stnd-status-local)",label:"Local",desc:"This note lives only in your vault. Publish it to put it in your garden."},pending:{icon:"stnd-garden-queued",color:"var(--stnd-status-pending)",label:"Queued",desc:"Marked to publish. It goes online at the next sync, or publish it now."},synced:{icon:"stnd-garden",color:"var(--stnd-status-synced)",label:"Synced",desc:"Live in your garden, identical to this note."},changed:{icon:"stnd-garden-changed",color:"var(--stnd-status-modified)",label:"Modified",desc:"You edited this note since it was published. Publish to update the online copy.",attention:!0},outdated:{icon:"stnd-garden-outdated",color:"var(--stnd-status-outdated)",label:"Outdated",desc:"The online version is newer than this note. Pull it, or publish yours over it.",attention:!0},desynced:{icon:"stnd-garden-unpublished",color:"var(--stnd-status-desynced)",label:"Unpublished (online)",desc:"Publishing is off for this note, but it is still live. Remove it, or publish again.",attention:!0}};Fe.local=Fe.unpublished;Fe.public=Fe.synced;Fe.unlisted=Fe.synced;Fe.private=Fe.synced;var Cu=["unpublished","pending","synced","changed","outdated","desynced"],Nu={public:"Live in your garden, identical to this note.",unlisted:"Live, but reachable only through its direct link.",private:"Live, but visible only to you."};hl.exports={STATES:Fe,LEGEND_ORDER:Cu,VISIBILITY_DESC:Nu,ICON:Tu}});var vs=O((uw,pl)=>{"use strict";var Au=require("obsidian");async function Lu(i,e){try{let t=i.internalPlugins?.getPluginById?.("webviewer");if(Au.Platform.isDesktopApp&&t?.enabled){let n=new URL(e).host,a=i.workspace.getLeavesOfType("webviewer").find(r=>{try{return new URL(r.getViewState().state?.url).host===n}catch{return!1}})||i.workspace.getLeaf("tab");await a.setViewState({type:"webviewer",state:{url:e,navigate:!0},active:!0}),i.workspace.revealLeaf(a);return}}catch{}window.open(e,"_blank")}pl.exports={openDoc:Lu}});var ml=O((hw,fl)=>{"use strict";var na=require("obsidian"),{STATES:Mu,LEGEND_ORDER:Iu}=ta(),{DOCS_URLS:_u}=Z(),{openDoc:Fu}=vs(),{renderModalHeader:Ou}=Ae(),sa=class extends na.Modal{constructor(e){super(e)}onOpen(){let{contentEl:e,titleEl:t}=this;t.empty(),e.addClass("stnd-modal"),e.addClass("stnd-status-legend"),Ou(e,"Standard Garden: Note status guide"),e.createEl("p",{cls:"stnd-status-legend-intro",text:"The four squares in a note's title bar are the Garden. Filled squares are planted, outlined ones are not yet; the color says the same."});let n=e.createDiv({cls:"stnd-status-legend-list"});for(let s of Iu){let a=Mu[s],r=n.createDiv({cls:"stnd-status-legend-row"}),o=r.createSpan({cls:"stnd-status-legend-icon"});na.setIcon(o,a.icon),o.style.color=a.color,a.attention&&o.addClass("stnd-has-attention");let l=r.createDiv({cls:"stnd-status-legend-text"});l.createDiv({cls:"stnd-status-legend-label",text:a.label}),l.createDiv({cls:"stnd-status-legend-desc",text:a.desc})}new na.Setting(e).setName("Want the details?").addButton(s=>s.setButtonText("Read the guide").onClick(()=>{Fu(this.app,_u.status),this.close()}))}onClose(){this.contentEl.empty()}};fl.exports={StatusLegendModal:sa}});var un=O((pw,wl)=>{"use strict";var he=require("obsidian"),{isPublishIntent:gl}=Z(),{getNoteFrontmatter:dn,getNoteFrontmatterAsync:Du,invalidateFrontmatterCache:Ss}=Et(),{STATES:yl,VISIBILITY_DESC:bl}=ta(),{StatusLegendModal:$u}=ml(),ia=class{constructor(e,t){this.app=e,this.plugin=t,this.statusBarEl=null,this.ribbonEl=null,this.noteStatuses=new Map,this.checkingFiles=new Set}getLocation(){let e=this.plugin.settings.publishStatusLocation;return e&&e!=="auto"?e:he.Platform.isMobile?"titlebar":"statusbar"}async load(){let e=()=>{let s=this.app.workspace.getActiveFile()?.path||null;s!==this._lastActiveFilePath&&(this._lastActiveFilePath=s,this.refreshAll())};this.plugin.registerEvent(this.app.workspace.on("file-open",e)),this.plugin.registerEvent(this.app.workspace.on("active-leaf-change",e));let t=()=>{this._layoutRefreshTimeout&&clearTimeout(this._layoutRefreshTimeout),this._layoutRefreshTimeout=setTimeout(()=>{this.renderCurrentWidgets()},400)};this.plugin.registerEvent(this.app.workspace.on("layout-change",t)),this.plugin.registerEvent(this.app.metadataCache.on("changed",n=>{Ss(n.path),this.refreshForFile(n)})),this.plugin.registerEvent(this.app.metadataCache.on("resolve",n=>{Ss(n.path),this.refreshForFile(n)})),this.plugin.registerEvent(this.app.vault.on("modify",n=>{Ss(n.path),this.refreshForFile(n)})),this.plugin.registerEvent(this.app.vault.on("delete",n=>{Ss(n.path),this.noteStatuses.delete(n.path)})),this.app.workspace.onLayoutReady(()=>this.refreshAll())}async unload(){this._layoutRefreshTimeout&&clearTimeout(this._layoutRefreshTimeout),this._statusCheckTimeout&&clearTimeout(this._statusCheckTimeout),this.cleanupAll()}cleanupAll(){this.app.workspace.getLeavesOfType("markdown").forEach(e=>{let t=e.view&&e.view._stndPublishAction;t&&(t.remove(),delete e.view._stndPublishAction);let n=e.view&&e.view._stndBottomIndicator;n&&(n.remove(),delete e.view._stndBottomIndicator)}),this.statusBarEl&&(this.statusBarEl.remove(),this.statusBarEl=null),this.ribbonEl&&(this.ribbonEl.remove(),this.ribbonEl=null)}stateKey(e,t,n){if(!this.plugin.settings.apiKey)return"disconnected";let s=e||{},a=gl(s),r=!!s["garden-url"]||!!s.url_public||s.published===!0||s.published==="true";if(!a)return r?"desynced":"unpublished";if(!r)return"pending";if(t&&this.noteStatuses){let l=this.noteStatuses.get(t);if(l&&(l.status==="outdated"||l.status==="changed"))return l.status}let o=this.plugin?.garden?.noteStatsCache||this.plugin?.panel?.noteStatsCache;if(o&&t){let l=o.get(t),c=l?.updated_at?new Date(l.updated_at).getTime():0,d=n?.stat?.mtime||0;if(c>0&&d>c+3e3)return"changed"}return"synced"}getStateInfo(e,t,n){let s=e||{},a=this.stateKey(s,t,n),r=yl[a]||yl.unpublished,o=Object.assign({},r),l=String(s.visibility||"public").toLowerCase().trim();return a==="synced"?(o.label=l==="private"?"Synced (private)":l==="unlisted"?"Synced (unlisted)":"Synced",o.desc=bl[l]||bl.public):a==="changed"&&(o.label=l==="private"?"Modified (private)":l==="unlisted"?"Modified (unlisted)":"Modified"),{key:a,state:o,visibility:l}}async triggerStatusCheck(e){if(!(!e||this.checkingFiles.has(e.path)||!this.plugin.settings.apiKey)){this.checkingFiles.add(e.path);try{let n=await Du(this.app,e),s=gl(n),a=n["garden-url"]!=null||n.url_public!=null||n.published===!0||n.published==="true";if(!a&&!s){this.noteStatuses.delete(e.path);return}if(!s&&a){this.noteStatuses.set(e.path,{status:"desynced",timestamp:Date.now()}),this.renderCurrentWidgets();return}let r=this.noteStatuses.get(e.path),o=Date.now(),l=this.plugin?.garden?.noteStatsCache||this.plugin?.panel?.noteStatsCache;if(l){let h=l.get(e.path),m=h?.updated_at?new Date(h.updated_at).getTime():0,p=e.stat?.mtime||0;m>0&&p>m+3e3&&(!r||r.status!=="changed")&&(this.noteStatuses.set(e.path,{status:"changed",remoteContent:r?r.remoteContent:null,timestamp:o}),this.renderCurrentWidgets())}if(r&&o-r.timestamp<18e4&&e.stat?.mtime<=r.timestamp)return;this.noteStatuses.has(e.path)||this.noteStatuses.set(e.path,{status:r?r.status:this.stateKey(n,e.path,e),remoteContent:r?r.remoteContent:null,timestamp:o});let d=this.plugin.garden;if(!d)return;let u=await d.checkNoteStatus(e);if(this.noteStatuses.size>200){let h=this.noteStatuses.keys().next().value;h&&this.noteStatuses.delete(h)}this.noteStatuses.set(e.path,{status:u.status,remoteContent:u.remoteContent,timestamp:Date.now()}),this.renderCurrentWidgets(),this.plugin.panel&&typeof this.plugin.panel.updateTopIndicator=="function"&&this.plugin.panel.updateTopIndicator(!he.Platform.isMobile)}catch(n){console.error("Standard : Erreur lors de la v\xE9rification asynchrone du statut :",n)}finally{this.checkingFiles.delete(e.path)}}}refreshAll(){let e=!!this.plugin.settings.apiKey,t=this.app.workspace.getActiveFile();t&&e&&(this._statusCheckTimeout&&clearTimeout(this._statusCheckTimeout),this._statusCheckTimeout=setTimeout(()=>{this.triggerStatusCheck(t)},500)),this.renderCurrentWidgets()}renderCurrentWidgets(){let e=this.getLocation();e!=="titlebar"&&this.app.workspace.getLeavesOfType("markdown").forEach(t=>{let n=t.view&&t.view._stndPublishAction;n&&(n.remove(),delete t.view._stndPublishAction)}),e!=="statusbar"&&this.statusBarEl&&(this.statusBarEl.remove(),this.statusBarEl=null),e!=="ribbon"&&this.ribbonEl&&(this.ribbonEl.remove(),this.ribbonEl=null),e!=="hidden"&&(e==="titlebar"?this.app.workspace.getLeavesOfType("markdown").forEach(t=>this.refreshLeaf(t)):e==="statusbar"?this.refreshStatusBar():e==="ribbon"&&this.refreshRibbon()),this.app.workspace.getLeavesOfType("markdown").forEach(t=>{let n=t.view?._stndBottomIndicator||t.view?.containerEl?.querySelector(".stnd-bottom-indicator");n&&(n.remove(),t.view&&delete t.view._stndBottomIndicator)}),this.plugin.panel&&typeof this.plugin.panel.updateTopIndicator=="function"&&this.plugin.panel.updateTopIndicator(!1)}refreshForFile(e){let t=this.app.workspace.getActiveFile();if(t&&t.path===e.path)this.refreshAll();else{let n=!1;this.app.workspace.getLeavesOfType("markdown").forEach(s=>{s.view&&s.view.file&&s.view.file.path===e.path&&(n=!0,this.getLocation()==="titlebar"&&this.refreshLeaf(s))}),n&&this.plugin.panel&&typeof this.plugin.panel.updateTopIndicator=="function"&&this.plugin.panel.updateTopIndicator(!1)}}refreshBottomIndicator(e,t,n=!1){let s=e?.view;if(!s||!s.containerEl||!s.file)return;let a=s._stndBottomIndicator;if(t==="hidden"){a&&(a.remove(),delete s._stndBottomIndicator);return}let r=dn(this.app,s.file),{key:o,state:l}=this.getStateInfo(r,s.file.path,s.file),c=o==="disconnected"?"unpublished":o;if(!a||!a.isConnected||!s.containerEl.contains(a)){let u=s.containerEl.querySelector(".stnd-bottom-indicator");u?a=u:(a=document.createElement("div"),a.className="stnd-bottom-indicator",s.containerEl.appendChild(a)),s._stndBottomIndicator=a}s.containerEl.style.position!=="relative"&&getComputedStyle(s.containerEl).position==="static"&&(s.containerEl.style.position="relative"),a.className=`stnd-bottom-indicator stnd-style-${t} stnd-state-${c}`;let d=l?.label||c;a.setAttribute("title",`Garden: ${d}`),n&&t==="garden"&&(a.classList.remove("stnd-growing"),a.offsetWidth,a.classList.add("stnd-growing"))}refreshLeaf(e){let t=e.view;if(!t||typeof t.addAction!="function"||!t.file)return;if(this.plugin.garden?.isPathExcluded(t.file.path)){t._stndPublishAction?.remove(),delete t._stndPublishAction;return}let n=dn(this.app,t.file),{key:s,state:a}=this.getStateInfo(n,t.file.path,t.file),r=t._stndPublishAction;if(!r||!r.isConnected||!t.containerEl.contains(r)){let o=t.containerEl.querySelector(".stnd-publish-status");o?r=o:(r=t.addAction(a.icon,"Garden",l=>this.onClick(t,l)),r.addClass("stnd-publish-status")),t._stndPublishAction=r}he.setIcon(r,a.icon),r.style.color=a.color,r.setAttribute("aria-label",`Garden \u2014 ${a.label}`),r.dataset.stndState=s,r.dataset.stndAttn=a.attention?"true":"false"}refreshStatusBar(){let e=this.app.workspace.getActiveFile();if(!e){this.statusBarEl&&(this.statusBarEl.style.display="none");return}if(this.plugin.garden?.isPathExcluded(e.path)){this.statusBarEl&&(this.statusBarEl.style.display="none");return}let t=dn(this.app,e),{key:n,state:s}=this.getStateInfo(t,e.path,e);this.statusBarEl||(this.statusBarEl=this.plugin.addStatusBarItem(),this.statusBarEl.addClass("stnd-publish-status-statusbar"),this.statusBarEl.style.cursor="pointer",this.statusBarEl.addEventListener("click",r=>{let o=this.app.workspace.getActiveViewOfType(he.MarkdownView);o&&this.onClick(o,r)})),this.statusBarEl.style.display="",this.statusBarEl.empty();let a=this.statusBarEl.createSpan();he.setIcon(a,s.icon),a.style.color=s.color,a.style.marginRight="6px",a.style.display="inline-flex",a.style.alignItems="center",this.statusBarEl.createSpan({text:`Garden: ${s.label}`}),this.statusBarEl.setAttribute("aria-label",`Garden \u2014 ${s.label}`)}refreshRibbon(){let e=this.app.workspace.getActiveFile();if(!e){this.ribbonEl&&(this.ribbonEl.style.display="none");return}if(this.plugin.garden?.isPathExcluded(e.path)){this.ribbonEl&&(this.ribbonEl.style.display="none");return}let t=dn(this.app,e),{key:n,state:s}=this.getStateInfo(t,e.path,e);this.ribbonEl||(this.ribbonEl=this.plugin.addRibbonIcon(s.icon,"Garden",a=>{let r=this.app.workspace.getActiveViewOfType(he.MarkdownView);r&&this.onClick(r,a)}),this.ribbonEl.addClass("stnd-publish-status-ribbon")),this.ribbonEl.style.display="",he.setIcon(this.ribbonEl,s.icon),this.ribbonEl.style.color=s.color,this.ribbonEl.setAttribute("aria-label",`Garden \u2014 ${s.label}`),this.ribbonEl.dataset.stndState=n,this.ribbonEl.dataset.stndAttn=s.attention?"true":"false"}onClick(e,t){let n=e.file;if(!n)return;let s=this.plugin.garden;if(!s)return;let a=dn(this.app,n),{key:r,state:o}=this.getStateInfo(a,n.path,n),l=new he.Menu;l.addItem(d=>{d.setTitle(o.label).setIcon(o.icon).setDisabled(!0);try{d.dom.addClass("stnd-menu-status");let u=d.dom.querySelector(".menu-item-icon");u&&(u.style.color=o.color),d.dom.createDiv({cls:"stnd-menu-status-desc",text:o.desc})}catch{}}),l.addSeparator();let c=async()=>{if(!s.checkApiKeyAndShowModal())return;let d=await s.publishWithCheck(n);if(d!==null){if(new he.Notice(d?`Standard: "${n.basename}" published.`:s.failureMessage("publish",n),d?void 0:8e3),d){let u=e.leaf||{view:e},h=this.plugin.settings.publishIndicatorStyle||"garden";this.refreshBottomIndicator(u,h,!0)}d&&s.plugin.settings.openAfterPublish&&s.viewLiveVersion(n)}this.refreshAll()};if(r==="disconnected")l.addItem(d=>d.setTitle("Connect to Garden").setIcon("log-in").onClick(()=>s.startConnect()));else if(r==="desynced")l.addItem(d=>d.setTitle("Remove from Garden (delete online note)").setIcon("trash-2").setWarning(!0).onClick(async()=>{await s.deleteOnlineVersion(n),this.refreshAll()})),l.addItem(d=>d.setTitle("Republish (set publish: true)").setIcon("upload-cloud").onClick(async()=>{await this.app.fileManager.processFrontMatter(n,u=>{u.publish=!0,"status"in u&&delete u.status}),await c()})),l.addItem(d=>d.setTitle("View live version").setIcon("external-link").onClick(()=>s.viewLiveVersion(n)));else if(r==="unpublished"||r==="pending")l.addItem(d=>d.setTitle("Publish to Garden").setIcon("upload-cloud").onClick(()=>c()));else if(r==="outdated"){let u=this.noteStatuses.get(n.path)?.remoteContent||"";l.addItem(h=>h.setTitle("Pull remote changes (overwrite local)").setIcon("arrow-down-circle").onClick(async()=>{u?(await this.app.vault.modify(n,u),new he.Notice("Standard: Local file updated with remote version."),this.noteStatuses.set(n.path,{status:"synced",timestamp:Date.now()}),this.refreshAll()):new he.Notice("Standard: Remote content not found.")})),l.addItem(h=>h.setTitle("Force publish local").setIcon("refresh-cw").onClick(()=>c())),l.addItem(h=>h.setTitle("View online").setIcon("external-link").onClick(()=>s.viewLiveVersion(n))),l.addSeparator(),l.addItem(h=>h.setTitle("Remove from Garden (unpublish)").setIcon("trash-2").setWarning(!0).onClick(async()=>{await s.deleteOnlineVersion(n),this.refreshAll()}))}else r==="changed"?(l.addItem(d=>d.setTitle("Publish local changes").setIcon("upload-cloud").onClick(()=>c())),l.addItem(d=>d.setTitle("View online").setIcon("external-link").onClick(()=>s.viewLiveVersion(n))),l.addSeparator(),l.addItem(d=>d.setTitle("Remove from Garden (unpublish)").setIcon("trash-2").setWarning(!0).onClick(async()=>{await s.deleteOnlineVersion(n),this.refreshAll()}))):(l.addItem(d=>d.setTitle("View online").setIcon("external-link").onClick(()=>s.viewLiveVersion(n))),l.addItem(d=>d.setTitle("Re-publish").setIcon("refresh-cw").onClick(()=>c())),l.addSeparator(),l.addItem(d=>d.setTitle("Remove from Garden (unpublish)").setIcon("trash-2").setWarning(!0).onClick(async()=>{await s.deleteOnlineVersion(n),this.refreshAll()})));r!=="disconnected"&&(l.addSeparator(),l.addItem(d=>d.setTitle("Sync all notes").setIcon("folder-sync").onClick(async()=>{await s.syncAllPublished();let u=this.app.workspace.getActiveViewOfType(he.MarkdownView);if(u){let h=u.leaf||{view:u},m=this.plugin.settings.publishIndicatorStyle||"garden";this.refreshBottomIndicator(h,m,!0)}}))),l.addSeparator(),l.addItem(d=>d.setTitle("What do these colors mean?").setIcon("help-circle").onClick(()=>new $u(this.app).open())),l.showAtMouseEvent(t)}};wl.exports={PublishStatusFeature:ia}});var vl=O((fw,kl)=>{"use strict";var Pu=require("obsidian"),{renderModalHeader:Ru}=Ae(),aa=class extends Pu.Modal{constructor(e,t){super(e),this.onCode=t}onOpen(){let{contentEl:e}=this;e.addClass("stnd-modal"),Ru(e,"Standard Garden: Connection code"),e.createEl("p",{text:"On standard.garden, after you authorize, press \u201CCopy connection code\u201D, then paste it here.",cls:"stnd-modal-detail"});let t=e.createEl("input",{type:"text",placeholder:"Connection code"});t.style.width="100%",t.addEventListener("keydown",o=>{o.key==="Enter"&&r()});let n=e.createEl("div",{cls:"stnd-modal-btns"});n.createEl("button",{text:"Cancel",cls:"stnd-modal-btn-cancel"}).addEventListener("click",()=>this.close());let a=n.createEl("button",{text:"Connect",cls:"mod-cta stnd-modal-btn-confirm"}),r=()=>{let o=t.value.trim();o&&(this.close(),this.onCode(o))};a.addEventListener("click",r),setTimeout(()=>t.focus(),50)}onClose(){this.contentEl.empty()}};kl.exports={ConnectCodeModal:aa}});var ha=O((gw,Al)=>{"use strict";var{parseFolderList:Bu,isInFolderList:Sl}=at(),D=require("obsidian"),{KNOWN_TOKENS:qu,isPublishIntent:Oe,isImageFile:xs,isPdfFile:xl,isAttachmentFile:ra,getMimeType:Uu}=Z(),{StndConfirmModal:oa}=Tn(),{StndPublishModal:ju}=Dr(),{StndAskModal:Ku}=Pr(),{StndShareModal:Vu}=zs(),{SyncProgressModal:El,SyncPreviewModal:Tl,PruneUnpublishedModal:Cl}=qr(),{SYNC_MANAGED_KEYS:Hu,PASSWORD_SENTINEL:Gu,restorePassword:da,canonicalForSync:hn,slugify:X,vaultDate:Nl,stampOnlineMeta:Es,slugPath:Ct,LocalNoteIndex:pn}=ul(),{getNoteFrontmatter:mw,getNoteFrontmatterAsync:la}=Et(),Wu=900*1e3,ca="standard-garden-connect",Ts=null;async function pe(i,e={},t=5){let n=0,s=2e3;for(;;){n++;try{let a=await D.requestUrl({url:i,method:e.method||"GET",headers:e.headers||{},body:e.body,throw:!1}),r=()=>{try{return JSON.parse(a.text||"{}")}catch{return null}};if(a.status===429){if(n>=t)return{...a,ok:!1,json:async()=>r()};let o=a.headers&&(a.headers["retry-after"]||a.headers["Retry-After"]),l=0;if(o){let c=parseInt(o,10);l=isNaN(c)?s:c*1e3}else l=s+Math.random()*1e3,s*=2;console.warn(`Standard: Rate limited (429). Retrying in ${l}ms (attempt ${n}/${t})...`),await new Promise(c=>setTimeout(c,l));continue}return a.status===401&&Ts&&Ts(),{...a,ok:a.status>=200&&a.status<300,json:async()=>r()}}catch(a){if(n>=t)throw a;let r=s+Math.random()*1e3;s*=2,console.warn(`Standard: Network error. Retrying in ${r}ms (attempt ${n}/${t})...`,a),await new Promise(o=>setTimeout(o,r))}}}async function Tt(i,e=null){if(i<=0)return;let t=Date.now();for(;Date.now()-t<i&&!(e&&e.cancelled);){let n=i-(Date.now()-t);await new Promise(s=>setTimeout(s,Math.min(50,n)))}}var ua=class{constructor(e,t){It(this,"isSyncing",!1);It(this,"isDownloading",!1);this.app=e,this.plugin=t,this.syncIntervalTimer=null,this.attachmentCache=new Map,this.noteStatsCache=new Map,this.lastAttachmentUploadTime=0,this.lastPublishTime=0,this.remoteOnly=null,this.lastRemoteOnlyCheck=0}getExcludedFolders(){let e=this.plugin.settings?.excludedFolders;return(this._lastExcludedRaw!==e||!this._cachedExcludedList)&&(this._lastExcludedRaw=e,this._cachedExcludedList=Bu(e)),this._cachedExcludedList}isPathExcluded(e,t=null){let n=t||this.getExcludedFolders();return Sl(e,n)}getPublishableFiles(){let e=this.app.vault.getMarkdownFiles(),t=this.getExcludedFolders();return e.filter(n=>!Sl(n.path,t))}failureMessage(e,t){let n=String(this.lastError||""),s="";if(/offline|network|ERR_INTERNET|ERR_NETWORK|ERR_CONNECTION|ENOTFOUND|ECONNREFUSED|ECONNRESET|ETIMEDOUT|Failed to fetch|timed? ?out/i.test(n))s="You seem to be offline. Check your connection and try again.";else if(/HTTP 401/.test(n))s="Your Garden connection is no longer valid. Reconnect from the Garden panel.";else if(/HTTP 429/.test(n))s="Too many requests. Wait a minute and try again.";else if(/HTTP 413/.test(n))s="This note is too large to publish.";else if(/HTTP 5\d\d/.test(n))s="Standard Garden is having trouble right now. Try again in a few minutes.";else{let a=n.match(/^HTTP \d+: (.+)$/);s=a?a[1]:n}return`Standard: Could not ${e} "${t.basename}".${s?" "+s:""}`}handleAuthFailure(){if(!this.plugin.settings.apiKey)return;let e=Date.now();this._authPromptAt&&e-this._authPromptAt<600*1e3||(this._authPromptAt=e,new oa(this.app,`Standard Garden no longer recognizes this connection.
-
-It may have been removed from your account. Reconnect to keep publishing.`,"Reconnect",()=>this.startConnect()).open())}async load(){Ts=()=>this.handleAuthFailure(),this.plugin.settings.apiKey&&setTimeout(()=>this.refreshRemoteOnly(!0),8e3),this.plugin.settings.autoSync&&this.plugin.settings.apiKey&&setTimeout(()=>{this.pollRemoteChanges()},5e3),this.setupAutoSyncInterval(),this.plugin.registerEvent(this.app.vault.on("rename",(e,t)=>this.onNoteRenamed(e,t)))}async onNoteRenamed(e,t){var f;if(!e?.path?.endsWith(".md"))return;let n=(f=this.plugin.settings).pendingSlugMoves||(f.pendingSlugMoves={}),s=n[t];s&&delete n[t];let a=this.app.metadataCache.getFileCache(e)?.frontmatter||{},r=t.split("/").pop().replace(/\.md$/,""),o=X(r);if(X(e.basename)===o){s&&(n[e.path]=s,await this.plugin.saveSettings());return}let c=a.permalink??a.slug,d=c!=null?String(c).replace(/^\/+|\/+$/g,""):"",u=String(a["garden-url"]||"").match(/\/@[^/]+\/(.+?)\/?$/),h=u?decodeURIComponent(u[1]):"",m=s||h||d||o;if(!(!d||d===o||d==="readme")){s&&(n[e.path]=s,await this.plugin.saveSettings());return}(a["garden-url"]||s)&&(n[e.path]=m,await this.plugin.saveSettings()),await this.app.fileManager.processFrontMatter(e,g=>{delete g.permalink,delete g.slug,delete g["garden-url"],g.title&&X(g.title)===o&&(g.title=e.basename)})}unload(){Ts=null,this.syncIntervalTimer&&(clearInterval(this.syncIntervalTimer),this.syncIntervalTimer=null)}setupAutoSyncInterval(){if(this.syncIntervalTimer&&(clearInterval(this.syncIntervalTimer),this.syncIntervalTimer=null),!!this.plugin.settings.autoSync&&this.plugin.settings.apiKey){let t=window.setInterval(()=>{this.pollRemoteChanges()},3e5);this.syncIntervalTimer=t,this.plugin.registerInterval(t)}}async refreshRemoteOnly(e=!1){if(!this.plugin.settings.apiKey){this.remoteOnly=null;return}let t=Date.now();if(!(!e&&t-this.lastRemoteOnlyCheck<12e4)){this.lastRemoteOnlyCheck=t;try{let n=await pe(`${this.plugin.settings.apiUrl}/publish`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}});if(!n.ok)return;let s=await n.json(),a=new pn(this.app,this.getPublishableFiles(),this.plugin.settings.pendingSlugMoves),r=(s.notes||[]).filter(l=>!a.findMatchForRemote(l)),o=(this.remoteOnly?.length??-1)!==r.length;this.remoteOnly=r,o&&typeof this.plugin.panel?.render=="function"&&this.plugin.panel.render()}catch{}}}async pollRemoteChanges(){if(this.plugin.settings.apiKey){this.refreshRemoteOnly();try{let e=this.app.workspace.getActiveFile(),{PublishStatusFeature:t}=un(),n=this.plugin.features.find(s=>s instanceof t);n&&e&&await n.triggerStatusCheck(e)}catch{}}}checkApiKeyAndShowModal(){return this.plugin.settings.apiKey?!0:(new oa(this.app,`You're not connected to Standard Garden yet.
-Connect your account to publish notes.`,"Connect",()=>this.startConnect()).open(),!1)}async verifyApiKey(e,t){if(!this.plugin.settings.apiKey){this.plugin.settings.apiUsername="",await this.plugin.saveSettings(),this.plugin.updateRibbonIconsVisibility(),t&&t();return}try{let n=await D.requestUrl({url:`${this.plugin.settings.apiUrl}/me`,headers:{"x-api-key":this.plugin.settings.apiKey},throw:!1});if(n.status>=200&&n.status<300){let s=n.json;this.plugin.settings.apiUsername=s.username||"",await this.plugin.saveSettings(),this.plugin.updateRibbonIconsVisibility(),e&&e.setText(`\u2713 @${s.username}`)}else this.plugin.settings.apiUsername="",await this.plugin.saveSettings(),this.plugin.updateRibbonIconsVisibility(),e&&e.setText("\u2717 Invalid key")}catch{e&&e.setText("\u2717 Could not connect")}t&&t()}startConnect(){let e=(this.plugin.settings.apiUrl||"https://standard.garden/api").replace(/\/api\/?$/,""),t=typeof crypto<"u"&&crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),s=>s.toString(16).padStart(2,"0")).join("");this._connectState=t,this._connectExpires=Date.now()+Wu;try{this.plugin.app.saveLocalStorage(ca,JSON.stringify({state:t,expires:this._connectExpires}))}catch{}let n=`${e}/connect/obsidian?state=${encodeURIComponent(t)}&device=${encodeURIComponent(this.getDeviceId())}`;this._openExternal(n),new D.Notice("Garden: finish connecting in your browser, then come back here.")}getDeviceId(){let e="standard-garden-device-id",t=a=>typeof a=="string"&&/^[A-Za-z0-9_-]{6,32}$/.test(a),n=this.plugin.app,s=null;try{s=n.loadLocalStorage(e)}catch{}if(!t(s)){s=Array.from(crypto.getRandomValues(new Uint8Array(12)),a=>"abcdefghijklmnopqrstuvwxyz0123456789"[a%36]).join("");try{n.saveLocalStorage(e,s)}catch{}}return s}_openExternal(e){if(D.Platform.isDesktop)try{require("electron").shell.openExternal(e);return}catch{}window.open(e,"_blank")}async handleConnectCallback(e){let t=e&&e.key,n=e&&e.username||"",s=e&&e.state||"";if(!t){new D.Notice("Garden: connection cancelled (missing key).");return}if(!this._connectState)try{let c=JSON.parse(this.plugin.app.loadLocalStorage(ca)||"null");c&&c.state&&c.expires&&(this._connectState=c.state,this._connectExpires=c.expires)}catch{}let a=this._connectState,r=this._connectExpires&&Date.now()<this._connectExpires;if(!a||!r){this._connectState=null,new D.Notice("Garden: that connection link was not started from Obsidian, or it expired. Use \u201CConnect to Garden\u201D and try again.");return}if(s!==a){new D.Notice("Garden: connection skipped (invalid token).");return}this._connectState=null,this._connectExpires=0;try{this.plugin.app.saveLocalStorage(ca,"")}catch{}this.plugin.settings.apiKey=t,this.plugin.settings.apiUsername=n,await this.plugin.saveSettings(),await this.verifyApiKey(null,()=>{this.plugin.settingTab&&this.plugin.settingTab.display()}),this.plugin.panel?.render?.(),this.plugin.publishStatus?.refreshAll?.();let o=this.plugin.settings.apiUsername||n,l=this.plugin.settings.firstPublishDone?"":" Open a note and press Publish to plant your first one.";new D.Notice((o?`Garden: connected as @${o} \u2713`:"Garden: connected \u2713")+l,8e3)}promptConnectCode(){let{ConnectCodeModal:e}=vl();new e(this.plugin.app,t=>{let n;try{let s=atob(t.replace(/-/g,"+").replace(/_/g,"/"));n=JSON.parse(decodeURIComponent(escape(s)))}catch{new D.Notice("Garden: that code is not valid. Copy it again from the connection page.");return}this.handleConnectCallback(n)}).open()}isUnchangedSinceSync(e,t,n){if(typeof n?.content!="string"||hn(t,n.slug)!==hn(n.content,n.slug))return!1;let s=n.updated_at?new Date(n.updated_at).getTime():0,a=this.plugin.settings.syncedAt?.[e.path]??s;if(!a)return!1;let r=this.app.metadataCache.getFileCache(e);for(let o of[...r?.embeds||[],...r?.links||[]]){let l=String(o.link||"").split("#")[0];if(!l)continue;let c=this.app.metadataCache.getFirstLinkpathDest(l,e.path);if(c?.stat&&c.path!==e.path&&c.stat.mtime>a)return!1}return!0}async buildSyncPreview(e){let t=this.plugin.settings.syncDirection,n=[],s=0,a=(r,o,l="",c=!0)=>n.push({task:r,group:o,detail:l,checked:c});for(let r of e){let{file:o,remoteNote:l}=r;if(r.type==="remote_only")a(r,"create",r.slug);else if(r.type==="local_draft_remote_exists"){let c=new Date(l.updated_at).getTime()||0;t==="2way"&&c>(o.stat?.mtime||0)+5e3?a(r,"pull","online edit is newer; note is set to publish"):a(r,"remove",`/${l?.slug||r.slug} \u2014 this note is a draft here`,!1)}else if(r.type==="local_published"){let c=this.app.metadataCache.getFileCache(o)?.frontmatter||{};if(!l)c["garden-url"]==null?a(r,"publish",`/${r.slug}`):t==="1way"?a(r,"publish",`/${r.slug} \u2014 deleted online, sent again`):a(r,"local","its online page was deleted");else{let d=await this.app.vault.read(o);this.isUnchangedSinceSync(o,d,l)?s++:t==="2way"&&(new Date(l.updated_at).getTime()||0)>(o.stat?.mtime||0)+5e3?a(r,"pull","online copy is newer"):a(r,"update",`/${l.slug}`)}}}return{rows:n,upToDate:s}}async readStamped(e){let t=this.app.metadataCache.getFileCache(e)?.frontmatter||{};return(!Oe(t)||t.created==null||t.modified==null||t.visibility==null)&&await this.app.fileManager.processFrontMatter(e,s=>Es(s,{created:e.stat?.ctime,modified:e.stat?.mtime})),await this.app.vault.read(e)}markSynced(e){let t=this.plugin.settings;t.syncedAt||(t.syncedAt={}),t.syncedAt[e.path]=Date.now(),clearTimeout(this._syncedAtTimer),this._syncedAtTimer=setTimeout(()=>this.plugin.saveSettings(),1e3)}async syncAllPublished(){if(this.isSyncing){new D.Notice("Garden: a sync is already running. Please wait.");return}this.isSyncing=!0;try{await this.runSyncAllPublished()}finally{this.isSyncing=!1}}async runSyncAllPublished(){if(!this.checkApiKeyAndShowModal()||!await this.ensureUsername())return;let e=this.getPublishableFiles(),t=(this.plugin.settings.keyPrefix||"")+this.plugin.settings.publishKey;try{let n=await pe(`${this.plugin.settings.apiUrl}/publish?includeContent=true`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}}),s=[];n.ok?s=(await n.json()).notes||[]:console.warn("Standard : Impossible de r\xE9cup\xE9rer la liste distante pour la r\xE9conciliation.");let a=new Map(s.map(x=>[x.slug,x])),r=new Map(s.filter(x=>x.nano_id).map(x=>[x.nano_id,x])),o=new Map;for(let x of s)if(x.title){let w=X(x.title);w&&!o.has(w)&&o.set(w,x)}let l=new pn(this.app,e,this.plugin.settings.pendingSlugMoves),c=(x,w)=>{if(w["garden-short"]){let M=String(w["garden-short"]).match(/stnd\.gd\/([a-zA-Z0-9_-]+)/);if(M&&r.has(M[1]))return r.get(M[1])}let E=w.permalink??w.slug;if(E!=null){let M=String(E).replace(/^\/+|\/+$/g,""),F=M===""?"~root":M;if(a.has(F))return a.get(F);if(o.has(F))return o.get(F)}let N=X(x.basename);if(a.has(N))return a.get(N);if(o.has(N))return o.get(N);if(w.title){let M=X(w.title);if(a.has(M))return a.get(M);if(o.has(M))return o.get(M)}return null},d=new Set,u=[];for(let x of e){let w=this.app.metadataCache.getFileCache(x)?.frontmatter||{},E=w.permalink??w.slug,N=X(x.basename),M=E!=null?String(E).replace(/^\/+|\/+$/g,""):N,F=M===""?"~root":M,_=Oe(w),B=w["garden-url"]!=null,U=c(x,w);U&&d.add(U),_?u.push({type:"local_published",file:x,remoteNote:U,slug:F,name:x.basename}):U?u.push({type:"local_draft_remote_exists",file:x,remoteNote:U,slug:F,name:x.basename}):B&&this.plugin.settings.syncDirection==="2way"&&u.push({type:"local_published",file:x,remoteNote:U,slug:F,name:x.basename})}if(this.plugin.settings.syncDirection==="2way")for(let x of s)!d.has(x)&&!l.findMatchForRemote(x)&&u.push({type:"remote_only",file:null,remoteNote:x,slug:x.slug,name:x.title||x.slug});if(u.length===0){new D.Notice("Standard: No notes to sync.");return}let h=await this.buildSyncPreview(u);if(h.rows.length){let x=await new Promise(E=>new Tl(this.app,h.rows,h.upToDate,E).open());if(!x){new D.Notice("Standard: sync cancelled, nothing was changed.");return}let w=new Set(h.rows.map(E=>E.task));u=u.filter(E=>!w.has(E)||x.has(E))}if(u.length===0){new D.Notice("Standard: nothing selected, nothing was changed.");return}let m={toPublish:u.filter(x=>x.type==="local_published").length,toUnpublish:u.filter(x=>x.type==="local_draft_remote_exists").length,toCreate:u.filter(x=>x.type==="remote_only").length},p=new El(this.app,u.length,m);p.open();let f=0,g=0,b=0,y=0,k=0,v=0,T=0,C={imagesChecked:0,imagesReused:0,imagesUploaded:0,imagesFailed:0,failedImages:[]},I=new Set;for(let x of u){if(p.cancelled||(p.update({index:T,current:x.name,synced:f,pulled:g,created:b,unpublished:y,skipped:k,failed:v}),p.cancelled))break;try{if(x.type==="local_published"){let{file:w,remoteNote:E}=x,M=(this.app.metadataCache.getFileCache(w)?.frontmatter||{})["garden-url"]!=null;if(E){let F=await this.readStamped(w),_=this.isUnchangedSinceSync(w,F,E),B=_?null:await this.uploadContentImages(F,w,!0,C,p,I),U=null;if(!_){let W=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(B));U=Array.from(new Uint8Array(W)).map(ce=>ce.toString(16).padStart(2,"0")).join("")}if(_||E.hash===U)_||this.markSynced(w),k++,p.recordResult("skipped",w.basename);else if(this.plugin.settings.syncDirection==="1way"){let W=Date.now()-this.lastPublishTime;if(W<1100&&await Tt(1100-W,p),p.cancelled)break;let Ne=await this.publishNote(w,!0,B);this.lastPublishTime=Date.now(),Ne?(f++,p.recordResult("synced",w.basename)):(v++,p.recordResult("failed",w.basename,this.lastError||"Publish error"))}else{let W=w.stat?.mtime||0;if((new Date(E.updated_at).getTime()||0)>W+5e3)await this.app.vault.modify(w,da(await this.app.vault.read(w),E.content)),g++,p.recordResult("pulled",w.basename);else{let ce=Date.now()-this.lastPublishTime;if(ce<1100&&await Tt(1100-ce,p),p.cancelled)break;let it=await this.publishNote(w,!0,B);this.lastPublishTime=Date.now(),it?(f++,p.recordResult("synced",w.basename)):(v++,p.recordResult("failed",w.basename,this.lastError||"Publish error"))}}}else if(M)if(this.plugin.settings.syncDirection==="1way"){let F=await this.readStamped(w),_=await this.uploadContentImages(F,w,!0,C,p,I),B=Date.now()-this.lastPublishTime;if(B<1100&&await Tt(1100-B,p),p.cancelled)break;let U=await this.publishNote(w,!0,_);this.lastPublishTime=Date.now(),U?(f++,p.recordResult("synced",w.basename)):(v++,p.recordResult("failed",w.basename,this.lastError||"Publish error"))}else await this.app.fileManager.processFrontMatter(w,F=>{F[t]=!1,delete F["garden-url"],delete F["garden-short"]}),y++,p.recordResult("unpublished",w.basename);else{let F=await this.readStamped(w),_=await this.uploadContentImages(F,w,!0,C,p,I),B=Date.now()-this.lastPublishTime;if(B<1100&&await Tt(1100-B,p),p.cancelled)break;let U=await this.publishNote(w,!0,_);this.lastPublishTime=Date.now(),U?(f++,p.recordResult("synced",w.basename)):(v++,p.recordResult("failed",w.basename,this.lastError||"Publish error"))}}else if(x.type==="local_draft_remote_exists"){let{file:w,remoteNote:E}=x,N=w.stat?.mtime||0,M=new Date(E.updated_at).getTime()||0;if(this.plugin.settings.syncDirection==="2way"&&M>N+5e3)await this.app.vault.modify(w,da(await this.app.vault.read(w),E.content)),await this.app.fileManager.processFrontMatter(w,_=>{Oe(_)||(_.publish=!0),"status"in _&&delete _.status,_["garden-url"]=this.getLiveUrl(w),E.nano_id&&(_["garden-short"]=`https://stnd.gd/${E.nano_id}`),_.created!=null&&E.created_at&&(_.created=E.created_at),_.modified!=null&&E.updated_at&&(_.modified=E.updated_at)}),g++,p.recordResult("pulled",w.basename);else{let _=x.remoteNote?.slug||x.slug,B=Date.now()-this.lastPublishTime;if(B<1100&&await Tt(1100-B,p),p.cancelled)break;let U=await this.unpublishNote(w,_);this.lastPublishTime=Date.now(),U?(y++,p.recordResult("unpublished",w.basename)):(v++,p.recordResult("failed",w.basename,this.lastError||"Unpublish error"))}}else if(x.type==="remote_only"){let{remoteNote:w,slug:E}=x,N=(w.title||E).replace(/[\\\/:\*\?"<>\|]/g,"-").trim();N||(N="Sans titre");let M=`${N}.md`,F=1;for(;this.app.vault.getAbstractFileByPath(M);)M=`${N} (${F}).md`,F++;let _=await this.app.vault.create(M,w.content);await this.app.fileManager.processFrontMatter(_,B=>{Oe(B)||(B.publish=!0),"status"in B&&delete B.status,B["garden-url"]=this.getLiveUrl(_),B.permalink=w.slug,w.nano_id&&(B["garden-short"]=`https://stnd.gd/${w.nano_id}`),B.created!=null&&w.created_at&&(B.created=w.created_at),B.modified!=null&&w.updated_at&&(B.modified=w.updated_at)}),b++,p.recordResult("created",_.basename)}}catch(w){console.error(`Standard : Erreur lors de la synchronisation de ${x.name}:`,w),v++,p.recordResult("failed",x.name)}T++,p.update({index:T,current:x.name,synced:f,pulled:g,created:b,unpublished:y,skipped:k,failed:v})}let S=s.length+f-y;p.done({synced:f,pulled:g,created:b,unpublished:y,skipped:k,failed:v,notesOnline:S,stats:C}),this.refreshRemoteOnly(!0),new D.Notice(`Garden: sync ${p.cancelled?"cancelled":"finished"}. ${f+g+b+y} action(s), ${k} unchanged, ${v} failed.`)}catch(n){console.error("Standard : Erreur globale lors de la synchronisation en lot :",n),new D.Notice("Standard: Sync failed.")}}async downloadNewOnlineNotes(){if(this.checkApiKeyAndShowModal()){if(this.isDownloading){new D.Notice("Garden: a download is already running. Please wait.");return}this.isDownloading=!0;try{await this.runDownloadNewOnlineNotes()}finally{this.isDownloading=!1}}}async runDownloadNewOnlineNotes(){let e=this.getPublishableFiles(),t=(this.plugin.settings.keyPrefix||"")+this.plugin.settings.publishKey;try{let n=await pe(`${this.plugin.settings.apiUrl}/publish?includeContent=true`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}}),s=[];if(n.ok)s=(await n.json()).notes||[];else{new D.Notice("Garden: Failed to fetch online notes list.");return}let a=new pn(this.app,e,this.plugin.settings.pendingSlugMoves),r=[],o=[];for(let d of s){let u=a.findMatchForRemote(d);u?o.push({remoteNote:d,file:u}):r.push(d)}for(let{remoteNote:d,file:u}of o)await this.app.fileManager.processFrontMatter(u,h=>{"status"in h&&delete h.status,h["garden-url"]||(h["garden-url"]=this.getLiveUrl(u)),!h.permalink&&d.slug&&d.slug!==X(u.basename)&&(h.permalink=d.slug),d.nano_id&&!h["garden-short"]&&(h["garden-short"]=`https://stnd.gd/${d.nano_id}`),h.created!=null&&d.created_at&&(h.created=d.created_at),h.modified!=null&&d.updated_at&&(h.modified=d.updated_at)});if(r.length===0){new D.Notice(o.length>0?`Garden: all ${o.length} notes are already in your vault (metadata synced).`:"Garden: no new online notes to download."),this.refreshRemoteOnly(!0);return}let l=0,c=new D.Notice(`Garden: downloading ${r.length} note(s)\u2026`,0);for(let d of r){c.setMessage(`Garden: downloading ${l+1} of ${r.length}\u2026`);let u=(d.title||d.slug).replace(/[\\\/:\*\?"<>\|]/g,"-").trim();u||(u="Untitled");let h=`${u}.md`,m=1;for(;this.app.vault.getAbstractFileByPath(h);)h=`${u} (${m}).md`,m++;let p=await this.app.vault.create(h,d.content);await this.app.fileManager.processFrontMatter(p,f=>{Oe(f)||(f.publish=!0),"status"in f&&delete f.status,f["garden-url"]=this.getLiveUrl(p),f.permalink=d.slug,d.nano_id&&(f["garden-short"]=`https://stnd.gd/${d.nano_id}`),Es(f,{created:d.created_at,modified:d.updated_at,visibility:d.visibility})}),this.markSynced(p),l++}c.hide(),new D.Notice(`Garden: Downloaded ${l} new note(s) successfully!`),this.refreshRemoteOnly(!0)}catch(n){console.error("Garden: Error during downloading online notes:",n),new D.Notice("Garden: Failed to download online notes.")}}async publishCurrentNote(){if(!this.checkApiKeyAndShowModal())return;let e=this.app.workspace.getActiveFile();if(!e){new D.Notice("Standard: No active note to publish.");return}if(this.isPathExcluded(e.path)){new D.Notice(`Standard: this note is in a folder excluded from publishing (${e.path}).`);return}let t=await this.publishWithCheck(e);t===!0?(new D.Notice(`Standard: "${e.basename}" published.`),this.plugin.settings.openAfterPublish&&this.viewLiveVersion(e)):t===!1&&new D.Notice(this.failureMessage("publish",e),8e3)}async unpublishCurrentNote(){if(!this.checkApiKeyAndShowModal())return;let e=this.app.workspace.getActiveFile();if(!e){new D.Notice("Standard: No active note to unpublish.");return}let t=await this.deleteOnlineVersion(e);t===!0?new D.Notice(`Standard: "${e.basename}" removed from the garden.`):t===!1&&new D.Notice(this.failureMessage("unpublish",e),8e3)}async cleanUnpublishedNotes(){if(this.checkApiKeyAndShowModal()){new D.Notice("Standard: Looking for notes to unpublish...");try{let e=await pe(`${this.plugin.settings.apiUrl}/publish`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}}),t=[];if(e.ok)t=(await e.json()).notes||[];else{new D.Notice("Standard: Could not fetch the online notes.");return}let n=this.getPublishableFiles(),s=new pn(this.app,n,this.plugin.settings.pendingSlugMoves),a=(this.plugin.settings.keyPrefix||"")+this.plugin.settings.publishKey,r=[],o=new Set;for(let l of t){let c=s.findMatchForRemote(l),d=l.slug||"~root";if(!c)r.push({slug:d,title:l.title||l.slug||"Sans titre",file:null,reason:"orphan"});else{o.add(c);let u=this.app.metadataCache.getFileCache(c)?.frontmatter||{};Oe(u)||r.push({slug:d,title:c.basename,file:c,reason:"draft"})}}for(let l of n){if(o.has(l))continue;let c=this.app.metadataCache.getFileCache(l)?.frontmatter||{};if(!Oe(c)&&(c["garden-url"]||c["garden-short"])){let d=c.permalink??c.slug,u=X(l.basename),h=d!=null?String(d).replace(/^\/+|\/+$/g,""):u,m=h===""?"~root":h;r.push({slug:m,title:l.basename,file:l,reason:"stale_local"})}}if(r.length===0){new D.Notice("Standard: No unpublished notes to clean up. Your garden is perfectly in sync!");return}new Cl(this.app,this,r).open()}catch(e){console.error("Standard : Erreur lors du nettoyage :",e),new D.Notice("Standard: Could not search the notes.")}}}getGardenDomain(){try{let e=this.app.vault.getMarkdownFiles();for(let t of e){let s=this.app.metadataCache.getFileCache(t)?.frontmatter||{};if((s.permalink==="/"||s.permalink==="index"||t.basename.toLowerCase()==="index")&&rawDomain)return String(rawDomain).trim().replace(/^https?:\/\//,"").replace(/\/$/,"")}}catch(e){console.error("Standard: Error scanning for garden-domain:",e)}return null}buildLiveUrlForSlug(e){let t=String(e||"").replace(/^\/+|\/+$/g,""),n=t==="~root"?"":t,s=this.getGardenDomain();if(s)return n===""?`https://${s}`:`https://${s}/${n}`;let a="https://standard.garden";return n===""?`${a}/@${this.plugin.settings.apiUsername}`:`${a}/@${this.plugin.settings.apiUsername}/${n}`}getLiveUrl(e){let t=this.app.metadataCache.getFileCache(e)?.frontmatter||{},n=t.permalink??t.slug,s=X(e.basename);if(n!=null){let a=String(n).replace(/^\/+|\/+$/g,"");if(!(a.toLowerCase()==="readme"&&s!=="readme"))return this.buildLiveUrlForSlug(a)}if(t["garden-url"]){let a=String(t["garden-url"]).trim();if(!(/\/readme\/?$/i.test(a)&&s!=="readme"))return a}return this.buildLiveUrlForSlug(s)}viewLiveVersion(e){let t=e||this.app.workspace.getActiveFile();if(!t){new D.Notice("Standard: No active note.");return}let n=this.getLiveUrl(t);this.plugin.settings.openInObsidianWeb?this.app.workspace.getLeaf("split","vertical").setViewState({type:"webviewer",state:{url:n}}):this._openExternal(n)}copyLiveUrl(e){let t=e||this.app.workspace.getActiveFile();if(!t){new D.Notice("Standard: No active note.");return}let n=this.getLiveUrl(t);navigator.clipboard.writeText(n),new D.Notice("Standard: Public URL copied to the clipboard.")}copyShortUrl(e){let t=e||this.app.workspace.getActiveFile();if(!t){new D.Notice("Standard: No active note.");return}let n=this.app.metadataCache.getFileCache(t)?.frontmatter||{},s=n["garden-short"]??n.garden_short??n.short_url;s?(navigator.clipboard.writeText(String(s).trim()),new D.Notice("Standard: Short URL copied to the clipboard.")):this.copyLiveUrl(t)}shareCurrentNote(e){let t=e||this.app.workspace.getActiveFile();if(!t){new D.Notice("Standard: No active note.");return}let n=this.getLiveUrl(t);new Vu(this.app,t.basename,n).open()}async setNoteVisibility(e,t){let n=t||this.app.workspace.getActiveFile();if(!n||n.extension!=="md"){new D.Notice("Standard: Open a Markdown note.");return}await this.app.fileManager.processFrontMatter(n,s=>{s.visibility=e}),new D.Notice(`Standard: Visibility set to "${e}".`)}async cycleNoteVisibility(e){let t=e||this.app.workspace.getActiveFile();if(!t||t.extension!=="md"){new D.Notice("Standard: Open a Markdown note.");return}let n=this.app.metadataCache.getFileCache(t),s=String(n?.frontmatter?.visibility||"public").toLowerCase().trim(),a=["public","unlisted","private"],r=a.indexOf(s),o=a[(r+1)%a.length];await this.setNoteVisibility(o,t)}stripFrontmatter(e){return e?e.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/,""):""}extractMarkdownSubpath(e,t){if(!e||!t)return e;let n=t.trim();if(!n)return e;if(n.startsWith("^")){let c=n.slice(1),d=e.split(`
-`),u=[],h=!1;for(let m=0;m<d.length;m++)if(d[m].includes(`^${c}`)){h=!0;let p=m;for(;p>0&&d[p-1].trim()!==""&&!d[p-1].startsWith("#");)p--;let f=m;for(;f<d.length-1&&d[f+1].trim()!==""&&!d[f+1].startsWith("#");)f++;for(let g=p;g<=f;g++)u.push(d[g].replace(new RegExp(`\\s*\\^${c}\\s*$`),""));break}return h?u.join(`
-`).trim():e}let s=n.replace(/^#+/,"").trim().toLowerCase(),a=e.split(`
-`),r=!1,o=0,l=[];for(let c=0;c<a.length;c++){let d=a[c],u=d.match(/^(#{1,6})\s+(.+)$/);if(u){let h=u[1].length,m=u[2].replace(/[#*`_\[\]]/g,"").trim().toLowerCase();if(r){if(h<=o)break;l.push(d)}else(m===s||m.startsWith(s))&&(r=!0,o=h,l.push(d))}else r&&l.push(d)}return r&&l.length>0?l.join(`
-`).trim():e}async resolveNoteTransclusions(e,t,n=0,s=new Set){if(!e||n>5)return e;let a=t?t.path:"",r=new Set(s);a&&r.add(a);let o=/!\[\[([^\]]+)\]\]/g,l=[...e.matchAll(o)];if(l.length===0)return e;let c=e;for(let d of l){let u=d[0],h=d[1],[m]=h.split("|"),p=m.trim();if(ra(p)||xs(p)||xl(p))continue;let f=p.indexOf("#"),g=f!==-1?p.slice(0,f).trim():p,b=f!==-1?p.slice(f+1).trim():null,y=null;if(g?y=this.app.metadataCache.getFirstLinkpathDest(g,a):t&&(y=t),!(!y||y.extension!=="md")){if(r.has(y.path)&&n>0&&!b){console.warn(`Standard: Circular transclusion detected for ${y.path}`),c=c.replace(u,"");continue}try{let k=await this.app.vault.read(y),v=this.stripFrontmatter(k);b&&(v=this.extractMarkdownSubpath(v,b));let T=new Set(r);T.add(y.path);let C=await this.resolveNoteTransclusions(v,y,n+1,T);c=c.replace(u,C.trim())}catch(k){console.warn(`Standard: Error resolving transclusion ${u}:`,k)}}}return c}async uploadContentImages(e,t,n=!1,s=null,a=null,r=null){if(!this.plugin.settings.apiKey)return e;let o=await this.resolveNoteTransclusions(e,t),l=new Map,c=async p=>{if(a&&a.cancelled)return null;if(l.has(p.path))return l.get(p.path);try{let f=p.stat?.mtime||0,g=p.stat?.size||0,b=p.name.split(".").pop()?.toLowerCase()||"bin",y="",k="",v=this.attachmentCache?.get(p.path);if(v&&v.mtime===f&&v.size===g&&v.contentHash)y=v.contentHash,k=v.cdnUrl;else{let U=await this.app.vault.readBinary(p),W=await crypto.subtle.digest("SHA-256",U);y=Array.from(new Uint8Array(W)).map(ce=>ce.toString(16).padStart(2,"0")).join("")}if(r&&r.has(y)&&k)return l.set(p.path,k),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesReused=(s.imagesReused||0)+1),k;let T=`${this.plugin.settings.apiUrl}/publish/attachment?hash=${y}&ext=${b}`,C=await pe(T,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}});if(C.status>=200&&C.status<300){let U=await C.json();if(U?.exists&&U.url)return k=new URL(U.url,this.plugin.settings.apiUrl).href,this.attachmentCache&&this.attachmentCache.set(p.path,{mtime:f,size:g,contentHash:y,cdnUrl:k}),r&&r.add(y),l.set(p.path,k),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesReused=(s.imagesReused||0)+1),k}if(n){let U=Date.now()-this.lastAttachmentUploadTime;if(U<2e3&&await Tt(2e3-U,a),a&&a.cancelled)return null}let I=await this.app.vault.readBinary(p),S="----ObsidianBoundary"+Math.random().toString(36).substring(2),x=[`--${S}`,`Content-Disposition: form-data; name="file"; filename="${p.name}"`,`Content-Type: ${Uu(p.name)}`,"",""].join(`\r
-`),w=`\r
---${S}--`,E=new Uint8Array(I),N=new TextEncoder().encode(x),M=new TextEncoder().encode(w),F=new Uint8Array(N.length+E.byteLength+M.length);F.set(N,0),F.set(E,N.length),F.set(M,N.length+E.byteLength);let _=await pe(`${this.plugin.settings.apiUrl}/publish/attachment`,{method:"POST",headers:{"x-api-key":this.plugin.settings.apiKey,"Content-Type":`multipart/form-data; boundary=${S}`},body:F.buffer});if(this.lastAttachmentUploadTime=Date.now(),_.status<200||_.status>=300){let U=`HTTP ${_.status}`;try{let W=await _.json();W?.error&&(U=W.error)}catch{}return console.warn(`Standard: Failed to upload ${p.name}: ${U}`,_.status),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesFailed=(s.imagesFailed||0)+1,s.failedImages&&s.failedImages.push({name:p.name,detail:U})),null}let B=await _.json();return B?.url?(k=new URL(B.url,this.plugin.settings.apiUrl).href,this.attachmentCache&&this.attachmentCache.set(p.path,{mtime:f,size:g,contentHash:y,cdnUrl:k}),r&&r.add(y),l.set(p.path,k),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesUploaded=(s.imagesUploaded||0)+1),k):(console.warn(`Standard: ${p.name} accepted by the server without a URL in return`,B),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesFailed=(s.imagesFailed||0)+1,s.failedImages&&s.failedImages.push({name:p.name,detail:"Server response without a URL"})),null)}catch(f){return console.warn(`Standard: Error uploading ${p.name}`,f),s&&(s.imagesChecked=(s.imagesChecked||0)+1,s.imagesFailed=(s.imagesFailed||0)+1,s.failedImages&&s.failedImages.push({name:p.name,detail:f.message||String(f)})),null}},d=o,u=/!\[\[([^\]]+)\]\]/g;for(let p of[...d.matchAll(u)]){let f=p[1],g=f.split("|")[0].trim();if(!ra(g))continue;let b=this.app.metadataCache.getFirstLinkpathDest(g,t.path);if(!b)continue;let y=await c(b);if(!y)continue;let k=f.includes("|")?f.split("|")[1]:b.basename;if(xs(g))d=d.replaceAll(p[0],`![${k}](${y})`);else if(xl(g))d=d.replaceAll(p[0],`[${k}](${y} "pdf-embed")`);else{let v=`${y}?download=${encodeURIComponent(b.name)}`;d=d.replaceAll(p[0],`[${k}](${v})`)}}let h=/(^|[^!])\[\[([^\]]+)\]\]/g;for(let p of[...d.matchAll(h)]){let f=p[2],g=f.split("|")[0].trim();if(!ra(g)||xs(g))continue;let b=this.app.metadataCache.getFirstLinkpathDest(g,t.path);if(!b)continue;let y=await c(b);if(!y)continue;let k=f.includes("|")?f.split("|")[1]:b.name,v=`${y}?download=${encodeURIComponent(b.name)}`;d=d.replaceAll(p[0],`${p[1]}[${k}](${v})`)}let m=/!\[([^\]]*)\]\(([^)]+)\)/g;for(let p of[...d.matchAll(m)]){let f=p[2];if(/^https?:\/\//.test(f)||!xs(f))continue;let g=decodeURIComponent(f),b=this.app.vault.getFileByPath(g)||this.app.metadataCache.getFirstLinkpathDest(g,t.path);if(!b)continue;let y=await c(b);y&&(d=d.replaceAll(p[0],`![${p[1]}](${y})`))}return d}async publishNote(e,t=!1,n=null){var s;if(this.lastError=null,this.isPathExcluded(e.path))return this.lastError="Folder is excluded from publication",!1;try{let a=n!==null?n:await this.uploadContentImages(await this.readStamped(e),e,t),r=this.app.metadataCache.getFileCache(e)?.frontmatter||{},o=r.permalink??r.slug,l=X(e.basename);if(o!=null&&String(o).trim().toLowerCase()==="readme"&&l!=="readme"){let y=(s=this.plugin.settings).pendingSlugMoves||(s.pendingSlugMoves={});y[e.path]||(y[e.path]="readme"),o=null}let c=o!=null?String(o).replace(/^\/+|\/+$/g,""):l,d=c===""?"~root":c,u=r.created||(e.stat?.ctime?new Date(e.stat.ctime).toISOString():new Date().toISOString()),h=r.modified||(e.stat?.mtime?new Date(e.stat.mtime).toISOString():new Date().toISOString()),m=String(r["garden-short"]||"").match(/stnd\.gd\/([A-Za-z0-9_-]+)/),p=m?m[1]:void 0,f=await pe(`${this.plugin.settings.apiUrl}/publish/${Ct(d)}`,{method:"PUT",headers:{"Content-Type":"application/json","x-api-key":this.plugin.settings.apiKey},body:JSON.stringify({title:e.basename,content:a,slug:d,nano_id:p,created_at:u,updated_at:h})});if(f.status<200||f.status>=300){let y=`HTTP ${f.status}`;try{let k=JSON.parse(f.text||"{}");k.error&&(y+=`: ${k.error}`)}catch{f.text&&(y+=`: ${f.text.slice(0,80)}`)}return this.lastError=y,console.error(`Standard: Publish failed for ${e.basename}:`,f.status,f.text),!1}let g=await f.json().catch(()=>null);await this.app.fileManager.processFrontMatter(e,y=>{delete y.published,delete y.url_public,c!==""&&(y.permalink=c),y["garden-url"]=this.buildLiveUrlForSlug(c),g&&g.nano_id&&(y["garden-short"]=`https://stnd.gd/${g.nano_id}`),Es(y),y.modified=Nl(Date.now())});let b=this.plugin.settings.pendingSlugMoves?.[e.path];if(b){if(b!==d)try{await pe(`${this.plugin.settings.apiUrl}/publish/${Ct(b)}`,{method:"DELETE",headers:{"x-api-key":this.plugin.settings.apiKey}})}catch(y){console.error(`Standard: could not remove old address ${b}:`,y)}delete this.plugin.settings.pendingSlugMoves[e.path],await this.plugin.saveSettings()}return this.markSynced(e),!0}catch(a){return this.lastError=a.message||String(a),console.error(`Standard: Publish error for ${e.basename}:`,a),!1}}async unpublishNote(e,t=null){this.lastError=null;try{let n=t;if(!n&&e){let a=await la(this.app,e),r=a.permalink??a.slug,o=X(e.basename),l=r!=null?String(r).replace(/^\/+|\/+$/g,""):o;n=l===""?"~root":l}if(!n)return!1;let s=await pe(`${this.plugin.settings.apiUrl}/publish/${Ct(n)}`,{method:"DELETE",headers:{"x-api-key":this.plugin.settings.apiKey}});if(s.status!==404&&(s.status<200||s.status>=300)){let a=`HTTP ${s.status}`;try{let r=JSON.parse(s.text||"{}");r.error&&(a+=`: ${r.error}`)}catch{s.text&&(a+=`: ${s.text.slice(0,80)}`)}return this.lastError=a,console.error(`Standard: Unpublish failed for ${e?e.basename:n}:`,s.status),!1}return e&&(this.noteStatsCache.delete(e.path),await this.app.fileManager.processFrontMatter(e,a=>{a.publish=!1,"status"in a&&delete a.status,delete a.published,delete a.url_public,delete a["garden-url"],delete a["garden-short"]})),!0}catch(n){return this.lastError=n.message||String(n),console.error(`Standard: Unpublish error for ${e?e.basename:t}:`,n),!1}}async generateTokens(e,t,n){let s=this.plugin.settings.apiKey;if(!s)throw new Error("Connect your Standard Garden account in settings first.");let a=Object.fromEntries(Object.entries(n).filter(([l])=>qu.has(l))),r=await D.requestUrl({url:`${this.plugin.settings.apiUrl}/ai/theme`,method:"POST",headers:{"Content-Type":"application/json","x-api-key":s},body:JSON.stringify({instruction:e,noteContent:t,currentTokens:a}),throw:!1});if(r.status<200||r.status>=300){let l=r.text;throw new Error(`Standard API ${r.status}: ${l}`)}let o=r.json;if(!o.tokens)throw new Error("No tokens returned from AI service");return o.tokens}async ensureUsername(){return this.plugin.settings.apiUsername||await this.verifyApiKey(null),this.plugin.settings.apiUsername?!0:(new D.Notice("Standard: your account has no username yet. Open standard.garden, sign in and choose one (it becomes your address), then publish again.",1e4),!1)}async publishWithCheck(e){if(!this.checkApiKeyAndShowModal()||!await this.ensureUsername())return null;let n=this.app.metadataCache.getFileCache(e)?.frontmatter||{},s=async(d="public")=>(await this.app.fileManager.processFrontMatter(e,h=>{Oe(h)||(h.publish=!0),d&&(h.visibility=d),"status"in h&&delete h.status}),await this.publishNote(e)),a=this.plugin.settings,r=!a.firstPublishDone,o=async(d="public")=>{let u=await s(d);return u&&r&&(a.firstPublishDone=!0,await this.plugin.saveSettings(),setTimeout(()=>this.viewLiveVersion(e),800)),u},l=[];if((n.publish===!1||n.publish==="false"||n.status==="draft")&&l.push("\u2022 publish: false \u2014 it was marked not to publish"),String(n.visibility||"").toLowerCase()==="private"&&l.push("\u2022 visibility: private \u2014 visitors won't see it"),l.length>0||r||!Oe(n)){let d=n.permalink??n.slug,u=X(e.basename),h=d!=null?String(d).replace(/^\/+|\/+$/g,""):u,m=h==="~root"?"":h;return new Promise(p=>{new ju(this.app,{file:e,username:a.apiUsername,slug:m,initialVisibility:n.visibility&&n.visibility!=="private"?n.visibility:"public",warnings:l,onConfirm:async f=>p(await o(f)),onCancel:()=>p(null)}).open()})}return await o(n.visibility||"public")}async checkNoteStatus(e){if(!this.plugin.settings.apiKey||this.isPathExcluded(e.path))return{status:"unpublished"};try{let t=await la(this.app,e),n=t.permalink??t.slug,s=X(e.basename),a=n!=null?String(n).replace(/^\/+|\/+$/g,""):s,r=a===""?"~root":a,o=await pe(`${this.plugin.settings.apiUrl}/publish/${Ct(r)}`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}});if(o.status===404)return{status:"unpublished"};if(o.status<200||o.status>=300)throw new Error(`HTTP error ${o.status}`);let l=await o.json(),c=l.content||"",d=l.hash,u=l.updated_at?new Date(l.updated_at).getTime():0;this.noteStatsCache.set(e.path,{views:l.views||0,citations:Array.isArray(l.citations)?l.citations:[],related:Array.isArray(l.related)?l.related:[],created_at:l.created_at,updated_at:l.updated_at,online:!0});let h=await this.app.vault.read(e),m=T=>{if(!T)return"";let C=T.replace(/\r\n/g,`
-`);return C=C.replace(/!\[\[([^\]]+)\]\]/g,(I,S)=>{let x=S.split("|"),w=x[0].trim(),E=x[1]?x[1].trim():"";return E?`[IMAGE:${E.toLowerCase()}]`:`[IMAGE:${(w.substring(0,w.lastIndexOf("."))||w).toLowerCase()}]`}),C=C.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(I,S,x)=>{let w=S.trim();if(w)return`[IMAGE:${w.toLowerCase()}]`;let E=x.split("/").pop()||"";return`[IMAGE:${(E.substring(0,E.lastIndexOf("."))||E).toLowerCase()}]`}),C.trim()},p=m(h),f=m(c),g=new TextEncoder().encode(p),b=await crypto.subtle.digest("SHA-256",g),k=Array.from(new Uint8Array(b)).map(T=>T.toString(16).padStart(2,"0")).join("");if(d===k||hn(h,r)===hn(c,r))return{status:"synced"};let v=e.stat.mtime;return u>v+5e3?{status:"outdated",remoteContent:c}:{status:"changed"}}catch(t){return console.error("Standard : Erreur lors de la v\xE9rification du statut de la note :",t),{status:"error"}}}async deleteOnlineVersion(e){return this.checkApiKeyAndShowModal()?new Promise(t=>{new oa(this.app,`Remove "${e.basename}" from Standard Garden?
-
-The online version will be permanently deleted.`,"Delete online version",async()=>{let n=await this.unpublishNote(e);t(n)},()=>t(null)).open()}):null}async getNoteStats(e){if(!this.plugin.settings.apiKey||this.isPathExcluded(e.path))return null;try{let t=await la(this.app,e),n=t.permalink??t.slug,s=X(e.basename),a=n!=null?String(n).replace(/^\/+|\/+$/g,""):s,r=a===""?"~root":a,o=await pe(`${this.plugin.settings.apiUrl}/publish/${Ct(r)}`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}});if(o.status===200){let l=await o.json(),c={views:l.views||0,citations:Array.isArray(l.citations)?l.citations:[],related:Array.isArray(l.related)?l.related:[],created_at:l.created_at,updated_at:l.updated_at,online:!0};return this.noteStatsCache.set(e.path,c),c}return null}catch(t){return console.error("[Standard] Error fetching note stats:",t),null}}async askHypheInquiry(e,t){if(!this.checkApiKeyAndShowModal())return null;try{let n=e?e.basename:"Untitled",s=await D.requestUrl({url:`${this.plugin.settings.apiUrl}/ai/inquire`,method:"POST",headers:{"Content-Type":"application/json","x-api-key":this.plugin.settings.apiKey},body:JSON.stringify({title:n,content:t}),throw:!1});if(s.status===200){let a=s.json;return Array.isArray(a.questions)?a.questions:[]}else{let a=s.text||"";if(a.trim().startsWith("<")||a.includes("<html"))a=`Endpoint returned HTTP ${s.status} (service updating)`;else try{let r=JSON.parse(a);r.error&&(a=r.error)}catch{}throw new Error(a||`Server error (${s.status})`)}}catch(n){throw console.error("[Standard] Error calling askHypheInquiry:",n),n}}async askGardenAI(){this.checkApiKeyAndShowModal()&&new Ku(this.app,this.plugin).open()}};Al.exports={GardenFeature:ua,fetchWithRetry:pe,SYNC_MANAGED_KEYS:Hu,PASSWORD_SENTINEL:Gu,restorePassword:da,canonicalForSync:hn,slugify:X,vaultDate:Nl,stampOnlineMeta:Es,slugPath:Ct,LocalNoteIndex:pn,SyncProgressModal:El,SyncPreviewModal:Tl,PruneUnpublishedModal:Cl}});var Ml=O((bw,Ll)=>{"use strict";var{EditorSuggest:zu,setTooltip:Yu}=require("obsidian"),pa=[{id:"feed",name:"::feed",category:"Feeds",syntax:"::feed #tag",description:"Feed of visual cards with a cover image, relative date and markdown excerpt.",insertText:"::feed #",cursorOffset:8},{id:"list",name:"::list",category:"Feeds",syntax:"::list #tag",description:"Compact bulleted list of the notes with the given tag.",insertText:"::list #",cursorOffset:8},{id:"callout",name:"::callout",category:"Blocks",syntax:`::callout note
-...
-::end`,description:"Styled callout block with an icon (note, tip, info, warning, danger, success...).",insertText:`::callout note
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"toggle",name:"::toggle",category:"Blocks",syntax:`::toggle Title
-...
-::end`,description:"Collapsible accordion section (<details>) with a clickable title.",insertText:`::toggle Title
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"columns",name:"::columns",category:"Layout",syntax:`::columns 2
-Column 1
----
-Column 2
-::end`,description:"Responsive columns separated by horizontal rules (---).",insertText:`::columns 2
-Column 1
----
-Column 2
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"cards",name:"::cards",category:"Layout",syntax:`::cards
-Card 1
----
-Card 2
-::end`,description:"Grid of independent framed cards separated by ---.",insertText:`::cards
-Card 1
----
-Card 2
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"grid",name:"::grid",category:"Layout",syntax:`::grid
-Item 1
----
-Item 2
-::end`,description:"Fluid grid that adapts to the number of cells separated by ---.",insertText:`::grid
-Item 1
----
-Item 2
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"split",name:"::split",category:"Layout",syntax:`::split 8/4
-Width 8
----
-Width 4
-::end`,description:"Asymmetric layout on a 12-column grid (e.g. 8/4, 6/6, 4/8).",insertText:`::split 8/4
-Width 8
----
-Width 4
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"hero",name:"::hero",category:"Smart",syntax:`::hero
-Enlarged paragraph`,description:"Sets the next paragraph in large Hero type.",insertText:`::hero
-`,cursorLineOffset:1,cursorChOffset:0},{id:"hero-block",name:"::hero-block",category:"Blocks",syntax:`::hero-block center
-...
-::end`,description:"Hero container block with text alignment (center, left, right).",insertText:`::hero-block center
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"feature",name:"::feature",category:"Smart",syntax:`::feature
-Featured paragraph`,description:"Highlights the next paragraph in a featured style.",insertText:`::feature
-`,cursorLineOffset:1,cursorChOffset:0},{id:"feature-block",name:"::feature-block",category:"Blocks",syntax:`::feature-block
-...
-::end`,description:"Highlighted container block with a contrasting background and a light border.",insertText:`::feature-block
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"editorial",name:"::editorial",category:"Smart",syntax:`::editorial
-Editorial paragraph`,description:"Editorial feature-article typography for the next paragraph.",insertText:`::editorial
-`,cursorLineOffset:1,cursorChOffset:0},{id:"excerpt",name:"::excerpt",category:"Smart",syntax:`::excerpt
-Lead-in text`,description:"Introductory excerpt or lead-in text, set off from the body.",insertText:`::excerpt
-`,cursorLineOffset:1,cursorChOffset:0},{id:"card",name:"::card",category:"Blocks",syntax:`::card
-...
-::end`,description:"Wraps the content in a surface card with a background and border.",insertText:`::card
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"small",name:"::small",category:"Blocks",syntax:`::small
-...
-::end`,description:"Smaller text for footnotes or secondary remarks.",insertText:`::small
-
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"video",name:"::video",category:"Media",syntax:"::video https://...",description:"Responsive video player (YouTube, Vimeo, or a direct MP4 file).",insertText:"::video ",cursorOffset:8},{id:"image",name:"::image",category:"Media",syntax:`::image
-![Photo](url)
-Caption
-::end`,description:"Figure with an image and a built-in typeset caption.",insertText:`::image
-![Image](url)
-Caption
-::end`,cursorLineOffset:1,cursorChOffset:8},{id:"gallery",name:"::gallery",category:"Media",syntax:`::gallery
-...
----
-...
-::end`,description:"Responsive image gallery laid out in columns.",insertText:`::gallery
-![Image 1](url)
----
-![Image 2](url)
-::end`,cursorLineOffset:1,cursorChOffset:0},{id:"button",name:"::button",category:"Action",syntax:`::button primary
-[Text](https://)
-::end`,description:"Turns a markdown link into a clickable call-to-action button.",insertText:`::button primary
-[Button](https://)
-::end`,cursorLineOffset:1,cursorChOffset:1},{id:"download",name:"::download",category:"Action",syntax:"::download Label",description:"Download button for a document or attachment.",insertText:"::download Download",cursorOffset:11},{id:"space",name:"::space",category:"Layout",syntax:"::space medium",description:"Vertical spacing (small, medium, large, xlarge).",insertText:"::space medium",cursorOffset:14},{id:"note",name:"::note",category:"Alerts",syntax:"::note Message",description:"Discreet informational note in a side box (aside).",insertText:"::note ",cursorOffset:7},{id:"alert",name:"::alert",category:"Alerts",syntax:"::alert Message",description:"Framed contextual alert message.",insertText:"::alert ",cursorOffset:8},{id:"warning",name:"::warning",category:"Alerts",syntax:"::warning Message",description:"Warning or recommended precaution.",insertText:"::warning ",cursorOffset:10},{id:"error",name:"::error",category:"Alerts",syntax:"::error Message",description:"Critical error message or failure notice.",insertText:"::error ",cursorOffset:8},{id:"success",name:"::success",category:"Alerts",syntax:"::success Message",description:"Confirmation or success message.",insertText:"::success ",cursorOffset:10},{id:"muted",name:"::muted",category:"Text",syntax:"::muted Text",description:"Faded text in a muted secondary color.",insertText:"::muted ",cursorOffset:8},{id:"subtle",name:"::subtle",category:"Text",syntax:"::subtle Text",description:"Understated text with subtle transparency.",insertText:"::subtle ",cursorOffset:9},{id:"form",name:"::form",category:"Components",syntax:`::form contact
-Name
-Email
-Message
-::end`,description:"Interactive form with fields and a submit button.",insertText:`::form contact
-Name
-Email
-Message
-::end`,cursorLineOffset:1,cursorChOffset:0}],fa=class extends zu{constructor(e,t){super(e),this.plugin=t}onTrigger(e,t,n){let r=t.getLine(e.line).slice(0,e.ch).match(/(?:^|[\s>])(::([a-zA-Z0-9_-]*))$/);if(!r)return null;let o=r[1],l=r[2],c=e.ch-o.length,d={start:{line:e.line,ch:c},end:{line:e.line,ch:e.ch},query:l};return this.latestTriggerInfo=d,d}getSuggestions(e){let t=(e.query||"").toLowerCase().trim(),n;return t?n=pa.filter(s=>s.id.toLowerCase().includes(t)||s.name.toLowerCase().includes(t)||s.category.toLowerCase().includes(t)||s.description.toLowerCase().includes(t)):n=pa,n.map(s=>({...s,context:e}))}renderSuggestion(e,t){t.addClass("stnd-suggest-item");let n=t.createDiv({cls:"stnd-suggest-header"});n.createSpan({cls:"stnd-suggest-name",text:e.name});let s=`stnd-suggest-badge badge-${e.category.toLowerCase().replace(/[^a-z]/g,"")}`;n.createSpan({cls:s,text:e.category}),e.syntax&&n.createSpan({cls:"stnd-suggest-syntax",text:e.syntax}),t.createDiv({cls:"stnd-suggest-desc",text:e.description});let a=`${e.name} (${e.category})
-Syntax: ${e.syntax}
-${e.description}`;try{Yu(t,a,{placement:"right"})}catch{t.setAttribute("title",a)}}selectSuggestion(e,t){let n=e.context||this.context||this.latestTriggerInfo,s=this.app.workspace.activeEditor?.editor||this.context?.editor;if(!s||!n)return;let{start:a,end:r}=n;s.replaceRange(e.insertText,a,r),e.cursorOffset!==void 0?s.setCursor({line:a.line,ch:a.ch+e.cursorOffset}):e.cursorLineOffset!==void 0&&s.setCursor({line:a.line+e.cursorLineOffset,ch:e.cursorChOffset||0}),this.close()}};Ll.exports={StandardDirectiveSuggest:fa,DIRECTIVES:pa}});var ga=O((kw,Dl)=>{"use strict";var{BasesView:Ju,MarkdownRenderer:Qu,MarkdownRenderChild:Xu,Setting:ww,Platform:_l}=require("obsidian"),Fl="standard-feed",Zu="atelier-feed",Ol={maxItems:50,previewChars:600,showCovers:!0};function Il(i){if(!i)return"";let e=new Date(i);if(isNaN(e.getTime()))return"";let n=Math.floor((new Date().getTime()-e.getTime())/864e5);return n===0?"Aujourd'hui":n===1?"Hier":n>1&&n<7?`Il y a ${n} jours`:e.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}function eh(i){if(!i)return"";if(i.startsWith("---")){let e=i.indexOf(`
----`,3);if(e!==-1){let t=i.indexOf(`
-`,e+1);return t!==-1?i.slice(t+1):""}}return i}function th(i,e,t){let n=t?.frontmatter||t||{};for(let r of["cover","image","banner"]){let o=null;if(typeof t?.getValue=="function")try{o=t.getValue(`note.${r}`)}catch{}if(!o&&n[r]&&(o=n[r]),o){let l=String(o).trim();if(/^https?:\/\//i.test(l))return l;let c=l.replace(/^\[\[/,"").replace(/\]\]$/,""),d=i.metadataCache.getFirstLinkpathDest(c,"");if(d)return i.vault.adapter.getResourcePath(d.path)}}let s=e.match(/!\[[^\]]*\]\(([^)]+)\)/);if(s){let r=s[1].trim();if(/^https?:\/\//i.test(r))return r;let o=i.metadataCache.getFirstLinkpathDest(r,"");if(o)return i.vault.adapter.getResourcePath(o.path)}let a=e.match(/!\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/);if(a){let r=a[1].trim(),o=i.metadataCache.getFirstLinkpathDest(r,"");if(o)return i.vault.adapter.getResourcePath(o.path)}return null}var Cs=class i{static async renderCard(e,t,n,s={},a=null){let{previewChars:r=600,showCovers:o=!0,token:l=null,getToken:c=()=>null}=s;if(l!==null&&c()!==l||!t||!t.isConnected)return;let d=t.createDiv({cls:"stnd-feed-card"}),u=d.createDiv({cls:"stnd-feed-card-header"}),m=e.metadataCache.getFileCache(n)?.frontmatter||{},p=m.title||n.basename;u.createDiv({cls:"stnd-feed-title",text:p});let f=m.publish||m.created||n.stat?.mtime;f&&u.createDiv({cls:"stnd-feed-date",text:Il(f)}),d.addEventListener("click",b=>{b.target.closest("a")||e.workspace.getLeaf(b.metaKey||b.ctrlKey?"tab":!1).openFile(n)});let g=d.createDiv({cls:"stnd-feed-body"});try{let b=await e.vault.cachedRead(n);if(l!==null&&c()!==l||!d.isConnected)return;let y=eh(b);if(y=y.replace(/^::.*$/gm,"").trim(),o){let k=th(e,y,m);if(k){let v=g.createEl("img",{cls:"stnd-feed-cover"});v.src=k,v.loading="lazy"}}if(r>0&&y.length>r&&(y=y.slice(0,r).trimEnd()+"\u2026"),y){if(l!==null&&c()!==l||!d.isConnected)return;await Qu.render(e,y,g,n.path,a)}}catch{}}static renderFeedOrList(e,t,n,s,a,r=null){let o=!!_l?.isMobile;if(r&&typeof r.addChild=="function")try{let S=new Xu(t);S.onunload=()=>{t._stndFeedToken=(t._stndFeedToken||0)+1},r.addChild(S)}catch{}let l=(s||"").trim(),c=null,d=l.match(/(?:\s+limit[=:]\s*(\d+)|\s+(\d+))$/i);d&&(c=parseInt(d[1]||d[2],10),l=l.slice(0,d.index).trim()),l=l.replace(/^#/,"").toLowerCase();let u=e.vault.getMarkdownFiles().filter(S=>!a?.garden?.isPathExcluded(S.path)),h=[],m=(a?.settings?.keyPrefix||"")+(a?.settings?.publishKey||"publish");for(let S of u){let x=e.metadataCache.getFileCache(S),w=x?.frontmatter||{},N=[...Array.isArray(w.tags)?w.tags:typeof w.tags=="string"?[w.tags]:[],...(x?.tags||[]).map(F=>F.tag)];if((!l||N.some(F=>{let _=String(F).toLowerCase().replace(/^#/,"");return _===l||_.startsWith(l+"/")}))&&(w[m]===!0||typeof w[m]=="string"||w.visibility==="public"||!!w[m])){let _=w.publish?new Date(w.publish).getTime():w.created?new Date(w.created).getTime():S.stat.mtime;h.push({file:S,title:w.title||S.basename,time:isNaN(_)?S.stat.mtime:_,excerpt:w.excerpt||"",fm:w})}}if(h.sort((S,x)=>x.time-S.time),h.length===0){t.createEl("p",{text:l?`No public notes found for #${l}`:"No public notes found.",cls:"stnd-feed-empty"});return}let p=t._stndFeedToken=(t._stndFeedToken||0)+1,f=()=>t._stndFeedToken,g=r&&typeof r.register=="function"?r:a;if(n==="list"){let S=t.createEl("ul",{cls:"stnd-feed-list"}),w=c||(o?30:100),E=0,N=null,M=(_,B)=>{let U=h.slice(_,_+B);for(let W of U){let Ne=S.createEl("li");Ne.createEl("a",{text:W.title,cls:"internal-link stnd-feed-link"}).addEventListener("click",it=>{it.preventDefault(),e.workspace.getLeaf().openFile(W.file)}),W.time&&Ne.createSpan({cls:"stnd-feed-list-date",text:` (${Il(W.time)})`})}E=_+U.length,F()},F=()=>{N&&(N.remove(),N=null);let _=h.length-E;_>0&&(N=t.createDiv({cls:"stnd-feed-more"}),N.createEl("button",{cls:"stnd-feed-more-btn",text:`+ ${_} more note(s) (show)`}).addEventListener("click",()=>{M(E,w)}))};M(0,w);return}let b=t.createDiv({cls:"stnd-feed"}),k=c||(o?10:25),v=0,T=null,C=async(S,x)=>{let w=h.slice(S,S+x);for(let E of w){if(f()!==p||!t.isConnected)break;await i.renderCard(e,b,E.file,{previewChars:a?.settings?.feed?.previewChars??(o?300:600),showCovers:a?.settings?.feed?.showCovers??!0,token:p,getToken:f},g),await new Promise(N=>setTimeout(N,o?25:5))}v=S+w.length,I()},I=()=>{if(T&&(T.remove(),T=null),f()!==p||!t.isConnected)return;let S=h.length-v;if(S>0){T=t.createDiv({cls:"stnd-feed-more"});let x=T.createEl("button",{cls:"stnd-feed-more-btn mod-cta",text:`+ ${S} more note(s) (show ${Math.min(S,k)})`});x.addEventListener("click",async()=>{x.disabled=!0,x.textContent="Chargement...",await C(v,k)})}};C(0,k)}},fn=class extends(Ju||class{}){constructor(t,n,s){super(t);It(this,"type",Fl);this.feedContainerEl=n,this.settings=s,this.renderToken=0}onload(){this.feedContainerEl.addClass("stnd-feed"),this._render()}onunload(){this.renderToken++,this.feedContainerEl.removeClass("stnd-feed"),this.feedContainerEl.empty()}onDataUpdated(){this._render()}async _render(){let t=++this.renderToken,n=this.feedContainerEl;if(!n||(n.empty(),!this.data))return;let s=this.data?.data??[];if(s.length===0){n.createDiv({cls:"stnd-feed-empty",text:"No notes in this feed."});return}let a=!!_l?.isMobile,r=a?15:50,o=this._option("maxItems",this.settings?.maxItems??r),l=this._option("previewChars",this.settings?.previewChars??(a?300:600)),c=this._option("showCovers",this.settings?.showCovers??!0),d=s.slice(0,o);for(let u of d){let h=u.file;if(h){if(this.renderToken!==t||!n.isConnected)break;await Cs.renderCard(this.app,n,h,{previewChars:l,showCovers:c,token:t,getToken:()=>this.renderToken},this),await new Promise(m=>setTimeout(m,a?25:5))}}this.renderToken===t&&n.isConnected&&s.length>d.length&&n.createDiv({cls:"stnd-feed-more",text:`+ ${s.length-d.length} more note(s) \u2014 narrow the filter or raise the limit.`})}_option(t,n){try{let s=this.config?.get?.(t);return s??n}catch{return n}}},ma=class{constructor(e,t){this.app=e,this.plugin=t,t.settings.feed||(t.settings.feed={...Ol}),this.settings=t.settings.feed}async load(){if(typeof this.plugin.registerBasesView=="function"){let e=()=>[{type:"slider",key:"maxItems",displayName:"Max entries",default:this.settings.maxItems,min:5,max:200,step:5},{type:"slider",key:"previewChars",displayName:"Preview length (chars, 0 = full)",default:this.settings.previewChars,min:0,max:2e3,step:100},{type:"toggle",key:"showCovers",displayName:"Show cover images",default:this.settings.showCovers}];this.plugin.registerBasesView(Fl,{name:"Feed",icon:"rss",factory:(t,n)=>new fn(t,n,this.settings),options:e}),this.plugin.registerBasesView(Zu,{name:"Feed (Legacy)",icon:"rss",factory:(t,n)=>new fn(t,n,this.settings),options:e})}}async unload(){}};Dl.exports={FeedFeature:ma,FeedBasesView:fn,FeedCardRenderer:Cs,DEFAULT_FEED_SETTINGS:Ol}});var ba=O((Ew,$l)=>{"use strict";var xw=require("obsidian"),{StandardDirectiveSuggest:nh}=Ml(),{FeedCardRenderer:sh}=ga();function ih(i){if(!i)return null;try{let e=new URL(i);if((e.hostname==="www.youtube.com"||e.hostname==="youtube.com")&&e.searchParams.has("v"))return e.searchParams.get("v");if(e.hostname==="youtu.be")return e.pathname.slice(1).split("/")[0]||null;if((e.hostname==="www.youtube.com"||e.hostname==="youtube.com")&&e.pathname.startsWith("/embed/"))return e.pathname.split("/")[2]||null}catch{}return null}function ah(i){if(!i)return null;try{let e=new URL(i);if(e.hostname==="vimeo.com"||e.hostname==="www.vimeo.com"){let t=e.pathname.split("/").filter(Boolean),n=t[t.length-1];if(n&&/^\d+$/.test(n))return n}if(e.hostname==="player.vimeo.com"&&e.pathname.startsWith("/video/"))return e.pathname.split("/")[2]||null}catch{}return null}var ya=class{constructor(e,t){this.app=e,this.plugin=t}async load(){this.plugin.registerMarkdownPostProcessor((e,t)=>{this.processSyntaxDirectives(e,t)}),this.plugin.registerEditorSuggest(new nh(this.app,this.plugin))}async unload(){}processSyntaxDirectives(e,t){Array.from(e.querySelectorAll("p")).forEach(r=>{let o=r.textContent.trim();if(o.startsWith("::space")){let u=o.substring(7).trim(),m=`space-${{small:"2",medium:"4",large:"6",xlarge:"8"}[u]||"4"}`,p=document.createElement("div");p.className=m,r.replaceWith(p);return}if(o.startsWith("::download")){let u=o.substring(10).trim()||"Download",h=document.createElement("button");h.type="button",h.className="btn note-download",h.textContent=u,r.replaceWith(h);return}let l=o.match(/^::(note|alert|warning|error|success|muted|subtle)\s+([\s\S]+)$/i);if(l){let u=l[1].toLowerCase(),h=l[2].trim(),m;if(u==="note"?(m=document.createElement("aside"),m.className="note",m.textContent=h):["alert","warning","error","success"].includes(u)?(m=document.createElement("div"),m.className=`alert ${u==="alert"?"":u}`,m.textContent=h):["muted","subtle"].includes(u)&&(m=document.createElement("p"),m.className=u,m.textContent=h),m){r.replaceWith(m);return}}let c=o.match(/^::video\s+([^\n]+)/i);if(c){let u=c[1].trim(),h=this.renderVideoEmbed(u);if(h){r.replaceWith(h);return}}let d=o.match(/^::(feed|list)(?:\s+([^\n]+))?$/i);if(d){let u=d[1].toLowerCase(),h=(d[2]||"").trim(),m=document.createElement("div");m.className=`dynamic-feed-container feed-type-${u}`,this.renderFeedOrList(m,u,h,t),r.replaceWith(m);return}});let s=Array.from(e.children),a=0;for(;a<s.length;){let r=s[a];if(r.tagName==="P"){let l=r.textContent.trim().match(/^::(callout|toggle|cards|hero-block|small|feature-block|grid|split|columns|card|image|gallery|button|form|hero|full|feature|editorial|excerpt)\s*(.*)$/i);if(l){let c=l[1].toLowerCase(),d=l[2].trim(),u=-1;for(let h=a+1;h<s.length;h++)if(s[h].tagName==="P"&&s[h].textContent.trim()==="::end"){u=h;break}if(u!==-1){let h=s.slice(a+1,u),m=this.renderBlockContainer(c,d,h);if(m){r.replaceWith(m);for(let p of h)p.remove();s[u].remove(),s.splice(a+1,u-a)}}else if(["hero","full","feature","editorial","excerpt","card"].includes(c)){let m=s[a+1];if(m){let p=document.createElement("div");for(p.className=c;m.firstChild;)p.appendChild(m.firstChild);m.replaceWith(p),r.remove(),s.splice(a,1);continue}}}}a++}}renderFeedOrList(e,t,n,s=null){sh.renderFeedOrList(this.app,e,t,n,this.plugin,s)}splitInnerElements(e){let t=[],n=[];for(let s of e)s.tagName==="HR"?n.length>0&&(t.push(n),n=[]):n.push(s);return n.length>0&&t.push(n),t}renderVideoEmbed(e){if(!e)return null;let t=document.createElement("div");t.className="video-container",t.style.cssText="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; margin: 1.5rem 0;";let n=ih(e);if(n){let o=t.createEl("iframe");return o.src=`https://www.youtube-nocookie.com/embed/${n}`,o.style.cssText="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;",o.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"),o.setAttribute("allowfullscreen","true"),t}let s=ah(e);if(s){let o=t.createEl("iframe");return o.src=`https://player.vimeo.com/video/${s}`,o.style.cssText="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;",o.setAttribute("allow","autoplay; fullscreen; picture-in-picture"),o.setAttribute("allowfullscreen","true"),t}let a=document.createElement("div");a.className="video-container native-video",a.style.margin="1.5rem 0";let r=a.createEl("video");return r.src=e,r.setAttribute("controls","true"),r.setAttribute("preload","metadata"),r.style.cssText="width: 100%; max-height: 500px; border-radius: var(--radius-m);",a}renderBlockContainer(e,t,n){let s;if(e==="callout"){let a=t.match(/^([+-])?\s*(.+)$/),r=a?a[1]:null,o=a?a[2]:t||"Note",l=r==="+"||r==="-",c=r==="+",d=o.toLowerCase(),u=o.charAt(0).toUpperCase()+o.slice(1),h={note:"\u{1F4DD}",tip:"\u{1F4A1}",info:"\u2139\uFE0F",warning:"\u26A0\uFE0F",danger:"\u26A1",success:"\u2705",question:"\u2753",quote:"\u{1F4AC}",abstract:"\u{1F4CB}",bug:"\u{1F41B}",example:"\u{1F4C4}",failure:"\u274C",todo:"\u2611\uFE0F"},m=h[d]||h.note;if(l){s=document.createElement("details"),s.className="callout",s.setAttribute("data-callout",d),c&&s.setAttribute("open","");let p=s.createEl("summary",{cls:"callout-title"});p.createEl("span",{text:m,cls:"callout-icon"}),p.createEl("span",{text:u,cls:"callout-title-inner"});let f=s.createDiv({cls:"callout-content"});n.forEach(g=>f.appendChild(g.cloneNode(!0)))}else{s=document.createElement("div"),s.className="callout",s.setAttribute("data-callout",d);let p=s.createDiv({cls:"callout-title"});p.createEl("span",{text:m,cls:"callout-icon"}),p.createEl("span",{text:u,cls:"callout-title-inner"});let f=s.createDiv({cls:"callout-content"});n.forEach(g=>f.appendChild(g.cloneNode(!0)))}}else if(e==="toggle"){s=document.createElement("details"),s.className="toggle-block";let a=s.createEl("summary",{text:t||"Details"}),r=s.createDiv({cls:"toggle-content"});n.forEach(o=>r.appendChild(o.cloneNode(!0)))}else if(e==="columns"){let a=t||"2",r=this.splitInnerElements(n);s=document.createElement("div"),s.className=`columns-${a}`,s.style.cssText=`display: grid; grid-template-columns: repeat(${a}, 1fr); gap: 1.5rem; margin: 1.5rem 0;`,r.forEach(o=>{let l=s.createDiv({cls:"column"});o.forEach(c=>l.appendChild(c.cloneNode(!0)))})}else if(e==="grid"||e==="cards"){let a=this.splitInnerElements(n),r=a.length;s=document.createElement("div"),s.className=e==="cards"?`grid-${r}`:`grid-${r}`,s.style.cssText=`display: grid; grid-template-columns: repeat(${r}, 1fr); gap: 1.5rem; margin: 1.5rem 0;`,a.forEach(o=>{let l=s.createDiv({cls:e==="cards"?"sm:row card":"sm:row"});e==="cards"&&(l.style.cssText="border: 1px solid var(--background-modifier-border); padding: 1rem; border-radius: var(--radius-m); background: var(--background-primary);"),o.forEach(c=>l.appendChild(c.cloneNode(!0)))})}else if(e==="split"){let a=t.split("/").map(o=>parseInt(o,10)).filter(o=>!isNaN(o)&&o>0),r=this.splitInnerElements(n);s=document.createElement("div"),s.className="grid",s.style.cssText="display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; margin: 1.5rem 0;",r.forEach((o,l)=>{let c=a[l]||Math.max(1,Math.floor(12/r.length)),d=s.createDiv({cls:`sm:row col-${c}`});d.style.gridColumn=`span ${c}`,o.forEach(u=>d.appendChild(u.cloneNode(!0)))})}else if(e==="gallery"){let a=this.splitInnerElements(n),r=a.length,o=Math.max(1,Math.floor(12/r));s=document.createElement("div"),s.className="gallery grid gap-4",s.style.cssText="display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; margin: 1.5rem 0;",a.forEach(l=>{let c=s.createDiv({cls:`col-12 md:col-${o}`});c.style.gridColumn=`span ${o}`,l.forEach(d=>c.appendChild(d.cloneNode(!0)))})}else if(e==="image"){let a=t||"";s=document.createElement("figure"),s.className=`image-${a}`;let r="",o="";n.forEach(c=>{let d=c.querySelector("img");d?r=d.src:c.tagName==="IMG"?r=c.src:o+=(o?`
-`:"")+c.textContent.trim()}),!r&&n.length>0&&(r=n[0].textContent.trim(),o=n.slice(1).map(c=>c.textContent.trim()).join(`
-`));let l=s.createEl("img");l.src=r,l.alt=o,o&&s.createEl("figcaption",{text:o})}else if(e==="button"){let a=t||"",r=n.find(o=>o.tagName==="A")||n.reduce((o,l)=>o||l.querySelector("a"),null);r?(s=r.cloneNode(!0),s.className=a?`button button-${a}`:"button",s.style.cssText="display: inline-block; padding: 0.5rem 1rem; border-radius: var(--radius-m); background: var(--interactive-accent); color: var(--text-on-accent); text-decoration: none; font-weight: bold;"):(s=document.createElement("div"),s.className="button-wrapper",n.forEach(o=>s.appendChild(o.cloneNode(!0))))}else if(e==="form"){s=document.createElement("form"),s.className=`form form-${t||"contact"}`,s.style.cssText="display: flex; flex-direction: column; gap: 1rem; border: 1px solid var(--background-modifier-border); padding: 1.5rem; border-radius: var(--radius-m); background: var(--background-primary); max-width: 500px; margin: 1.5rem 0;";let a=n.map(l=>l.textContent.trim()).filter(Boolean),r=[];a.forEach(l=>{l.split(/\n/).forEach(c=>{let d=c.trim();d&&r.push(d)})}),r.forEach(l=>{let c=l.toLowerCase(),d=c==="email"?"email":c==="message"?"textarea":"text",u=s.createDiv({cls:"form-field"});u.style.cssText="display: flex; flex-direction: column; gap: 0.25rem;";let h=u.createEl("label",{text:l});if(h.setAttribute("for",c),h.style.fontWeight="bold",h.style.fontSize="var(--font-ui-small)",d==="textarea"){let m=u.createEl("textarea",{id:c});m.style.cssText="resize: vertical; min-height: 100px; padding: 0.5rem; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: var(--background-secondary); color: var(--text-normal);"}else{let m=u.createEl("input",{type:d,id:c});m.style.cssText="padding: 0.5rem; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s); background: var(--background-secondary); color: var(--text-normal);"}});let o=s.createEl("button",{text:"Send",type:"submit",cls:"button button-primary"});o.style.cssText="align-self: flex-start; padding: 0.5rem 1rem; border-radius: var(--radius-s); background: var(--interactive-accent); color: var(--text-on-accent); border: none; font-weight: bold; cursor: pointer;"}else if(e==="card"||e==="narrow"||e==="small")s=document.createElement("div"),s.className=e==="card"?"card":"narrow",n.forEach(a=>s.appendChild(a.cloneNode(!0)));else if(e==="full-block"||e==="hero-block"||e==="wide-block"||e==="wide"||e==="feature-block"){s=document.createElement("div");let a=e==="hero-block"||e==="full-block"?"full":"wide",r=t?`text-${t}`:"";s.className=`${a} ${r}`.trim(),n.forEach(o=>s.appendChild(o.cloneNode(!0)))}else s=document.createElement("div"),s.className=`stnd-syntax-block block-type-${e}`,n.forEach(a=>s.appendChild(a.cloneNode(!0)));return s}};$l.exports={SyntaxPreviewFeature:ya}});var Ns=O((Tw,Pl)=>{"use strict";function rh(i){return String(i).replace(/[-\/\\^$*+?.()|[\]{}]/g,"\\$&")}function oh(i){if(!i)return"";let e=i.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);if(!e)return i;let t=i.indexOf(e[1]),n=e[1],s=t+n.length,a=n.replace(/[^\r\n]/g," ");return i.slice(0,t)+a+i.slice(s)}Pl.exports={escapeRegex:rh,getSearchableContent:oh}});var va=O((Cw,jl)=>{"use strict";var{Notice:wa}=require("obsidian"),{parseFolderList:Rl,isInFolderList:lh}=at(),{escapeRegex:As,getSearchableContent:Bl}=Ns(),Ls=new Map;function ql(i,e){if(Ls.has(e.path))return Ls.get(e.path);let t=i.metadataCache.getFileCache(e),n=[];if(t?.frontmatter?.aliases){let a=t.frontmatter.aliases;Array.isArray(a)?n.push(...a):typeof a=="string"&&n.push(...a.split(",").map(r=>r.trim()))}if(t?.frontmatter?.alias){let a=t.frontmatter.alias;Array.isArray(a)?n.push(...a):typeof a=="string"&&n.push(...a.split(",").map(r=>r.trim()))}let s=n.filter(Boolean);return Ls.set(e.path,s),s}var Ul=new Set(["readme","license","licence","changelog","changes","todo","index","private","note","notes","untitled","sans titre","scratchpad","log","logs","journal","template","templates","draft","drafts","archive","archives"]),ch=new Set(["jour","note","base","page","text","texte","type","item","tout","tous","bien","faire","fait","voir","avec","sans","pour","dans","plus","mais","comme","importe","aura","avoir","etre","peut","dire","mode","meta","info","data","true","false","null"]);function ka(i,e,t=null){if(!i?.path)return!0;let n=i.path.toLowerCase();if(n.startsWith(".trash/")||n.includes("/.trash/")||n.startsWith("templates/")||n.includes("/templates/")||n.startsWith("_templates/")||n.startsWith("archive/")||n.includes("/archive/")||n.startsWith("archives/")||Ul.has(i.basename.toLowerCase()))return!0;let s=t||Rl(e?.settings?.excludedFolders);if(lh(i.path,s))return!0;let a=e?.app?.metadataCache?.getFileCache(i),r=[];if(a?.tags&&r.push(...a.tags.map(o=>o.tag.toLowerCase().replace(/^#/,""))),a?.frontmatter?.tags){let o=a.frontmatter.tags;Array.isArray(o)?r.push(...o.map(l=>String(l).toLowerCase().replace(/^#/,""))):typeof o=="string"&&r.push(...o.split(",").map(l=>l.trim().toLowerCase().replace(/^#/,"")))}return!!r.includes("backlink-exclude")}var dh=[/\b(?:mise|mis|mettre|met|mettait|foutre|foutu)\s+à\s+la\s+porte\b/gi,/\b(?:prendre|pris|prend)\s+la\s+porte\b/gi,/\b(?:au\s+bout\s+du\s+compte)\b/gi,/\b(?:de\s+temps\s+en\s+temps)\b/gi,/\b(?:coup\s+de\s+main)\b/gi];async function uh(i,e,t=null){let n=Rl(t?.settings?.excludedFolders);if(ka(e,t,n))return[];let s=await i.vault.cachedRead(e),a=Bl(s),r=i.vault.getMarkdownFiles(),o=[],l=new Set,c=new Set,d=[];for(let p of dh){p.lastIndex=0;let f;for(;(f=p.exec(a))!==null;)d.push({start:f.index,end:f.index+f[0].length})}let u=a.toLowerCase(),h=0;for(let p of r){if(++h%80===0&&await new Promise(S=>setTimeout(S,0)),p.path===e.path)continue;let f=p.basename.toLowerCase();if(l.has(f))continue;let g=u.includes(f),b=ql(i,p);if(!g&&b.length===0)continue;let y=b.filter(S=>u.includes(String(S).toLowerCase()));if(!g&&y.length===0)continue;let k=g?[p.basename,...y]:y;if(ka(p,t,n)||(i.metadataCache.resolvedLinks[e.path]||{}).hasOwnProperty(p.path)||(i.metadataCache.resolvedLinks[p.path]||{}).hasOwnProperty(e.path))continue;let C=!1,I="";for(let S of k){let x=S.toLowerCase().trim();if(x.length<3||ch.has(x)||Ul.has(x)||c.has(x))continue;let w=new RegExp(`\\b${As(S)}\\b`,"gi"),E,N=0;for(;(E=w.exec(a))!==null;){let M=E.index,F=M+E[0].length,_=Math.max(0,M-100),B=Math.min(a.length,F+100),U=a.slice(_,B),W=M-_,Ne=W+E[0].length,ce=U.slice(0,W),it=U.slice(Ne);ce.lastIndexOf("[[")>ce.lastIndexOf("]]")&&it.indexOf("]]")!==-1||ce.lastIndexOf("[")>ce.lastIndexOf("]")&&it.indexOf(")")!==-1||d.some(qa=>M>=qa.start&&F<=qa.end)||N++}if(N>0){C=!0,I=S;break}}C&&(l.add(f),c.add(I.toLowerCase().trim()),o.push({file:p,term:I}))}let m=[];o.sort((p,f)=>(f.term?.length||0)-(p.term?.length||0));for(let p=0;p<o.length;p++){let f=o[p],g=!1;for(let b of m)if(b.term.toLowerCase().includes(f.term.toLowerCase())){let y=a.replace(new RegExp(`\\b${As(b.term)}\\b`,"gi")," ");if(!new RegExp(`\\b${As(f.term)}\\b`,"gi").test(y)){g=!0;break}}g||m.push(f)}return m}async function hh(i,e,t){let n=await i.vault.read(e),s=n,a=Bl(n),r=t.term,o=new RegExp(`\\b${As(r)}\\b`,"gi"),l,c=[];for(;(l=o.exec(a))!==null;)c.push({start:l.index,end:l.index+l[0].length,text:l[0]});let d=[],u=/(\[\[.*?\]\])|(\[.*?\]\(.*?\))/g,h;for(;(h=u.exec(n))!==null;)d.push({start:h.index,end:h.index+h[0].length});let m=null;for(let p=c.length-1;p>=0;p--){let f=c[p],g=!1;for(let b of d)if(f.start>=b.start&&f.end<=b.end){g=!0;break}if(!g){m=f;break}}if(m){let p=n.substring(0,m.start),f=n.substring(m.end),g=`[[${t.file.basename}]]`;t.file.basename!==m.text&&(g=`[[${t.file.basename}|${m.text}]]`);let b=p+g+f;await i.vault.modify(e,b);let y=new wa("",7e3),k=y.noticeEl;k.empty(),k.createSpan({text:`Linked: "${r}" \u2192 [[${t.file.basename}]]`});let v=k.createEl("button",{text:"Undo",cls:"stnd-panel-btn stnd-panel-btn-secondary"});v.style.cssText="margin-left: 8px; padding: 2px 8px; font-size: 11px; height: 22px;",v.addEventListener("click",async()=>{await i.vault.modify(e,s),y.hide(),new wa(`Link undone: "${r}"`),typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(),typeof window.stndPanelRefreshLinks=="function"&&window.stndPanelRefreshLinks()})}else new wa(`Could not find a valid match for "${r}".`)}jl.exports={aliasCache:Ls,getFileAliases:ql,isFileIgnoredForMycelium:ka,findOutgoingUnlinkedMentions:uh,createMentionLink:hh}});var Gl=O((Nw,Hl)=>{"use strict";var{SuggestModal:ph}=require("obsidian"),{Decoration:mn,ViewPlugin:fh}=require("@codemirror/view"),{escapeRegex:Kl}=Ns(),{createMentionLink:Sa}=va(),gn=0;function mh(){return gn++,gn}var gh=fh.fromClass(class{constructor(i){this.lastRevision=gn,this.decorations=mn.none,this.view=i,this.buildDecorations(i)}update(i){(i.docChanged||i.viewportChanged||this.lastRevision!==gn)&&(this.lastRevision=gn,this.buildDecorations(i.view))}buildDecorations(i){if(!window.stndMyceliumSettings?.enableGhostLinks){this.decorations=mn.none;return}let t=window.stndMyceliumCache||[];if(!t||t.length===0){this.decorations=mn.none;return}let n=[...t].sort((c,d)=>(d.term?.length||0)-(c.term?.length||0)),s=[],a=[],r=-1,o=i.app||window.app,l=o?.workspace?.getActiveFile();if(l&&o?.metadataCache){let c=o.metadataCache.getFileCache(l);c?.frontmatterPosition&&(r=c.frontmatterPosition.end.offset)}for(let{from:c,to:d}of i.visibleRanges){let u=i.state.doc.sliceString(c,d);if(u)for(let h of n){if(l&&h.file?.path===l.path)continue;let m=h.term;if(!m||m.length<2)continue;let p=new RegExp(`\\b${Kl(m)}\\b`,"gi"),f;for(;(f=p.exec(u))!==null;){let g=c+f.index,b=g+f[0].length;if(r>-1&&g<r)continue;let y=Math.max(0,g-150),k=Math.min(i.state.doc.length,b+150),v=i.state.doc.sliceString(y,k),T=g-y,C=T+f[0].length,I=v.slice(0,T),S=v.slice(C);I.lastIndexOf("[[")>I.lastIndexOf("]]")&&S.indexOf("]]")!==-1||I.lastIndexOf("[")>I.lastIndexOf("]")&&S.indexOf(")")!==-1||a.some(w=>g>=w.start&&g<w.end||b>w.start&&b<=w.end||g<=w.start&&b>=w.end)||(a.push({start:g,end:b}),s.push(mn.mark({class:"mycelium-ghost-link",attributes:{title:`\u{1F331} Click to open ${h.file.basename} \xB7 Alt+Click to link`,"data-target":h.file.path,"data-term":m,"data-basename":h.file.basename}}).range(g,b)))}}}s.sort((c,d)=>c.from-d.from||c.to-d.to),this.decorations=mn.set(s)}},{decorations:i=>i.decorations,eventHandlers:{click:(i,e)=>{let t=i.target.closest(".mycelium-ghost-link");if(!t)return!1;let n=t.getAttribute("data-target"),s=t.getAttribute("data-term"),a=t.getAttribute("data-basename")||t.textContent;if(!n||!s)return!1;let r=e.app||window.app,o=r.vault.getAbstractFileByPath(n),l=r.workspace.getActiveFile();if(!o||!l)return!1;if(i.altKey)return i.preventDefault(),i.stopPropagation(),Sa(r,l,{file:o,term:s}),!0;let{Menu:c,Platform:d}=require("obsidian");if(d.isMobile){i.preventDefault(),i.stopPropagation();let u=new c;return u.addItem(h=>{h.setTitle(`Lier [[${a}]]`).setIcon("link").onClick(()=>{Sa(r,l,{file:o,term:s})})}),u.showAtMouseEvent(i),!0}return i.preventDefault(),i.stopPropagation(),r.workspace.getLeaf(i.ctrlKey||i.metaKey).openFile(o),!0}}}),xa=class extends ph{constructor(e,t,n){super(e),this.activeFile=t,this.suggestions=n,this.setPlaceholder("Select a concept to link...")}getSuggestions(e){return this.suggestions.filter(t=>t.file.basename.toLowerCase().includes(e.toLowerCase())||t.term.toLowerCase().includes(e.toLowerCase()))}renderSuggestion(e,t){t.createEl("div",{text:e.file.basename,cls:"link-suggest-title"}),t.createEl("small",{text:`Found mention: "${e.term}"`,cls:"link-suggest-desc"})}async onChooseSuggestion(e){await Sa(this.app,this.activeFile,e)}};function Vl(i,e){let t=i.nodeValue,n=[];for(let r of e){let o=new RegExp(`\\b${Kl(r.term)}\\b`,"gi"),l;for(;(l=o.exec(t))!==null;){let c=l.index,d=c+l[0].length;n.some(h=>c<h.end&&d>h.start)||n.push({start:c,end:d,sug:r,text:l[0]})}}if(!n.length)return;n.sort((r,o)=>r.start-o.start);let s=document.createDocumentFragment(),a=0;for(let r of n){r.start>a&&s.appendChild(document.createTextNode(t.slice(a,r.start)));let o=document.createElement("span");o.className="mycelium-ghost-link",o.textContent=r.text,o.setAttribute("title",`\u{1F331} Click to open ${r.sug.file.basename}`),o.setAttribute("data-target",r.sug.file.path),o.setAttribute("data-term",r.sug.term),o.setAttribute("data-basename",r.sug.file.basename),s.appendChild(o),a=r.end}a<t.length&&s.appendChild(document.createTextNode(t.slice(a))),i.parentNode.replaceChild(s,i)}function yh(i,e){let t=[...e].filter(r=>r.term&&r.term.length>=2).sort((r,o)=>(o.term?.length||0)-(r.term?.length||0));if(!t.length)return;let n=document.createTreeWalker(i,NodeFilter.SHOW_TEXT,{acceptNode(r){let o=r.nodeValue;if(!o||!o.trim())return NodeFilter.FILTER_REJECT;let l=r.parentElement;for(;l;){let c=l.tagName;if(c==="A"||c==="CODE"||c==="PRE"||c==="BUTTON"||l.classList?.contains("mycelium-ghost-link")||l.classList?.contains("mycelium-compost-footer")||l.classList?.contains("bases-view")||l.classList?.contains("block-language-base")||l.classList?.contains("mod-bases")||l.classList?.contains("bases-embed")||l.getAttribute?.("data-type")==="bases")return NodeFilter.FILTER_REJECT;if(l===i)break;l=l.parentElement}return NodeFilter.FILTER_ACCEPT}}),s=[],a;for(;a=n.nextNode();)s.push(a);for(let r of s)Vl(r,t)}Hl.exports={ghostLinksPlugin:gh,LinkingModal:xa,applyGhostLinksToTextNode:Vl,applyReadingGhostLinks:yh,bumpGhostLinksRevision:mh}});var zl=O((Lw,Wl)=>{"use strict";var{PluginSettingTab:bh,Setting:Ea}=require("obsidian"),Ta=class extends bh{constructor(e,t){super(e,t),this.plugin=t,this.settings=t.settings.mycelium}display(){let{containerEl:e}=this;e.empty(),e.createEl("h2",{text:"Mycelium (Link Assist)"}),e.createEl("p",{text:"The Mycelium engine connects your thoughts by finding unlinked mentions of other notes in your current text. When you link a mention, it connects the LAST occurrence of the word, encouraging the reader to read the whole text before clicking away.",cls:"setting-item-description"}),new Ea(e).setName("Enable Ghost Links (Option A)").setDesc("Subtly underlines potential links in the editor. Alt+Click or tap to link them.").addToggle(t=>t.setValue(this.settings.enableGhostLinks).onChange(async n=>{this.settings.enableGhostLinks=n,window.stndMyceliumSettings=this.settings,await this.plugin.saveSettings(),this.plugin.mycelium?.updateAllReadingGhostLinks(),typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(null,!0)})),new Ea(e).setName("Enable Linking Command").setDesc("Adds a command 'Tend the Mycelium (Link mentions)' to the palette. Opens a modal to link mentions.").addToggle(t=>t.setValue(this.settings.enableLinkingCommand??this.settings.enableGraftingCommand??!0).onChange(async n=>{this.settings.enableLinkingCommand=n,this.settings.enableGraftingCommand=n,await this.plugin.saveSettings()})),new Ea(e).setName("Enable Compost Footer").setDesc("Silently appends a list of potential links at the bottom of the Reading View for passive discovery.").addToggle(t=>t.setValue(this.settings.enableCompostFooter).onChange(async n=>{this.settings.enableCompostFooter=n,window.stndMyceliumSettings=this.settings,await this.plugin.saveSettings(),this.plugin.mycelium?.updateAllCompostFooters(),typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(null,!0)}))}};Wl.exports={MyceliumSettingTab:Ta}});var Ms=O((Mw,Jl)=>{"use strict";var{Notice:Ca,MarkdownView:Na}=require("obsidian"),{escapeRegex:wh,getSearchableContent:kh}=Ns(),{aliasCache:yn,findOutgoingUnlinkedMentions:Aa,createMentionLink:La}=va(),{ghostLinksPlugin:vh,LinkingModal:Sh,applyReadingGhostLinks:Yl,bumpGhostLinksRevision:xh}=Gl(),{MyceliumSettingTab:Eh}=zl(),Ma=class{constructor(e,t){this.app=e,this.plugin=t,t.settings.mycelium||(t.settings.mycelium={enableGhostLinks:!1,enableLinkingCommand:!0,enableCompostFooter:!1}),this.settings=t.settings.mycelium}async refreshSuggestions(e=null,t=!1){let n=this.settings.enableGhostLinks||this.settings.enableCompostFooter;if(!t&&!n&&!(window.stndMyceliumCache||[]).length)return;let s=this.app.workspace.getActiveFile(),a=[];!n||!s||s.extension!=="md"?a=[]:e?a=e:a=await Aa(this.app,s,this.plugin);let r=window.stndMyceliumCache||[],o=r.length===a.length&&r.every((l,c)=>l.term===a[c]?.term&&l.file?.path===a[c]?.file?.path);window.stndMyceliumCache=a,!(!t&&o)&&(xh(),this.app.workspace.iterateAllLeaves(l=>{if(l.view instanceof Na){if(l.view.editor?.cm)try{l.view.editor.cm.dispatch({})}catch{}l.view.getMode?.()==="preview"&&l.view.previewMode&&(this.updateReadingGhostLinks(l),this.updateCompostFooter(l))}}))}updateAllReadingGhostLinks(){this.app.workspace.iterateAllLeaves(e=>{e.view instanceof Na&&e.view.getMode?.()==="preview"&&e.view.previewMode&&this.updateReadingGhostLinks(e)})}updateReadingGhostLinks(e){if(!e?.view?.previewMode)return;let t=this.settings.enableGhostLinks,n=e.view.previewMode.containerEl;if(!n)return;if(!t){n.querySelectorAll(".mycelium-ghost-link:not(.mycelium-compost-footer *)").forEach(c=>{let d=c.parentNode;d&&(d.replaceChild(document.createTextNode(c.textContent||""),c),d.normalize())});return}let s=this.app.workspace.getActiveFile(),a=e.view.file;if(!a||!s||a.path!==s.path||e.view.getViewType?.()==="bases")return;let r=(window.stndMyceliumCache||[]).filter(l=>l.file?.path!==a.path);if(!r.length)return;let o=e.view.previewMode.renderer;if(o?.sections)for(let l of o.sections)l!==o.footer&&l.el&&Yl(l.el,r)}updateAllCompostFooters(){this.app.workspace.iterateAllLeaves(e=>{e.view instanceof Na&&e.view.getMode?.()==="preview"&&e.view.previewMode&&this.updateCompostFooter(e)})}updateCompostFooter(e){if(!e?.view?.previewMode)return;let t=e.view.previewMode.renderer;if(!t)return;if(t.sections)for(let d of t.sections)d!==t.footer&&d.el&&d.el.querySelectorAll(".mycelium-compost-footer").forEach(h=>h.remove());let n=this.app.workspace.getActiveFile(),s=e.view.file,a=this.settings.enableCompostFooter,r=a&&s&&n&&s.path===n.path?window.stndMyceliumCache||[]:[];if(!a||r.length===0){if(t.footer?.el){let u=t.footer.el.querySelector(".mycelium-compost-footer");u&&(u.remove(),t.footer.resetCompute?.(),t.queueRender?.())}let d=e.view.containerEl?.querySelectorAll(".mycelium-compost-footer");d&&d.forEach(u=>u.remove());return}t.footer||t.addFooter();let o=t.footer?.el;if(!o)return;let l=o.querySelector(".mycelium-compost-footer");l?l.empty():(l=document.createElement("div"),l.className="mycelium-compost-footer",o.appendChild(l)),l.createEl("hr",{cls:"mycelium-footer-hr"}),l.createEl("h4",{text:"Mycelium",cls:"mycelium-footer-title"});let c=l.createEl("div",{cls:"mycelium-footer-grid"});for(let d of r)c.createEl("div",{cls:"mycelium-footer-item"}).createEl("span",{text:d.file.basename,cls:"mycelium-ghost-link",attr:{title:`\u{1F331} Click to open ${d.file.basename} \xB7 Alt+Click to link`,"data-target":d.file.path,"data-term":d.term,"data-basename":d.file.basename}});t.footer.resetCompute?.(),t.queueRender?.()}async load(){window.stndMyceliumCache=[],window.stndMyceliumSettings=this.settings,window.stndMyceliumFeature=this,window.stndRefreshMycelium=(t,n=!1)=>this.refreshSuggestions(t,n),this.refreshSuggestions(),this.plugin.registerEvent(this.app.workspace.on("active-leaf-change",()=>{let n=this.app.workspace.getActiveFile()?.path||null;n&&n===this._lastScannedFilePath||(this._lastScannedFilePath=n,this._leafChangeTimeout&&clearTimeout(this._leafChangeTimeout),this._leafChangeTimeout=setTimeout(()=>{this.refreshSuggestions()},500))})),this.plugin.registerEvent(this.app.workspace.on("layout-change",()=>{this._layoutCompostTimeout&&clearTimeout(this._layoutCompostTimeout),this._layoutCompostTimeout=setTimeout(()=>{this.updateAllCompostFooters()},400)})),this.plugin.registerEvent(this.app.workspace.on("file-open",()=>{this.updateAllCompostFooters()})),this.plugin.registerEvent(this.app.metadataCache.on("changed",t=>{yn.delete(t.path);let n=this.app.workspace.getActiveFile();n&&t.path===n.path&&(this.cacheTimeout&&clearTimeout(this.cacheTimeout),this.cacheTimeout=setTimeout(()=>this.refreshSuggestions(),1500))})),this.plugin.registerEvent(this.app.vault.on("delete",t=>{yn.delete(t.path)})),this.plugin.registerEvent(this.app.vault.on("rename",(t,n)=>{yn.delete(n),yn.delete(t.path)})),this.plugin.registerEditorExtension(vh),(this.settings.enableLinkingCommand??this.settings.enableGraftingCommand)&&this.plugin.addCommand({id:"mycelium-link-mentions",name:"Tend the Mycelium (Link mentions)",callback:async()=>{let t=this.app.workspace.getActiveFile();if(!t||t.extension!=="md"){new Ca("Open a markdown note to tend the mycelium.");return}new Ca("Scanning for roots...");let n=await Aa(this.app,t,this.plugin);if(n.length===0){new Ca("No unlinked mentions found.");return}new Sh(this.app,t,n).open()}}),this.plugin.registerMarkdownPostProcessor(t=>{try{let n=t.querySelectorAll(".mycelium-compost-footer");n.length>0&&n.forEach(s=>s.remove())}catch(n){console.error("[Standard] Mycelium section cleanup error",n)}}),this.plugin.registerMarkdownPostProcessor((t,n)=>{try{if(!this.settings.enableGhostLinks)return;let s=this.app.workspace.getActiveFile();if(!s||s.path!==n.sourcePath)return;let a=window.stndMyceliumCache||[];if(!a.length)return;Yl(t,a)}catch(s){console.error("[Standard] Mycelium reading-view ghost links failed",s)}}),this.plugin.registerDomEvent(document,"click",t=>{let n=t.target?.closest?.(".mycelium-ghost-link");if(!n||!n.closest(".markdown-reading-view")&&!n.closest(".markdown-preview-view"))return;let s=n.getAttribute("data-target");if(!s)return;let a=this.app.vault.getAbstractFileByPath(s);if(a){if(t.preventDefault(),t.stopPropagation(),t.altKey){let r=n.getAttribute("data-term"),o=this.app.workspace.getActiveFile();r&&o&&La(this.app,o,{file:a,term:r});return}this.app.workspace.getLeaf(t.ctrlKey||t.metaKey).openFile(a)}})}async unload(){this._leafChangeTimeout&&clearTimeout(this._leafChangeTimeout),this._layoutCompostTimeout&&clearTimeout(this._layoutCompostTimeout),this.cacheTimeout&&clearTimeout(this.cacheTimeout),yn.clear()}};Jl.exports={MyceliumFeature:Ma,MyceliumSettingTab:Eh,findOutgoingUnlinkedMentions:Aa,createMentionLink:La,graftLink:La,escapeRegex:wh,getSearchableContent:kh}});var Xl=O((Iw,Ql)=>{"use strict";var Th=require("obsidian"),{renderModalHeader:Ch}=Ae(),Ia=class extends Th.Modal{constructor(e,t,n){super(e),this.items=t,this.checked=new Set(n.checked?t.map(s=>s.key):[]),this.onRemove=n.onRemove,this.onKeep=n.onKeep,this._settled=!1}onOpen(){let{contentEl:e}=this;e.addClass("stnd-modal");let t=this.items.length>1;Ch(e,t?"Standard Garden: Online notes":"Standard Garden: Note removed"),e.createEl("p",{cls:"stnd-modal-message",text:t?`${this.items.length} notes are still live in your garden but are no longer in your vault.`:`"${this.items[0].title}" ${this.items[0].reason}.`}),e.createEl("p",{cls:"stnd-modal-detail",text:t?"Tick the ones to remove from the garden. Your files are not touched.":"It is still live in your garden. Remove it online too?"});let n=()=>{r.setText(`Remove ${this.checked.size} online`),r.disabled=this.checked.size===0};if(t){let o=e.createEl("div",{cls:"stnd-followup-bar"}),l=o.createEl("button",{text:"Select all",cls:"stnd-modal-btn-cancel"}),c=o.createEl("button",{text:"None",cls:"stnd-modal-btn-cancel"}),d=e.createEl("div",{cls:"stnd-followup-list"}),u=[];for(let h of this.items){let m=d.createEl("label",{cls:"stnd-followup-row"}),p=m.createEl("input",{type:"checkbox"});p.checked=this.checked.has(h.key),p.addEventListener("change",()=>{p.checked?this.checked.add(h.key):this.checked.delete(h.key),n()}),u.push([h,p]);let f=m.createEl("span",{cls:"stnd-followup-text"});f.createEl("span",{text:h.title}),f.createEl("small",{text:h.reason,cls:"stnd-followup-reason"})}l.addEventListener("click",()=>{for(let[h,m]of u)m.checked=!0,this.checked.add(h.key);n()}),c.addEventListener("click",()=>{for(let[,h]of u)h.checked=!1;this.checked.clear(),n()})}let s=e.createEl("div",{cls:"stnd-modal-btns"}),a=s.createEl("button",{text:"Keep online",cls:"stnd-modal-btn-cancel"}),r=s.createEl("button",{cls:"mod-warning"});a.addEventListener("click",()=>{this._settled=!0,this.close(),this.onKeep(this.items)}),r.addEventListener("click",()=>{this._settled=!0,this.close();let o=this.items.filter(l=>this.checked.has(l.key));this.onRemove(o,this.items.filter(l=>!this.checked.has(l.key)))}),n()}onClose(){this.contentEl.empty(),this._settled||this.onLater&&this.onLater()}};Ql.exports={FollowUpModal:Ia}});var ic=O((_w,sc)=>{"use strict";var Zl=require("obsidian"),{isPublishIntent:ec}=Z(),{parseFolderList:Nh,isInFolderList:Ah}=at(),{fetchWithRetry:Lh}=ha(),{FollowUpModal:Mh}=Xl(),Ih=2500,tc=800,_h=3e3,Fh=6e3;function nc(i,e){let t=String(e?.["garden-short"]||"").match(/stnd\.gd\/([A-Za-z0-9_-]+)/),n=t?t[1]:null,s=String(e?.["garden-url"]||""),a=s.match(/\/@[^/]+\/(.+?)\/?$/),r=e?.permalink??e?.slug,o=null;if(r!=null){let d=String(r).replace(/^\/+|\/+$/g,"");o=d===""?"~root":d}else if(a)try{o=decodeURIComponent(a[1])}catch{o=a[1]}let l=!!(n||s),c=n||(o?`slug:${o}`:null);return{nanoId:n,slug:o,online:l,key:c,title:i.basename}}var _a=class{constructor(e,t){this.app=e,this.plugin=t,this.settleTimers=new Map,this.pending=new Map,this.flushTimer=null,this.saveTimer=null,this.asking=!1}get enabled(){return this.plugin.settings.followUpOnline!==!1&&!!this.plugin.settings.apiKey}get ledger(){return this.plugin.settings.onlineLedger||(this.plugin.settings.onlineLedger={}),this.plugin.settings.onlineLedger}get declined(){return this.plugin.settings.declinedFollowUp||(this.plugin.settings.declinedFollowUp={}),this.plugin.settings.declinedFollowUp}isExcluded(e){return Ah(e,Nh(this.plugin.settings.excludedFolders))}isNote(e){return e instanceof Zl.TFile&&e.extension==="md"}frontmatterOf(e){return this.app.metadataCache.getFileCache(e)?.frontmatter||{}}entryByPath(e){for(let[t,n]of Object.entries(this.ledger))if(n.path===e)return{key:t,entry:n};return null}save(){clearTimeout(this.saveTimer),this.saveTimer=setTimeout(()=>this.plugin.saveSettings(),_h)}async load(){let{vault:e,metadataCache:t,workspace:n}=this.app;this.plugin.registerEvent(t.on("changed",s=>{!this.isNote(s)||!this.enabled||(clearTimeout(this.settleTimers.get(s.path)),this.settleTimers.set(s.path,setTimeout(()=>this.settle(s.path),Ih)))})),this.plugin.registerEvent(e.on("delete",s=>{if(!this.isNote(s)||!this.enabled)return;let a=this.entryByPath(s.path);a&&this.queue(a.key,a.entry,"was deleted from your vault",!1)})),this.plugin.registerEvent(e.on("rename",(s,a)=>{if(!this.isNote(s)||!this.enabled)return;let r=this.entryByPath(a);r&&(this.isExcluded(s.path)?this.queue(r.key,{...r.entry,path:a},"was moved to a folder the garden ignores",!1):(r.entry.path=s.path,this.save()))})),n.onLayoutReady(()=>setTimeout(()=>this.startupCheck(),Fh))}unload(){for(let e of this.settleTimers.values())clearTimeout(e);clearTimeout(this.flushTimer),clearTimeout(this.saveTimer)}settle(e){if(this.settleTimers.delete(e),!this.enabled)return;let t=this.app.vault.getFileByPath(e);if(!t)return;let n=this.frontmatterOf(t),s=this.entryByPath(e);if(s&&!ec(n)&&!this.isExcluded(e)){this.queue(s.key,s.entry,"is no longer set to publish",!1);return}this.track(t,n)}track(e,t){if(this.isExcluded(e.path))return;let n=nc(e,t);if(!n.online||!n.key)return;let s=this.ledger[n.key];(!s||s.path!==e.path||s.slug!==n.slug)&&(this.ledger[n.key]={slug:n.slug,title:n.title,path:e.path},this.save()),ec(t)&&this.declined[n.key]&&(delete this.declined[n.key],this.save())}startupCheck(){if(!this.enabled)return;let e=Object.entries(this.ledger);if(e.length>0){for(let[n,s]of e){let a=this.app.vault.getFileByPath(s.path),r=a&&this.isExcluded(s.path)?"was moved to a folder the garden ignores":a?null:"is no longer in your vault";r&&this.queue(n,s,r,!0)}return}let t=new Set;for(let n of this.app.vault.getMarkdownFiles()){if(this.isExcluded(n.path))continue;let s=this.frontmatterOf(n),a=nc(n,s);a.key&&t.add(a.key),this.track(n,s)}for(let[n,s]of Object.entries(this.ledger)){if(t.has(n))continue;let a=this.app.vault.getFileByPath(s.path),r=a&&this.isExcluded(s.path)?"was moved to a folder the garden ignores":"is no longer in your vault";a&&!this.isExcluded(s.path)||this.queue(n,s,r,!0)}}queue(e,t,n,s){this.declined[e]||(this.pending.set(e,{key:e,slug:t.slug,title:t.title,path:t.path,reason:n,startup:s}),clearTimeout(this.flushTimer),this.flushTimer=setTimeout(()=>this.ask(),tc))}async remoteNotes(){let e=await Lh(`${this.plugin.settings.apiUrl}/publish`,{method:"GET",headers:{"x-api-key":this.plugin.settings.apiKey}});return e.ok?(await e.json())?.notes||[]:null}async ask(){if(this.asking||!this.pending.size||!this.enabled)return;this.asking=!0;let e=[...this.pending.values()];this.pending.clear();try{let t=await this.remoteNotes();if(!t)return;let n=new Map(t.filter(r=>r.nano_id).map(r=>[r.nano_id,r])),s=new Map(t.map(r=>[r.slug,r])),a=[];for(let r of e){let o=!r.key.startsWith("slug:")&&n.get(r.key)||r.slug!=null&&s.get(r.slug);if(!o){delete this.ledger[r.key];continue}a.push({...r,slug:o.slug})}if(this.save(),!a.length)return;await new Promise(r=>{let o=new Mh(this.app,a,{checked:!a[0].startup&&a.length<=5,onRemove:async(l,c)=>{await this.removeOnline(l),this.keep(c),r()},onKeep:l=>{this.keep(l),r()}});o.onLater=r,o.open()})}catch(t){console.error("[Standard] Online follow-up failed:",t)}finally{this.asking=!1,this.pending.size&&(this.flushTimer=setTimeout(()=>this.ask(),tc))}}keep(e){for(let t of e)this.declined[t.key]=!0;e.length&&this.save()}async removeOnline(e){let t=this.plugin.garden,n=0,s=0;for(let a=0;a<e.length;a++){let r=e[a],o=r.reason==="is no longer set to publish"?this.app.vault.getFileByPath(r.path):null,l=await t.unpublishNote(o,r.slug);!l&&/429/.test(String(t.lastError||""))&&(await new Promise(c=>setTimeout(c,3e4)),l=await t.unpublishNote(o,r.slug)),l?(n++,delete this.ledger[r.key]):s++,e.length>20&&await new Promise(c=>setTimeout(c,1100))}this.save(),new Zl.Notice(s?`Garden: ${n} removed online, ${s} could not be removed. Try again later.`:`Garden: ${n} note${n===1?"":"s"} removed from the garden.`,s?8e3:4e3)}};sc.exports={OnlineFollowUpFeature:_a}});var rc=O((Fw,ac)=>{"use strict";var{KNOWN_TOKENS:Oh,TOKEN_GROUPS:Dh,RAW_SANITIZER_MAP:$h}=Z();ac.exports={_humanizeTokenKey(i){let e={"font-text":"Body font","font-header":"Heading font","font-monospace":"Code font","font-interface":"UI font","font-weight":"Body weight","font-weight-bold":"Bold weight","font-header-weight":"Heading weight","font-header-letter-spacing":"Letter spacing","font-header-line-height":"Line height","font-header-style":"Heading style",density:"Density","optical-ratio":"Optical ratio","line-width":"Line width","body-max-width":"Max width",margin:"Base unit","margin-block":"Block multiplier",foreground:"Foreground",background:"Background",accent:"Accent"};if(e[i])return e[i];let t=i.replace(/^color-(light|dark)-/,"").replace(/^color-/,"").replace(/^font-/,"");return t.charAt(0).toUpperCase()+t.slice(1).replace(/-/g," ")},_getTokenFieldType(i){let e=$h?.get(i);return e==="color"||i.startsWith("color-")||i==="accent"||i==="foreground"||i==="background"?"color":e==="number"?"number":"text"},_renderTokenGroups(i,e,t){for(let n of Dh){let s=i.createEl("details",{cls:"stnd-panel-group stnd-panel-token-group"});s.createEl("summary",{text:n.title});let a=s.createEl("div",{cls:"stnd-panel-fields"});for(let r of n.keys){let o=this._getTokenFieldType(r),l=n.defaults?.[r],c=l?String(l).replace(/^["']|["']$/g,""):"",d=r.includes("line-height")||r.includes("margin")?"0.05":r.includes("weight")?"50":"1";this._renderField(a,e,t,{key:r,label:this._humanizeTokenKey(r),type:o,placeholder:c,step:d})}}},_renderDesignSection(i,e,t){let n=Object.keys(t).some(a=>Oh.has(a)||a.startsWith("stnd-")||a.startsWith("stnd_")),{body:s}=this._createCollapsibleSection(i,"design","Design",{badge:n?"Custom":null});this._renderAIGenerate(s,e,t),this._renderTokenGroups(s,e,t)},_renderField(i,e,t,n){let s=i.createEl("div",{cls:"stnd-panel-field"});s.createEl("label",{text:n.label,cls:"stnd-panel-field-label"});let a=t[n.key];switch(n.type){case"text":{let r=s.createEl("input",{cls:"stnd-panel-input",type:"text"});r.placeholder=n.placeholder||"",r.value=a??"",r.addEventListener("input",()=>{this._setFrontmatter(e,n.key,r.value||null)});break}case"number":{let r=s.createEl("input",{cls:"stnd-panel-input",type:"number"});r.placeholder=n.placeholder||"",r.step=n.step||"1",r.value=a??"",r.addEventListener("input",()=>{let o=r.value===""?null:Number(r.value);this._setFrontmatter(e,n.key,o)});break}case"toggle":{let r=a!==void 0?!!(a&&a!=="false"):n.default??!1,o=s.createEl("div",{cls:"checkbox-container"+(r?" is-enabled":"")});o.addEventListener("click",()=>{let l=!o.hasClass("is-enabled");o.toggleClass("is-enabled",l),this._setFrontmatter(e,n.key,l)});break}case"dropdown":{let r=s.createEl("select",{cls:"dropdown stnd-panel-select"});for(let o of n.options){let l=r.createEl("option",{text:o||"\u2014",value:o});(a??"")===o&&(l.selected=!0)}r.addEventListener("change",()=>{this._setFrontmatter(e,n.key,r.value||null)});break}case"color":{let r=s.createEl("div",{cls:"stnd-panel-color-wrap"}),o=r.createEl("input",{type:"color",cls:"stnd-panel-color"}),l=r.createEl("input",{type:"text",cls:"stnd-panel-input stnd-panel-color-text"});l.placeholder=n.placeholder||"#000000";let c=a??"",d=this._toHex(c);o.value=d||"#000000",l.value=c,o.addEventListener("input",()=>{l.value=o.value,this._setFrontmatter(e,n.key,o.value)}),l.addEventListener("input",()=>{let u=this._toHex(l.value);u&&(o.value=u),this._setFrontmatter(e,n.key,l.value||null)});break}}},_toHex(i){if(!i)return null;let e=String(i).trim().replace(/^["']|["']$/g,"");return/^#[0-9a-f]{6}$/i.test(e)?e:/^#[0-9a-f]{3}$/i.test(e)?"#"+e[1]+e[1]+e[2]+e[2]+e[3]+e[3]:null}}});var cc=O((Ow,lc)=>{"use strict";var J=require("obsidian"),{StndConfirmModal:oc}=Tn();lc.exports={async runScan(){this.isAuditing=!0,this.render();try{this.auditData=await this.plugin.vaultAudit.performAudit()}catch(i){console.error("[Garden] Audit failed:",i)}finally{this.isAuditing=!1,this.render()}},_renderAuditTab(i){let e=i.createEl("div",{cls:"stnd-audit-container"}),t=e.createEl("div",{cls:"stnd-audit-header-row"});t.createEl("h3",{text:"Vault Audit",cls:"stnd-audit-title"});let n=t.createEl("button",{cls:"stnd-audit-refresh-btn"+(this.isAuditing?" is-loading":""),title:"Refresh audit"});if(J.setIcon(n,"refresh-cw"),n.addEventListener("click",()=>this.runScan()),!this.auditData&&!this.isAuditing){this.runScan();return}if(this.isAuditing){let m=e.createEl("div",{cls:"stnd-audit-loading"}),p=m.createEl("div",{cls:"stnd-audit-spinner"});J.setIcon(p,"stnd-garden-loading"),m.createEl("p",{text:"Scanning vault...",cls:"stnd-audit-loading-text"});return}let{brokenEmbeds:s,brokenLinks:a,orphanedMedia:r}=this.auditData,o=e.createEl("div",{cls:"stnd-audit-stats-row"}),l=o.createEl("div",{cls:"stnd-audit-stat-card type-embed"});l.createEl("div",{text:String(s.length),cls:"stnd-audit-stat-number"}),l.createEl("div",{text:"Broken Media",cls:"stnd-audit-stat-label"});let c=o.createEl("div",{cls:"stnd-audit-stat-card type-link"});c.createEl("div",{text:String(a.length),cls:"stnd-audit-stat-number"}),c.createEl("div",{text:"Broken Links",cls:"stnd-audit-stat-label"});let d=o.createEl("div",{cls:"stnd-audit-stat-card type-orphan"});d.createEl("div",{text:String(r.length),cls:"stnd-audit-stat-number"}),d.createEl("div",{text:"Orphaned Media",cls:"stnd-audit-stat-label"});let u=0,h=new Set(s.map(m=>m.link.split("/").pop().toLowerCase()));for(let m of r){let p=m.name.match(/^(\d{6}_\d{4}_)(.*)/);p&&h.has(p[2].toLowerCase())&&u++}if(u>0){let m=e.createEl("div",{cls:"stnd-audit-banner stnd-audit-banner-warning"}),p=m.createEl("span",{cls:"stnd-audit-banner-icon"});J.setIcon(p,"alert-triangle");let f=m.createEl("div",{cls:"stnd-audit-banner-text"});f.createEl("strong",{text:"Double Timestamps Detected"}),f.createEl("span",{text:`${u} orphaned images match broken links due to double timestamping.`});let g=m.createEl("button",{cls:"stnd-panel-btn stnd-audit-banner-btn",text:"Auto Repair"});g.addEventListener("click",async()=>{g.disabled=!0,g.textContent="Repairing...";let b=await this.plugin.vaultAudit.fixDoubleTimestamps();new J.Notice(`${b} images successfully repaired!`),this.runScan()})}this._renderAuditSection(e,"Broken Images & Media",s,"image",m=>this._renderBrokenEmbeds(m,s),null,!1),this._renderAuditSection(e,"Broken Internal Links",a,"link",m=>this._renderBrokenLinks(m,a),null,!1),this._renderAuditSection(e,"Orphaned Media",r,"folder",m=>this._renderOrphanedMedia(m,r),r.length>0?()=>{new oc(this.plugin.app,`Delete permanently the ${r.length} orphaned media files?
-
-This action is irreversible.`,"Delete all",async()=>{let m=0;for(let p of r)await this.plugin.vaultAudit.deleteOrphan(p)&&m++;new J.Notice(`${m} files deleted.`),this.runScan()},()=>{}).open()}:null,r.length<=50)},_renderAuditSection(i,e,t,n,s,a=null,r=!1){let o=i.createEl("details",{cls:"stnd-panel-group stnd-audit-section"});t.length>0&&r&&o.setAttribute("open","");let l=o.createEl("summary"),c=l.createEl("div",{cls:"stnd-audit-section-title-wrap"}),d=c.createEl("span",{cls:"stnd-audit-section-icon"});J.setIcon(d,n),c.createEl("span",{text:`${e} (${t.length})`}),a&&l.createEl("button",{cls:"stnd-audit-bulk-btn",text:"Clean"}).addEventListener("click",m=>{m.preventDefault(),m.stopPropagation(),a()});let u=o.createEl("div",{cls:"stnd-audit-section-content"});if(t.length===0){let h=u.createEl("div",{cls:"stnd-audit-empty-success"}),m=h.createEl("span",{cls:"stnd-audit-check-icon"});J.setIcon(m,"check"),h.createEl("span",{text:"Everything is in order"})}else s(u)},_renderBrokenEmbeds(i,e){if(e.length>50){let t=i.createEl("div",{cls:"stnd-audit-banner stnd-audit-banner-warning"});t.style.margin="0 0 var(--size-4-3) 0";let n=t.createEl("div",{cls:"stnd-audit-banner-text"});n.createEl("strong",{text:"Render Hidden for Safety"}),n.createEl("span",{text:`Displaying the ${e.length} broken media cards is disabled to prevent slowing down Obsidian.`});let s=t.createEl("button",{cls:"stnd-panel-btn stnd-audit-banner-btn",text:"Show anyway"});s.style.background="var(--interactive-accent)",s.style.color="var(--text-on-accent)",s.addEventListener("click",()=>{t.remove(),this._renderBrokenEmbedsList(i,e)})}else this._renderBrokenEmbedsList(i,e)},_renderBrokenEmbedsList(i,e){e.forEach(t=>{let n=i.createEl("div",{cls:"stnd-audit-card"}),s=n.createEl("div",{cls:"stnd-audit-card-source-row"});s.createEl("a",{cls:"stnd-audit-note-link",text:t.file.basename}).addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(t.file,{eState:{line:t.line??0}})}),s.createEl("span",{cls:"stnd-audit-badge-type",text:t.isMedia?"media":"note"}),n.createEl("div",{cls:"stnd-audit-card-broken-target",text:`\u21B3 Missing target: ${t.link}`});let r=n.createEl("div",{cls:"stnd-audit-card-actions"}),o=r.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-secondary stnd-audit-btn-compact",text:"Search"});J.setIcon(o.createEl("span",{cls:"btn-icon"}),"search");let l=`${t.file.path}::${t.link}`;o.addEventListener("click",async()=>{if(this.searchingCandidates[l]){delete this.searchingCandidates[l],this.render();return}let d=await this.plugin.vaultAudit.findCandidates(t.link);this.searchingCandidates[l]=d,this.render()});let c=r.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-danger stnd-audit-btn-compact",text:"Delete"});if(J.setIcon(c.createEl("span",{cls:"btn-icon"}),"trash"),c.addEventListener("click",async()=>{await this.plugin.vaultAudit.removeBrokenReference(t)&&(new J.Notice("Broken reference deleted."),this.runScan())}),this.searchingCandidates[l]){let d=this.searchingCandidates[l],u=n.createEl("div",{cls:"stnd-audit-candidates-wrap"});d.length===0?u.createEl("div",{text:"No file with this name was found.",cls:"stnd-audit-candidates-empty"}):(u.createEl("div",{text:"Files found (click to link):",cls:"stnd-audit-candidates-title"}),d.forEach(h=>{u.createEl("button",{cls:"stnd-audit-candidate-btn",text:h.path}).addEventListener("click",async()=>{await this.plugin.vaultAudit.resolveBrokenEmbed(t,h.path)&&(new J.Notice("Link successfully repaired!"),delete this.searchingCandidates[l],this.runScan())})}))}})},_renderBrokenLinks(i,e){if(e.length>50){let t=i.createEl("div",{cls:"stnd-audit-banner stnd-audit-banner-warning"});t.style.margin="0 0 var(--size-4-3) 0";let n=t.createEl("div",{cls:"stnd-audit-banner-text"});n.createEl("strong",{text:"Rendering hidden for safety"}),n.createEl("span",{text:`Showing the ${e.length} broken-link cards is turned off to keep Obsidian fast. These links usually point to notes you plan to write.`});let s=t.createEl("button",{cls:"stnd-panel-btn stnd-audit-banner-btn",text:"Show anyway"});s.style.background="var(--interactive-accent)",s.style.color="var(--text-on-accent)",s.addEventListener("click",()=>{t.remove(),this._renderBrokenLinksList(i,e)})}else this._renderBrokenLinksList(i,e)},_renderBrokenLinksList(i,e){e.forEach(t=>{let n=i.createEl("div",{cls:"stnd-audit-card"});n.createEl("div",{cls:"stnd-audit-card-source-row"}).createEl("a",{cls:"stnd-audit-note-link",text:t.file.basename}).addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(t.file,{eState:{line:t.line??0}})}),n.createEl("div",{cls:"stnd-audit-card-broken-target",text:`\u21B3 Broken link: [[${t.link}]]`});let r=n.createEl("div",{cls:"stnd-audit-card-actions"}),o=r.createEl("button",{cls:"stnd-panel-btn stnd-audit-btn-compact",text:"Create Note"});J.setIcon(o.createEl("span",{cls:"btn-icon"}),"plus"),o.addEventListener("click",async()=>{await this.plugin.vaultAudit.createMissingNote(t)&&(new J.Notice(`Note "${t.link}" created.`),this.runScan())});let l=r.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-secondary stnd-audit-btn-compact",text:"Remove Link"});J.setIcon(l.createEl("span",{cls:"btn-icon"}),"link-2"),l.addEventListener("click",async()=>{await this.plugin.vaultAudit.removeBrokenLink(t)&&(new J.Notice("Link converted to plain text."),this.runScan())})})},_renderOrphanedMedia(i,e){if(e.length>50){let t=i.createEl("div",{cls:"stnd-audit-banner stnd-audit-banner-warning"});t.style.margin="0 0 var(--size-4-3) 0";let n=t.createEl("div",{cls:"stnd-audit-banner-text"});n.createEl("strong",{text:"Render Hidden for Safety"}),n.createEl("span",{text:`Displaying the ${e.length} orphaned media cards is disabled to prevent slowing down Obsidian.`});let s=t.createEl("button",{cls:"stnd-panel-btn stnd-audit-banner-btn",text:"Show anyway"});s.style.background="var(--interactive-accent)",s.style.color="var(--text-on-accent)",s.addEventListener("click",()=>{t.remove(),this._renderOrphanedMediaList(i,e)})}else this._renderOrphanedMediaList(i,e)},_renderOrphanedMediaList(i,e){e.forEach(t=>{let n=i.createEl("div",{cls:"stnd-audit-card stnd-audit-card-orphan"});if(/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(t.name)){let u=n.createEl("div",{cls:"stnd-audit-orphan-thumb-wrap"}),h=this.app.vault.getResourcePath(t),m=u.createEl("img",{cls:"stnd-audit-orphan-thumb"});m.src=h}let a=n.createEl("div",{cls:"stnd-audit-orphan-info"});a.createEl("div",{text:t.name,cls:"stnd-audit-orphan-name"});let r=Math.round(t.stat.size/102.4)/10,o=r>1e3?`${Math.round(r/102.4)/10} MB`:`${r} KB`;a.createEl("div",{text:`${t.path} (${o})`,cls:"stnd-audit-orphan-path"});let l=n.createEl("div",{cls:"stnd-audit-card-actions"});l.style.marginTop="var(--size-4-2)";let c=l.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-secondary stnd-audit-btn-compact",text:"Open"});J.setIcon(c.createEl("span",{cls:"btn-icon"}),"file-text"),c.addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(t)});let d=l.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-danger stnd-audit-btn-compact",text:"Delete"});J.setIcon(d.createEl("span",{cls:"btn-icon"}),"trash"),d.addEventListener("click",()=>{new oc(this.plugin.app,`Delete permanently the media file "${t.name}"?`,"Delete",async()=>{await this.plugin.vaultAudit.deleteOrphan(t)&&(new J.Notice("Media deleted."),this.runScan())},()=>{}).open()})})}}});var hc=O((Dw,uc)=>{"use strict";var Ce=require("obsidian"),{findOutgoingUnlinkedMentions:Ph,createMentionLink:Rh}=Ms(),{getNoteFrontmatter:dc}=Et();uc.exports={_getFileTags(i){let e=dc(this.plugin.app,i),t=this.plugin.app.metadataCache.getFileCache(i),n=[];if(t?.tags&&n.push(...t.tags.map(s=>s.tag.toLowerCase().replace(/^#/,""))),e?.tags){let s=e.tags;Array.isArray(s)?n.push(...s.map(a=>String(a).toLowerCase().replace(/^#/,""))):typeof s=="string"&&n.push(...s.split(",").map(a=>a.trim().toLowerCase().replace(/^#/,"")))}return n},async _addTagToFile(i,e){let t=e.replace(/^#/,"");await this.plugin.app.fileManager.processFrontMatter(i,n=>{let s=n.tags||[];typeof s=="string"&&(s=s.split(",").map(a=>a.trim())),s.includes(t)||(s.push(t),n.tags=s)})},async _removeTagFromFile(i,e){let t=e.replace(/^#/,"");await this.plugin.app.fileManager.processFrontMatter(i,n=>{let s=n.tags||[];typeof s=="string"&&(s=s.split(",").map(a=>a.trim())),n.tags=s.filter(a=>a!==t)})},async refreshLinksData(){window.stndPanelRefreshLinks=()=>this.refreshLinksData();let i=this.plugin.app.workspace.getActiveFile();if(!i){this.linksData=null;return}this.isLoadingLinks=!0,this.render();try{let e=[],t=this.plugin.app.metadataCache.resolvedLinks||{};for(let s in t)if(s!==i.path&&t[s]?.[i.path]){let a=this.plugin.app.vault.getAbstractFileByPath(s);a&&e.push(a)}let n=await Ph(this.plugin.app,i,this.plugin);typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(n),this.linksData={incoming:e,unlinked:n,file:i}}catch(e){console.error("[Standard] Error loading links data",e)}finally{this.isLoadingLinks=!1,this.render()}},_renderHypheInquiries(i,e){let t=i.createEl("div",{cls:"stnd-resonances-card stnd-inquiries-card"}),n=t.createEl("div",{cls:"stnd-inquiries-header"});n.createEl("span",{cls:"stnd-inquiries-title"}).setText("\u{1F989} Hyphe (AI Thinker)");let a=this.inquiryCache.get(e.path),r=n.createEl("button",{cls:"stnd-inquiries-btn mod-cta",text:a?.questions?.length?"Ask again":"Ask Hyphe"});if(a?.isLoading&&(r.disabled=!0,r.setText("Reflecting...")),r.addEventListener("click",async()=>{await this.triggerHypheInquiry(e)}),a?.isLoading){let o=t.createEl("div",{cls:"stnd-inquiry-loading"});o.style.cssText="font-size: var(--font-ui-smaller); color: var(--text-muted); font-style: italic; padding: 6px 0;",o.setText("Hyphe is reading your note and framing questions...");return}if(a?.error){let o=t.createEl("div",{cls:"stnd-inquiry-error"});o.style.cssText="font-size: 11px; color: var(--color-red); margin-top: 4px;",o.setText(`Error: ${a.error}`);return}if(a?.questions?.length>0){let o=t.createEl("div",{cls:"stnd-inquiries-list"});for(let l of a.questions){let c=o.createEl("div",{cls:"stnd-inquiry-box"});c.createEl("span",{cls:"stnd-inquiry-text"}).setText(l),c.createEl("button",{cls:"stnd-inquiry-action-btn",text:"+ Add to note"}).addEventListener("click",async()=>{await this.appendInquiryToNote(e,l)})}}else{let o=t.createEl("p",{cls:"stnd-inquiry-placeholder",text:"Ask Hyphe (AI) for Socratic questions to challenge your assumptions and uncover unexamined angles on this note."});o.style.cssText="font-size: 11px; color: var(--text-faint); margin: 4px 0 0 0; line-height: 1.4;"}},_renderPublicResonances(i,e){let t=dc(this.plugin.app,e),n=!!t["garden-url"]||!!t.url_public||t.published===!0||t.published==="true",s=i.createEl("div",{cls:"stnd-resonances-card stnd-network-card"});if(s.createEl("div",{cls:"stnd-inquiries-header"}).createEl("span",{cls:"stnd-inquiries-title"}).setText("\u{1F310} Network Echoes"),!n){let m=s.createEl("p");m.style.cssText="font-size: 11px; color: var(--text-faint); margin: 0; line-height: 1.4;",m.setText("Publish this note to reveal public citations, readership metrics, and semantic connections across standard.garden.");return}let o=this.noteStatsCache.get(e.path);!o&&!this.isLoadingStats&&(this._statsTimeout&&clearTimeout(this._statsTimeout),this._statsTimeout=setTimeout(()=>{this.loadNoteStats(e)},500));let l=s.createEl("div",{cls:"stnd-network-stats"}),c=o?o.views:this.isLoadingStats?"...":0,d=o?.citations?.length||0;if(l.createEl("span",{text:`\u{1F441}\uFE0F ${c} ${c===1?"view":"views"} \xB7 \u{1F517} ${d} ${d===1?"citation":"citations"}`}),o?.updated_at){let m=new Date(o.updated_at);l.createEl("span",{text:m.toLocaleDateString(void 0,{month:"short",day:"numeric"}),cls:"stnd-panel-meta"})}let u=o?.citations||[];if(u.length>0){s.createEl("div",{cls:"stnd-network-subheading",text:`Citations & Mentions (${u.length})`});let m=s.createEl("div");m.style.cssText="display: flex; flex-direction: column; gap: 4px;";for(let p of u){let f=m.createEl("div",{cls:"stnd-panel-citation-card"});f.style.cssText="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-radius: var(--radius-s); background: var(--background-primary); cursor: pointer; border: 1px solid var(--background-modifier-border);";let g=f.createEl("div");g.style.cssText="display: flex; flex-direction: column; min-width: 0;";let b=g.createEl("span",{text:p.title||p.slug,cls:"stnd-panel-citation-title"});b.style.cssText="font-size: var(--font-ui-smaller); font-weight: var(--font-medium); color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;";let y=g.createEl("span",{text:`@${p.username}`,cls:"stnd-panel-citation-author"});y.style.cssText="font-size: 10px; color: var(--text-faint);",f.addEventListener("click",()=>{let k=this.plugin.garden?.bySlug?.get(p.slug)||this.plugin.garden?.byTitleSlug?.get(p.slug)||this.plugin.garden?.byBasenameSlug?.get(p.slug);k?this.plugin.app.workspace.getLeaf(!1).openFile(k):p.url&&window.open(p.url,"_blank")})}}let h=o?.related||[];if(h.length>0){s.createEl("div",{cls:"stnd-network-subheading",text:`Related Notes (${h.length})`});let m=s.createEl("div");m.style.cssText="display: flex; flex-direction: column; gap: 4px;";for(let p of h){let f=m.createEl("div",{cls:"stnd-panel-citation-card"});f.style.cssText="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-radius: var(--radius-s); background: var(--background-primary); cursor: pointer; border: 1px solid var(--background-modifier-border);";let g=f.createEl("div");g.style.cssText="display: flex; flex-direction: column; min-width: 0;";let b=g.createEl("span",{text:p.title||p.slug,cls:"stnd-panel-citation-title"});if(b.style.cssText="font-size: var(--font-ui-smaller); font-weight: var(--font-medium); color: var(--text-normal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",p.username){let y=g.createEl("span",{text:`@${p.username}`,cls:"stnd-panel-citation-author"});y.style.cssText="font-size: 10px; color: var(--text-faint);"}f.addEventListener("click",()=>{let y=this.plugin.garden?.bySlug?.get(p.slug)||this.plugin.garden?.byTitleSlug?.get(p.slug)||this.plugin.garden?.byBasenameSlug?.get(p.slug);y?this.plugin.app.workspace.getLeaf(!1).openFile(y):p.url&&window.open(p.url,"_blank")})}}},_renderRootsSection(i,e){if(!e)return;let t=0;this.linksData?.unlinked&&(t=this.linksData.unlinked.length);let{body:n}=this._createCollapsibleSection(i,"roots","Roots",{badge:t>0?`${t} unlinked`:null,onRefresh:()=>this.refreshLinksData()}),s=n.createEl("div",{cls:"stnd-panel-mycelium-prefs"});s.style.cssText="display: flex; flex-direction: column; gap: 8px; margin: 0 0 var(--size-4-3) 0; padding: 10px 12px; background: var(--background-secondary); border-radius: var(--radius-m); border: 1px solid var(--background-modifier-border);";let a=s.createEl("div");a.style.cssText="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 4px; margin-bottom: 2px;";let r=a.createEl("span",{text:"Vault-Wide Preferences"});r.style.cssText="font-size: 10px; font-weight: var(--font-semibold); color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em;";let o=(g,b,y,k)=>{let v=s.createEl("div");v.style.cssText="display: flex; align-items: center; justify-content: space-between; gap: 8px;";let T=v.createEl("div");T.style.cssText="display: flex; flex-direction: column; min-width: 0;";let C=T.createEl("span",{text:g});C.style.cssText="font-size: var(--font-ui-smaller); font-weight: var(--font-medium); color: var(--text-normal);";let I=T.createEl("span",{text:b});I.style.cssText="font-size: 11px; color: var(--text-faint);";let S=v.createEl("div",{cls:"checkbox-container"+(y?" is-enabled":"")});S.style.cssText="cursor: pointer; flex-shrink: 0;",S.addEventListener("click",async()=>{let x=!S.hasClass("is-enabled");S.toggleClass("is-enabled",x),await k(x)})};this.plugin.settings.mycelium||(this.plugin.settings.mycelium={enableGhostLinks:!1,enableLinkingCommand:!0,enableCompostFooter:!1});let l=this.plugin.settings.mycelium;if(o("Ghost links","Underline mentions in editor (Alt+click or tap to link)",!!l.enableGhostLinks,async g=>{l.enableGhostLinks=g,window.stndMyceliumSettings=l,await this.plugin.saveSettings(),window.stndMyceliumFeature&&window.stndMyceliumFeature.updateAllReadingGhostLinks(),typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(null,!0),new Ce.Notice(g?"Ghost links enabled in editor.":"Ghost links disabled.")}),o("Compost footer","Show suggested note connections at bottom of reading view",!!l.enableCompostFooter,async g=>{l.enableCompostFooter=g,window.stndMyceliumSettings=l,await this.plugin.saveSettings(),window.stndMyceliumFeature&&window.stndMyceliumFeature.updateAllCompostFooters(),typeof window.stndRefreshMycelium=="function"&&window.stndRefreshMycelium(null,!0),new Ce.Notice(g?"Compost footer enabled.":"Compost footer hidden.")}),this.isLoadingLinks){let g=n.createEl("div",{cls:"stnd-audit-loading"}),b=g.createEl("div",{cls:"stnd-audit-spinner"});Ce.setIcon(b,"stnd-garden-loading"),g.createEl("p",{text:"Scanning roots & mentions...",cls:"stnd-audit-loading-text"});return}if(!this.linksData)return;let{incoming:c,unlinked:d}=this.linksData,u="backlink-exclude",h=[],m=[],p=new Set;for(let g of c){if(p.has(g.path))continue;p.add(g.path),this._getFileTags(g).includes(u)?m.push(g):h.push(g)}let f=[];for(let g of d){if(p.has(g.file.path))continue;p.add(g.file.path),this._getFileTags(g.file).includes(u)?m.push(g.file):f.push(g)}this._renderAuditSection(n,"Unlinked mentions",f,"link-2",g=>this._renderUnlinkedMentionsList(g,f,e,u),null,!1),this._renderAuditSection(n,"Linked mentions (Backlinks)",h,"link",g=>this._renderLinkedMentionsList(g,h,u),null,!1),m.length>0&&this._renderAuditSection(n,"Active exclusions",m,"eye-off",g=>this._renderExcludedMentionsList(g,m,u),null,!1)},_renderMyceliumSection(i,e){if(!e)return;let{body:t}=this._createCollapsibleSection(i,"mycelium","Mycelium",{onRefresh:()=>{this.noteStatsCache.delete(e.path),this.loadNoteStats(e),this.render()}});this._renderHypheInquiries(t,e),this._renderPublicResonances(t,e)},_renderLinkedMentionsList(i,e,t){e.forEach(n=>{let s=i.createEl("div",{cls:"stnd-audit-card stnd-audit-card-row"});s.createEl("div",{cls:"stnd-audit-card-title-wrap"}).createEl("a",{cls:"stnd-audit-note-link",text:n.basename}).addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(n)});let l=s.createEl("div",{cls:"stnd-audit-card-actions"}).createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-secondary stnd-audit-btn-compact",attr:{title:"Hide"}});Ce.setIcon(l.createEl("span",{cls:"btn-icon"}),"eye-off"),l.addEventListener("click",async()=>{await this._addTagToFile(n,t),new Ce.Notice(`Hidden: ${n.basename}`),this.refreshLinksData()})})},_renderUnlinkedMentionsList(i,e,t,n){e.forEach(s=>{let a=i.createEl("div",{cls:"stnd-audit-card stnd-audit-card-row"}),r=a.createEl("div",{cls:"stnd-audit-card-title-wrap"});r.createEl("a",{cls:"stnd-audit-note-link",text:s.file.basename}).addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(s.file)}),s.term&&r.createEl("span",{cls:"stnd-panel-meta stnd-audit-card-term",text:`"${s.term}"`});let l=a.createEl("div",{cls:"stnd-audit-card-actions"}),c=l.createEl("button",{cls:"stnd-panel-btn stnd-audit-btn-compact",attr:{title:"Link"}});Ce.setIcon(c.createEl("span",{cls:"btn-icon"}),"link"),c.addEventListener("click",async()=>{await Rh(this.plugin.app,t,s),this.refreshLinksData()});let d=l.createEl("button",{cls:"stnd-panel-btn stnd-panel-btn-secondary stnd-audit-btn-compact",attr:{title:"Hide"}});Ce.setIcon(d.createEl("span",{cls:"btn-icon"}),"eye-off"),d.addEventListener("click",async()=>{await this._addTagToFile(s.file,n),new Ce.Notice(`Hidden: ${s.file.basename}`),this.refreshLinksData()})})},_renderExcludedMentionsList(i,e,t){e.forEach(n=>{let s=i.createEl("div",{cls:"stnd-audit-card stnd-audit-card-row"});s.createEl("div",{cls:"stnd-audit-card-title-wrap"}).createEl("a",{cls:"stnd-audit-note-link",text:n.basename}).addEventListener("click",()=>{this.app.workspace.getLeaf().openFile(n)});let l=s.createEl("div",{cls:"stnd-audit-card-actions"}).createEl("button",{cls:"stnd-panel-btn stnd-audit-btn-compact",attr:{title:"Restore"}});Ce.setIcon(l.createEl("span",{cls:"btn-icon"}),"undo"),l.addEventListener("click",async()=>{await this._removeTagFromFile(n,t),new Ce.Notice(`Restored: ${n.basename}`),this.refreshLinksData()})})}}});var _s=O(($w,yc)=>{"use strict";var q=require("obsidian"),{KNOWN_TOKENS:Fa,isPublishIntent:Bh}=Z(),{StndConfirmModal:qh}=Tn(),{StndShareModal:Uh}=zs(),{openDoc:pc}=vs(),{DOCS_URLS:fc}=Z(),{getNoteFrontmatter:mc}=Et(),jh=rc(),Kh=cc(),Vh=hc(),gc="stnd-garden-panel",Is=class extends q.ItemView{constructor(e,t){super(e),this.plugin=t,this._onFileChange=null,this._onMetaChange=null,this._debounceTimers={},this._lastRenderedFile=null,this.activeTab="note",this.auditData=null,this.isAuditing=!1,this.searchingCandidates={},this.linksData=null,this.isLoadingLinks=!1,this.noteStatsCache=t?.garden?.noteStatsCache||new Map,this.isLoadingStats=!1,this.inquiryCache=new Map,this._collapsedSections=new Set(["roots","mycelium","design"])}async triggerHypheInquiry(e){if(!e)return;let t=this.inquiryCache.get(e.path)||{};this.inquiryCache.set(e.path,{...t,isLoading:!0,error:null}),this.render();try{let n=await this.plugin.app.vault.read(e),s=await this.plugin.garden.askHypheInquiry(e,n);this.inquiryCache.set(e.path,{questions:s||[],isLoading:!1,error:null})}catch(n){this.inquiryCache.set(e.path,{questions:[],isLoading:!1,error:n.message||"Failed to generate inquiry"})}finally{this.render()}}async appendInquiryToNote(e,t){if(!(!e||!t))try{await this.plugin.app.vault.process(e,n=>{let s=`
-
-> [!quote] \u{1F989} Hyphe's Inquiry
-> ${t}
-
-`;return n.trimEnd()+s}),new q.Notice("Inquiry added to note.")}catch(n){new q.Notice(`Error adding inquiry: ${n.message}`)}}async loadNoteStats(e){if(!(!e||this.isLoadingStats)){this.isLoadingStats=!0;try{let t=await this.plugin.garden.getNoteStats(e);t&&(this.plugin.garden?.noteStatsCache&&this.plugin.garden.noteStatsCache.set(e.path,t),this.noteStatsCache.set(e.path,t))}catch(t){console.error("[Standard] Error loading note stats:",t)}finally{this.isLoadingStats=!1,this.render(),this.plugin.publishStatus&&this.plugin.publishStatus.refreshForFile(e)}}}getViewType(){return gc}getDisplayText(){return"Garden"}getIcon(){return"stnd-garden"}async onOpen(){this._onFileChange=()=>{let e=this.plugin.app.workspace.getActiveFile();e&&this._lastRenderedFile&&e.path===this._lastRenderedFile.path||this.render()},this._onMetaChange=e=>{if(this._writing)return;let t=this.plugin.app.workspace.getActiveFile();t&&e&&(e===t||e.path&&t.path&&e.path===t.path)&&(clearTimeout(this._panelRenderTimer),this._panelRenderTimer=setTimeout(()=>{this.render()},400),clearTimeout(this._linksResetTimer),this._linksResetTimer=setTimeout(()=>{this.linksData=null,this.render()},3e3))},this.plugin.app.workspace.on("file-open",this._onFileChange),this.plugin.app.workspace.on("active-leaf-change",this._onFileChange),this.plugin.app.metadataCache.on("changed",this._onMetaChange),this.plugin.app.metadataCache.on("resolve",this._onMetaChange),this.render()}async onClose(){this._onFileChange&&(this.plugin.app.workspace.off("file-open",this._onFileChange),this.plugin.app.workspace.off("active-leaf-change",this._onFileChange)),this._onMetaChange&&(this.plugin.app.metadataCache.off("changed",this._onMetaChange),this.plugin.app.metadataCache.off("resolve",this._onMetaChange));for(let e of Object.values(this._debounceTimers))clearTimeout(e);clearTimeout(this._panelRenderTimer),clearTimeout(this._linksResetTimer),this._linksDataTimeout&&clearTimeout(this._linksDataTimeout),this._statsTimeout&&clearTimeout(this._statsTimeout)}_setFrontmatter(e,t,n){clearTimeout(this._debounceTimers[t]),this._debounceTimers[t]=setTimeout(()=>{this._writing=!0,this.plugin.app.fileManager.processFrontMatter(e,s=>{n===""||n===null||n===void 0?delete s[t]:s[t]=n}).finally(()=>{setTimeout(()=>{this._writing=!1},300)})},400)}updateTopIndicator(e=!1){if(!this.topIndicatorEl)return;let t=this.plugin?.settings?.publishIndicatorStyle||"garden";if(t==="hidden"){this.topIndicatorEl.style.display="none";return}this.topIndicatorEl.style.display="";let n=this.plugin.app.workspace.getActiveFile(),s="unpublished",a="Unpublished";if(n&&this.plugin.publishStatus){let o=mc(this.plugin.app,n),l=this.plugin.publishStatus.getStateInfo(o,n.path,n);s=l.key==="disconnected"?"unpublished":l.key,s==="synced"&&(l.visibility==="private"||l.visibility==="unlisted")&&(s=l.visibility),a=l.state?.label||s}let r=this.topIndicatorEl.querySelector(".stnd-panel-top-indicator")||this.topIndicatorEl;r.className=`stnd-panel-top-indicator stnd-style-${t} stnd-state-${s}`,this.topIndicatorEl.setAttribute("title",`Garden: ${a}`),e&&t==="garden"&&!q.Platform.isMobile&&(r.classList.remove("stnd-growing"),r.offsetWidth,r.classList.add("stnd-growing"))}_createCollapsibleSection(e,t,n,s={}){let a=e.createEl("details",{cls:`stnd-panel-group stnd-panel-${t}-group`});this._collapsedSections||(this._collapsedSections=new Set(["roots","mycelium","design"])),this._collapsedSections.has(t)||a.setAttribute("open",""),a.addEventListener("toggle",()=>{a.open?this._collapsedSections.delete(t):this._collapsedSections.add(t)});let o=a.createEl("summary",{cls:"stnd-panel-group-summary"}),l=o.createEl("div",{cls:"stnd-panel-group-summary-left"});if(l.createSpan({text:n,cls:"stnd-panel-group-title"}),s.badge!=null&&s.badge!==""&&l.createSpan({text:String(s.badge),cls:"stnd-panel-group-badge"}),s.onRefresh){let d=o.createEl("button",{cls:"stnd-panel-header-btn",attr:{"aria-label":`Refresh ${n.toLowerCase()}`,title:`Refresh ${n.toLowerCase()}`}});d.style.padding="2px",q.setIcon(d,"refresh-cw"),d.addEventListener("click",u=>{u.preventDefault(),u.stopPropagation(),s.onRefresh()})}let c=a.createEl("div",{cls:"stnd-panel-group-body"});return{details:a,summary:o,body:c}}render(){if(!this.containerEl?.children?.[1])return;let e=this.containerEl.children[1];if(e.empty(),e.addClass("stnd-panel"),e.style.overflowY="auto",e.style.touchAction="pan-y",e.style.webkitOverflowScrolling="touch",(this.plugin?.settings?.publishIndicatorStyle||"garden")!=="hidden"){let c=e.createEl("div",{cls:"stnd-panel-top-bar"});c.createEl("div",{cls:"stnd-panel-top-indicator"}),this.topIndicatorEl=c,this.updateTopIndicator(!1)}else this.topIndicatorEl=null;let n=e.createEl("div",{cls:"stnd-panel-global-header"});n.createEl("div",{cls:"stnd-panel-global-title",text:"Garden"});let s=n.createEl("div",{cls:"stnd-panel-global-header-right"});if(this.plugin?.settings?.apiKey){let c=s.createEl("button",{cls:"stnd-panel-header-btn",attr:{"aria-label":"Sync all published notes with Garden",title:"Sync all published notes with Garden"}});q.setIcon(c,"folder-sync"),c.addEventListener("click",async()=>{this.plugin.garden&&(await this.plugin.garden.syncAllPublished(),this.render())});let d=this.plugin.garden;d?.refreshRemoteOnly();let u=d?.remoteOnly?.length||0;if(u>0){let h=s.createEl("button",{cls:"stnd-panel-header-btn stnd-panel-download-chip",text:`\u2193 ${u}`,attr:{"aria-label":`${u} online note(s) not in this vault \u2014 click to download`,title:`${u} online note(s) not in this vault \u2014 click to download`}});h.style.color="var(--stnd-status-outdated)",h.addEventListener("click",async()=>{if(!h.disabled){h.disabled=!0,h.setText("\u2193 \u2026"),h.addClass("is-busy");try{await d.downloadNewOnlineNotes()}finally{this.render()}}}),d?.isDownloading&&(h.disabled=!0,h.setText("\u2193 \u2026"),h.addClass("is-busy"))}}let a=this.plugin?.settings?.apiUsername||"",r=s.createEl("div",{cls:"stnd-panel-global-username",text:a?`@${a}`:""});if(a&&(r.style.cursor="pointer",r.title=`View @${a} on Standard Garden`,r.addEventListener("click",()=>{window.open(`https://standard.garden/@${a}`,"_blank")}),r.addEventListener("mouseenter",()=>{r.style.color="var(--text-normal)"}),r.addEventListener("mouseleave",()=>{r.style.color="var(--text-faint)"})),!this.plugin?.settings?.apiKey){this._renderConnectCard(e);return}let o=this.plugin.app.workspace.getActiveFile();if(!o){e.createEl("div",{cls:"stnd-panel-empty"}).createEl("p",{text:"No active note.",cls:"stnd-panel-muted"});return}this._lastRenderedFile=o;let l=mc(this.plugin.app,o);this._renderFileInfo(e,o,l),this._renderGardenSettings(e,o,l),(!this.linksData||this.linksData.file!==o)&&!this.isLoadingLinks&&(this._linksDataTimeout&&clearTimeout(this._linksDataTimeout),this._linksDataTimeout=setTimeout(()=>{this.refreshLinksData()},400)),this._renderRootsSection(e,o),this._renderMyceliumSection(e,o),this._renderDesignSection(e,o,l)}_renderConnectCard(e){let t=e.createEl("div",{cls:"stnd-panel-connect"}),n=t.createEl("div",{cls:"stnd-panel-connect-icon"});q.setIcon(n,"stnd-garden"),t.createEl("p",{text:"Publish your notes to your own garden on standard.garden, straight from Obsidian.",cls:"stnd-panel-connect-text"}),t.createEl("button",{text:"Connect to Garden",cls:"mod-cta stnd-panel-connect-btn"}).addEventListener("click",()=>this.plugin.garden?.startConnect()),t.createEl("p",{text:"A page opens in your browser. Sign in, press Authorize, and you come right back here.",cls:"stnd-panel-connect-hint"}),t.createEl("a",{text:"Got a connection code? Paste it",cls:"stnd-panel-connect-guide"}).addEventListener("click",o=>{o.preventDefault(),this.plugin.garden?.promptConnectCode()}),t.createEl("a",{text:"New to Garden? Read the guide",cls:"stnd-panel-connect-guide"}).addEventListener("click",o=>{o.preventDefault(),pc(this.plugin.app,fc.plugin)})}_showNoteActionMenu(e,t,n,s={}){let{isConfirmedOnline:a,isDesynced:r,isOutdated:o,isModifiedLocally:l,remoteContent:c}=s,d=this.plugin.garden,u=new q.Menu,h=async()=>{if(!d||!d.checkApiKeyAndShowModal())return;let p=await d.publishWithCheck(e);p===!0?(new q.Notice(`Standard: "${e.basename}" published.`),this.plugin.settings.openAfterPublish&&d.viewLiveVersion(e),this.render()):p===!1&&(new q.Notice(d.failureMessage("publish",e),8e3),this.render())},m=async()=>{let p=c;!p&&d&&(p=(await d.checkNoteStatus(e))?.remoteContent),p?(await this.plugin.app.vault.modify(e,p),new q.Notice("Standard: Local file updated with remote version."),this.plugin.publishStatus?.noteStatuses?.set(e.path,{status:"synced",timestamp:Date.now()}),this.plugin.publishStatus?.refreshAll(),this.render()):new q.Notice("Standard: Remote content not found.")};if(a&&!r&&(o&&u.addItem(p=>p.setTitle("Pull remote changes").setIcon("arrow-down-circle").onClick(()=>m())),u.addItem(p=>p.setTitle(l?"Publish local changes":"Force re-publish").setIcon("refresh-cw").onClick(()=>h())),u.addSeparator(),u.addItem(p=>p.setTitle("Remove from Garden (unpublish)").setIcon("trash-2").setWarning(!0).onClick(async()=>{let f=await d.deleteOnlineVersion(e);f===!0?(new q.Notice(`Standard: "${e.basename}" removed from Garden.`),this.render()):f===!1&&(new q.Notice(`Standard: Failed to remove "${e.basename}".`),this.render())})),u.addSeparator()),u.addItem(p=>p.setTitle("Status & colors guide").setIcon("info").onClick(()=>pc(this.plugin.app,fc.status))),n&&n.clientX!=null&&n.clientY!=null&&n.clientX>0&&n.clientY>0)u.showAtMouseEvent(n);else{let f=(n?.target?.closest?n.target.closest("button")||n.target.closest(".stnd-panel-badge"):n?.target)?.getBoundingClientRect?.();f?u.showAtPosition({x:Math.round(f.left),y:Math.round(f.bottom+4)}):u.showAtMouseEvent(n)}}_renderFileInfo(e,t,n){let s=e.createEl("div",{cls:"stnd-panel-card stnd-panel-note-card"});if(!this.plugin.settings.apiKey){let E=s.createEl("div",{cls:"stnd-panel-status-row"}).createEl("span",{text:"Connect your account to plant seeds.",cls:"stnd-panel-meta"});E.style.fontStyle="italic";return}t&&this.plugin.publishStatus&&this.plugin.publishStatus.triggerStatusCheck(t);let a=Bh(n),r=!!n["garden-url"]||!!n.url_public||n.published===!0||n.published==="true",o=!a&&r,l=this.plugin?.publishStatus?.noteStatuses?.get(t.path),c=l?.status==="outdated",d=l?.remoteContent,u=this.noteStatsCache.get(t.path);r&&!u&&!this.isLoadingStats&&this.loadNoteStats(t);let h=u?.updated_at?new Date(u.updated_at).getTime():0,m=t.stat?.mtime||0,p=h>0&&m>h+3e3||l?.status==="changed",f=s.createEl("div",{cls:"stnd-panel-status-row"}),g=f.createEl("div",{cls:"stnd-panel-status-left"}),b;if(o?(b=g.createEl("span",{text:"Still online",cls:"stnd-panel-badge stnd-panel-badge-desynced"}),b.title="Unpublished in frontmatter, but still live on standard.garden"):r?c?(b=g.createEl("span",{text:"Outdated",cls:"stnd-panel-badge stnd-panel-badge-outdated"}),b.title="Newer version available on standard.garden"):p?(b=g.createEl("span",{text:"Modified",cls:"stnd-panel-badge stnd-panel-badge-modified"}),b.title="Local edits not yet synced to Garden"):(b=g.createEl("span",{text:"Synced",cls:"stnd-panel-badge stnd-panel-badge-online"}),b.title="Up to date with Garden"):a?(b=g.createEl("span",{text:"Queued",cls:"stnd-panel-badge stnd-panel-badge-pending"}),b.title="Marked for publication \u2014 ready to publish"):(b=g.createEl("span",{text:"Local",cls:"stnd-panel-badge stnd-panel-badge-local"}),b.title="Local draft \u2014 only in your vault"),r&&u&&typeof u.views=="number"){let w=g.createEl("span",{cls:"stnd-panel-inline-views",text:`${u.views} ${u.views===1?"view":"views"}`});if(u.updated_at){let E=new Date(u.updated_at).toLocaleDateString(void 0,{month:"short",day:"numeric",year:"numeric"});w.title=`Last updated online: ${E}`}}let y=f.createEl("div",{cls:"stnd-panel-status-right"}),k=y.createEl("select",{cls:"dropdown stnd-panel-select stnd-panel-vis-select"});k.createEl("option",{value:"public",text:"Public"}),k.createEl("option",{value:"unlisted",text:"Unlisted"}),k.createEl("option",{value:"private",text:"Private"});let v=String(n.visibility||"public").toLowerCase().trim();k.value=["public","unlisted","private"].includes(v)?v:"public";let T=()=>{let w=k.value;k.title=w==="private"?"Private \u2014 accessible to you only on standard.garden":w==="unlisted"?"Unlisted \u2014 accessible via direct link only":"Public \u2014 visible in your garden feed and search"};if(T(),k.addEventListener("change",()=>{this._setFrontmatter(t,"visibility",k.value),T()}),r&&!o){let w=y.createEl("button",{cls:"stnd-panel-header-btn stnd-panel-card-more-btn",attr:{"aria-label":"More note actions",title:"More note actions"}});q.setIcon(w,"more-horizontal"),w.addEventListener("click",E=>{this._showNoteActionMenu(t,n,E,{isConfirmedOnline:r,isDesynced:o,isOutdated:c,isModifiedLocally:p,remoteContent:d})})}let C=async w=>{w&&(w.disabled=!0,w.textContent="Publishing\u2026");let E=await this.plugin.garden.publishWithCheck(t);E===!0?(new q.Notice(`Standard: "${t.basename}" published.`),this.plugin.settings.openAfterPublish&&this.plugin.garden.viewLiveVersion(t),this.render()):E===!1?(new q.Notice(this.plugin.garden.failureMessage("publish",t),8e3),this.render()):w&&(w.disabled=!1,this.render())},I=async w=>{w&&(w.disabled=!0,w.textContent="Pulling\u2026");try{let E=d;E||(E=(await this.plugin.garden.checkNoteStatus(t))?.remoteContent),E?(await this.plugin.app.vault.modify(t,E),new q.Notice("Standard: Local file updated with remote version."),this.plugin.publishStatus?.noteStatuses?.set(t.path,{status:"synced",timestamp:Date.now()}),this.plugin.publishStatus?.refreshAll(),this.render()):(new q.Notice("Standard: Remote content not found."),w&&(w.disabled=!1,this.render()))}catch(E){console.error("Standard: Error pulling remote content:",E),new q.Notice("Standard: Error updating local file."),w&&(w.disabled=!1,this.render())}};if(!r||p||c||o){let w=s.createEl("div",{cls:"stnd-panel-primary-action"});if(c){let E=w.createEl("div",{cls:"stnd-panel-btn-split"}),N=E.createEl("button",{cls:"btn stnd-panel-btn-primary"});q.setIcon(N.createSpan({cls:"stnd-btn-icon"}),"arrow-down-circle"),N.createSpan({text:"Pull remote"}),N.title="Pull remote version from Garden",N.addEventListener("click",()=>I(N));let M=E.createEl("button",{cls:"btn stnd-panel-btn-secondary"});q.setIcon(M.createSpan({cls:"stnd-btn-icon"}),"upload-cloud"),M.createSpan({text:"Overwrite"}),M.title="Overwrite online version with local note",M.addEventListener("click",()=>C(M))}else if(o){let E=w.createEl("div",{cls:"stnd-panel-btn-split"}),N=E.createEl("button",{cls:"btn stnd-panel-btn-primary is-warning"});q.setIcon(N.createSpan({cls:"stnd-btn-icon"}),"trash-2"),N.createSpan({text:"Remove online"}),N.title="Delete the online copy from your Garden",N.addEventListener("click",async()=>{N.disabled=!0,await this.plugin.garden.deleteOnlineVersion(t),this.render()});let M=E.createEl("button",{cls:"btn stnd-panel-btn-secondary"});q.setIcon(M.createSpan({cls:"stnd-btn-icon"}),"upload-cloud"),M.createSpan({text:"Republish"}),M.title="Re-enable publish: true and update online",M.addEventListener("click",async()=>{M.disabled=!0,await this.plugin.app.fileManager.processFrontMatter(t,F=>{F.publish=!0,"status"in F&&delete F.status}),await C(M)})}else{let E=w.createEl("button",{cls:"btn stnd-panel-btn-primary"});q.setIcon(E.createSpan({cls:"stnd-btn-icon"}),"upload-cloud"),E.createSpan({text:p?"Publish changes":"Publish to Garden"});let N=v==="private"?"privately":v==="unlisted"?"as unlisted":"publicly";E.title=p?`Sync local changes to standard.garden (${N})`:`Publish note to standard.garden (${N})`,E.addEventListener("click",()=>C(E))}}let x=r&&this.plugin.settings.apiUsername?this.plugin.garden.getLiveUrl(t):null;if(r&&x&&!o){let w=s.createEl("div",{cls:"stnd-panel-toolbar"}),E=w.createEl("button",{cls:"btn stnd-panel-btn"});q.setIcon(E.createSpan({cls:"stnd-btn-icon"}),"external-link"),E.createSpan({text:"Open"}),E.title="Open live note in browser",E.addEventListener("click",()=>this.plugin.garden.viewLiveVersion(t));let N=w.createEl("button",{cls:"btn stnd-panel-btn"});q.setIcon(N.createSpan({cls:"stnd-btn-icon"}),"copy"),N.createSpan({text:"Copy link"}),N.title="Copy public URL to clipboard",N.addEventListener("click",()=>{navigator.clipboard.writeText(x),new q.Notice("Public URL copied to clipboard.")});let M=w.createEl("button",{cls:"btn stnd-panel-btn"});q.setIcon(M.createSpan({cls:"stnd-btn-icon"}),"share-2"),M.createSpan({text:"Share"}),M.title="Open share options (Markdown link, embed, short URL)",M.addEventListener("click",()=>{new Uh(this.plugin.app,t.basename,x).open()})}}_renderGardenSettings(e,t,n){if(!(n.permalink==="/"))return;let a=e.createEl("div",{cls:"stnd-panel-section stnd-panel-garden-profile"}),r=a.createEl("div",{cls:"stnd-panel-section-header"});r.style.cssText="font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--size-4-2);",r.createEl("span",{text:"Garden Profile Settings"});let o=[{key:"garden-display-name",label:"Display name",type:"text",placeholder:this.plugin?.settings?.apiUsername||"Gardener"},{key:"garden-domain",label:"Custom domain",type:"text",placeholder:"notes.example.com"},{key:"garden-brand",label:"Brand logo",type:"text",placeholder:"URL or false to hide"},{key:"garden-favicon",label:"Favicon",type:"text",placeholder:"https://.../favicon.png"},{key:"garden-avatar",label:"Avatar",type:"text",placeholder:"URL or image path"},{key:"garden-launcher",label:"Command Launcher",type:"toggle",default:!0},{key:"garden-mycelium",label:"Mycelium Network",type:"toggle",default:!0}];for(let l of o)this._renderField(a,t,n,l)}_renderAIGenerate(e,t,n){let s=e.createEl("div",{cls:"stnd-panel-section stnd-panel-ai"}),a=Object.keys(n).some(d=>Fa.has(d)||d.startsWith("stnd-")||d.startsWith("stnd_")),r=s.createEl("div",{cls:"stnd-panel-ai-row"});if(r.style.display="flex",r.style.gap="var(--size-4-2)",r.style.marginTop="0",a){let d=r.createEl("button",{cls:"btn stnd-panel-btn stnd-panel-btn-secondary"});q.setIcon(d.createSpan({cls:"stnd-btn-icon"}),"rotate-ccw"),d.createSpan({text:"Reset"}),d.style.flex="1",d.title="Clear custom design tokens",d.addEventListener("click",()=>{new qh(this.plugin.app,`Remove all design tokens from "${t.basename}"?
-
-This will delete fonts, colors, rhythm and layout tokens from frontmatter.`,"Reset",async()=>{let u=0;await this.plugin.app.fileManager.processFrontMatter(t,h=>{for(let m of Object.keys(h))!m.startsWith("garden-")&&!m.startsWith("garden_")&&(Fa.has(m)||m.startsWith("stnd-")||m.startsWith("stnd_"))&&(delete h[m],u++)}),new q.Notice(u>0?`Cleared ${u} design token${u>1?"s":""}.`:"No design tokens found."),this.plugin.design?.updateBodyClasses(),this.render()},()=>{}).open()})}let o=r.createEl("button",{cls:"btn stnd-panel-btn stnd-panel-btn-ai"});q.setIcon(o.createSpan({cls:"stnd-btn-icon"}),"sparkles");let l=o.createSpan({text:"Let's Hyphe design this"});o.style.flex="2",o.title="Generate harmonious design tokens with Hyphe AI";let c=this;o.addEventListener("click",async()=>{o.disabled=!0,l.textContent="Hyphe is designing\u2026";try{let d=await c.plugin.app.vault.cachedRead(t),u=await c.plugin.garden.generateTokens("",d,n);if(u&&typeof u=="object"){let h=new Set(["margin","margin-block"]);await c.plugin.app.fileManager.processFrontMatter(t,m=>{for(let[p,f]of Object.entries(u))Fa.has(p)&&!h.has(p)&&(m[p]=f)}),new q.Notice(`Hyphe styled this note with ${Object.keys(u).length} tokens.`)}else new q.Notice("No tokens returned.")}catch(d){let u=d.message||"Failed to generate design";try{let h=u.indexOf("{");if(h!==-1){let m=JSON.parse(u.slice(h));m.error&&(u=m.error)}}catch{}new q.Notice(`Design failed: ${u}`)}finally{o.disabled=!1,l.textContent="Let's Hyphe design this"}})}};Object.assign(Is.prototype,jh,Kh,Vh);yc.exports={StandardGardenView:Is,STND_PANEL_VIEW:gc}});var wc=O((Pw,bc)=>{"use strict";var{PluginSettingTab:Hh,Setting:Ye,AbstractInputSuggest:Gh,TFolder:Wh}=require("obsidian"),{parseFolderList:zh}=at(),{descWithLinks:Nt,DOCS_URLS:At}=Z(),Oa=class extends Gh{constructor(e,t,n){super(e,t),this.inputEl=t,this.onPick=n}getSuggestions(e){let t=e.split(","),n=t[t.length-1].trim().toLowerCase(),s=new Set(zh(t.slice(0,-1).join(",")).map(a=>a.toLowerCase()));return this.app.vault.getAllLoadedFiles().filter(a=>a instanceof Wh&&a.path!=="/"&&!s.has(a.path.toLowerCase())).map(a=>a.path).filter(a=>a.toLowerCase().includes(n)).sort((a,r)=>a.localeCompare(r)).slice(0,50)}renderSuggestion(e,t){t.setText(e)}selectSuggestion(e){let t=this.inputEl.value.split(",");t[t.length-1]=e;let n=t.map(s=>s.trim()).filter(Boolean).join(", ");this.inputEl.value=n,this.onPick(n),this.close()}},Da=class extends Hh{constructor(e,t){super(e,t),this.plugin=t}displayGeneral(e){e.createEl("h2",{text:"Publication"}),new Ye(e).setName("Sync all published notes").setDesc(Nt("Reconcile notes between your vault and the garden. Local drafts are always preserved. \xA7",[{text:"Learn how sync works \u2192",href:At.sync}])).addButton(t=>t.setButtonText("Sync Now").setCta().onClick(async()=>{await this.plugin.garden.syncAllPublished()})),new Ye(e).setName("Automatic synchronization").setDesc(Nt("Check for updates in the background every 5 minutes. When disabled, notes are only synced when you manually request it. \xA7",[{text:"Learn more \u2192",href:At.sync}])).addToggle(t=>t.setValue(!!this.plugin.settings.autoSync).onChange(async n=>{this.plugin.settings.autoSync=n,this.plugin.settings.autoSyncStartup=n,await this.plugin.saveSettings(),this.plugin.garden&&this.plugin.garden.setupAutoSyncInterval()}))}displayAdvanced(e){e.createEl("h2",{text:"Publication Options"}),new Ye(e).setName("Sync direction").setDesc(Nt("Push: your vault always wins \u2014 online edits never touch your files. Two-way: the newer side wins, online edits are pulled into your vault, and notes written online are downloaded. \xA7",[{text:"Compare the two \u2192",href:At.sync}])).addDropdown(t=>t.addOption("1way","Push (vault wins)").addOption("2way","Two-way (newer wins)").setValue(this.plugin.settings.syncDirection==="2way"?"2way":"1way").onChange(async n=>{this.plugin.settings.syncDirection=n,await this.plugin.saveSettings()})),new Ye(e).setName("Publish status badge location").setDesc(Nt("Choose where the garden status icon appears in Obsidian. \xA7",[{text:"Learn more \u2192",href:At.plugin}])).addDropdown(t=>t.addOption("auto","Automatic (status bar, or note header on mobile)").addOption("titlebar","Title bar (Note header)").addOption("statusbar","Status bar").addOption("ribbon","Ribbon bar").addOption("hidden","Hidden").setValue(this.plugin.settings.publishStatusLocation||"auto").onChange(async n=>{this.plugin.settings.publishStatusLocation=n,await this.plugin.saveSettings();let{PublishStatusFeature:s}=un(),a=this.plugin.features.find(r=>r instanceof s);a&&a.refreshAll()})),new Ye(e).setName("Panel top status indicator").setDesc(Nt("A visual accent on top of the Garden side panel reflecting the active note's publication state. \xA7",[{text:"Learn more \u2192",href:At.plugin}])).addDropdown(t=>t.addOption("garden","Garden (Organic gradient with animation)").addOption("subtle","Subtle (Minimal accent line)").addOption("hidden","Disabled").setValue(this.plugin.settings.publishIndicatorStyle||"garden").onChange(async n=>{this.plugin.settings.publishIndicatorStyle=n,await this.plugin.saveSettings();let{PublishStatusFeature:s}=un(),a=this.plugin.features.find(r=>r instanceof s);a&&a.refreshAll(),this.plugin.panel&&this.plugin.panel.render()})),new Ye(e).setName("Offer to remove notes from the garden").setDesc("When a published note is deleted, moved out of the vault or set to publish: false, ask whether to remove it from the garden too. Editing a note never asks: you publish changes yourself.").addToggle(t=>t.setValue(this.plugin.settings.followUpOnline!==!1).onChange(async n=>{this.plugin.settings.followUpOnline=n,await this.plugin.saveSettings()})),new Ye(e).setName("Open in browser after publish").setDesc("Automatically open the live web page in your browser immediately after publishing a note.").addToggle(t=>t.setValue(this.plugin.settings.openAfterPublish).onChange(async n=>{this.plugin.settings.openAfterPublish=n,await this.plugin.saveSettings()})),new Ye(e).setName("Ignored folders").setDesc(Nt("The Garden ignores these folders entirely: nothing is published or synced, no status badge, and Mycelium neither suggests nor links them (comma-separated, e.g. Utopie, Archive). You can also right-click a folder in the file explorer. \xA7",[{text:"Configuration guide \u2192",href:At.plugin}])).addText(t=>{let n=async s=>{this.plugin.settings.excludedFolders=s.trim(),await this.plugin.saveSettings()};t.setPlaceholder("Click to pick a folder").setValue(this.plugin.settings.excludedFolders||"").onChange(n),new Oa(this.app,t.inputEl,n)})}display(){let{containerEl:e}=this;e.empty(),this.displayGeneral(e),this.displayAdvanced(e)}};bc.exports={GardenSettingTab:Da}});var Sc=O((Rw,vc)=>{"use strict";var{PluginSettingTab:Yh,Setting:Lt,Notice:kc}=require("obsidian"),{descWithLinks:Fs,DOCS_URLS:st}=Z(),$a=class extends Yh{constructor(e,t){super(e,t),this.plugin=t}displayGeneral(e){e.createEl("h2",{text:"Appearance"}),e.createEl("p",{text:"The Standard Design System guarantees 1:1 typographic fidelity between your local editor and your online garden. Frontmatter tokens and curated typography are rendered directly in the workspace. ",cls:"setting-item-description"}).createEl("a",{text:"View Design System Manual \u2192",href:st.tokens}),new Lt(e).setName("Standard Design System").setDesc(Fs("Restyle your notes in Obsidian with classical typography, fluid vertical rhythm, callouts and harmonious color palettes, so they match your garden. It is off by default because it changes how every note looks. \xA7",[{text:"Learn more \u2192",href:st.typography}])).addToggle(a=>a.setValue(this.plugin.settings.enableDesignSystem).onChange(async r=>{this.plugin.settings.enableDesignSystem=r,await this.plugin.saveSettings(),r&&await this.plugin.ensureDesign(),await this.plugin.design?.updateBodyClasses(!0)}));let n=En(),s=this.plugin.design?.getAvailableThemes?this.plugin.design.getAvailableThemes():(()=>{let a=new Map;for(let r of Object.keys(n)){let o=r.trim().toLowerCase();a.set(o,{id:o,source:"standard"})}for(let r of this.app.vault.getMarkdownFiles()){let o=this.app.metadataCache.getFileCache(r)?.frontmatter;if(!o||String(o.type||"").trim().toLowerCase()!=="theme")continue;let c=(o.theme!=null&&String(o.theme).trim()?String(o.theme).trim():r.basename.trim()).toLowerCase();c&&!a.has(c)&&a.set(c,{id:c,source:"vault"})}return Array.from(a.values()).sort((r,o)=>r.id.localeCompare(o.id))})();new Lt(e).setName("Default Theme").setDesc(Fs("Select the default theme for notes that do not specify a theme in their frontmatter. \xA7",[{text:"Browse themes \u2192",href:st.tokens}])).addDropdown(a=>{a.addOption("","None (Default)"),s.forEach(r=>{let o=r.source==="vault"?`${r.id} (vault)`:r.id;a.addOption(r.id,o)}),a.setValue(this.plugin.settings.defaultTheme||"").onChange(async r=>{this.plugin.settings.defaultTheme=r,await this.plugin.saveSettings(),await this.plugin.design?.updateBodyClasses(!0)})}),new Lt(e).setName("Editor suggestions").setDesc("Type :: in a note to get suggestions for Garden syntax: cards, columns, callouts, galleries and more. Off by default. Turning it off takes effect after you restart Obsidian.").addToggle(a=>a.setValue(!!this.plugin.settings.enableSyntaxPreview).onChange(async r=>{this.plugin.settings.enableSyntaxPreview=r,await this.plugin.saveSettings(),r?await this.plugin.ensureSyntaxPreview():this.plugin.syntaxPreview&&new kc("Restart Obsidian to turn off editor suggestions.")})),new Lt(e).setName("Presentations & Slides").setDesc(Fs("Notes with type: slide or type: presentation automatically format as responsive presentations with smart iA Presenter layouts in Obsidian and on the web. \xA7",[{text:"Read the presentation guide \u2192",href:st.slides}])).addButton(a=>a.setButtonText("View Guide").onClick(()=>{let{openDoc:r}=vs();r(this.app,st.slides)}))}displayAdvanced(e){e.createEl("h2",{text:"Theme Cache & Diagnostics"}),new Lt(e).setName("Clear theme & font cache").setDesc("Forces the plugin to re-scan and reload all theme and font notes defined in your vault.").addButton(t=>t.setButtonText("Clear Cache").onClick(async()=>{this.plugin.settings.themeCache={},await this.plugin.saveSettings(),this.plugin.design?.clearCachesAndRebuild?await this.plugin.design.clearCachesAndRebuild():await this.plugin.design?.updateBodyClasses(),new kc("Theme and font caches cleared")})),new Lt(e).setName("CSS Hooks Reference").setDesc(Fs("The plugin continuously reflects active workspace states (such as .stnd-adapter, .stnd-published) onto the workspace. \xA7",[{text:"Read CSS hooks documentation \u2192",href:st.cssHooks}])).addButton(t=>t.setButtonText("View CSS Hooks").onClick(()=>{window.open(st.cssHooks,"_blank")}))}display(){let{containerEl:e}=this;e.empty(),this.displayGeneral(e),this.displayAdvanced(e)}};vc.exports={DesignSystemSettingTab:$a}});var Ac=O((Bw,Nc)=>{"use strict";var{PluginSettingTab:Jh,requestUrl:xc,setIcon:Ec}=require("obsidian"),{isPublishIntent:Qh}=Z(),{GardenSettingTab:Tc}=wc(),{DesignSystemSettingTab:Cc}=Sc(),Os=class{constructor(e,t,n){this.app=e,this.plugin=t,this.rootTab=n}display(){let{containerEl:e}=this;e.empty();let t=this.plugin.settings.apiUsername;if(!t){this._renderDisconnected(e);return}let s=`${(this.plugin.settings.apiUrl||"https://standard.garden/api").replace(/\/api\/?$/,"")}/@${t}`,a=e.createEl("div");a.style.cssText="display:flex;align-items:center;gap:14px;padding:16px;background:var(--background-secondary);border:1px solid var(--background-modifier-border);border-radius:12px;margin-bottom:16px;";let r=a.createEl("div",{text:t.slice(0,2).toLowerCase()});r.style.cssText="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex:0 0 auto;background:var(--background-primary);color:var(--interactive-accent);";let o=a.createEl("div");o.style.cssText="flex:1;min-width:0;";let l=o.createEl("div",{text:`@${t}`});l.style.cssText="font-weight:600;font-size:var(--font-ui-medium);";let c=o.createEl("a",{text:s.replace(/^https?:\/\//,""),href:s});c.setAttribute("target","_blank"),c.style.cssText="font-size:var(--font-ui-smaller);color:var(--text-accent);text-decoration:none;";let d=a.createEl("div");d.style.cssText="display:flex;gap:8px;flex:0 0 auto;";let u=d.createEl("button",{text:"Online"});u.classList.add("mod-cta"),u.onclick=()=>window.open(s,"_blank");let h=d.createEl("button",{text:"Sign out"});h.onclick=async()=>{this.plugin.settings.apiKey="",this.plugin.settings.apiUsername="",this.plugin.statsCache=null,await this.plugin.saveSettings(),this.rootTab?this.rootTab.display():this.display()};let p=(this.plugin.garden?.getPublishableFiles?this.plugin.garden.getPublishableFiles():this.app.vault.getMarkdownFiles()).filter(b=>Qh(this.app.metadataCache.getFileCache(b)?.frontmatter)).length,f=e.createEl("div",{cls:"stnd-account-stats-container"}),g=this.plugin.statsCache;if(g)this._renderStatsValues(f,g,p),xc({url:`${this.plugin.settings.apiUrl}/me`,headers:{"x-api-key":this.plugin.settings.apiKey},throw:!1}).then(b=>{b.status>=200&&b.status<300&&(this.plugin.statsCache=b.json,this._updateStatsValues(f,b.json,p))}).catch(()=>{});else{let b=f.createEl("span",{cls:"stnd-account-stats-loading"}),y=b.createEl("span",{cls:"stnd-audit-spinner"});Ec(y,"stnd-garden-loading"),b.createSpan({text:" Loading garden stats\u2026"}),xc({url:`${this.plugin.settings.apiUrl}/me`,headers:{"x-api-key":this.plugin.settings.apiKey},throw:!1}).then(k=>{if(k.status===401){let v=new Error("expired");throw v.expired=!0,v}if(k.status<200||k.status>=300)throw new Error;return k.json}).then(k=>{this.plugin.statsCache=k,f.empty(),this._renderStatsValues(f,k,p)}).catch(k=>{if(f.empty(),k&&k.expired){f.createEl("span",{cls:"stnd-account-stats-loading",text:"Standard Garden no longer recognizes this connection. "});let v=f.createEl("button",{text:"Reconnect"});v.onclick=()=>this.plugin.garden?.startConnect();return}f.createEl("span",{cls:"stnd-account-stats-loading",text:"Could not load stats. Check your connection."})})}}_renderDisconnected(e){let t=e.createEl("div");t.style.cssText="text-align:center;padding:32px 20px;border:1px solid var(--background-modifier-border);border-radius:12px;margin-top:8px;";let n=t.createEl("div");n.style.cssText="background:var(--background-secondary);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:var(--background-secondary);color:var(--interactive-accent);",Ec(n,"stnd-garden");let s=t.createEl("div",{text:"Connect your vault to the web"});s.style.cssText="font-size:var(--font-ui-large);font-weight:600;margin-bottom:8px;";let a=t.createEl("div",{text:"Publish your notes to your own garden on standard.garden, straight from Obsidian.",cls:"setting-item-description"});a.style.cssText="max-width:380px;margin:0 auto 20px;line-height:1.5;";let r=t.createEl("button",{text:"Connect to Garden"});r.classList.add("mod-cta"),r.onclick=()=>this.plugin.garden.startConnect();let o=t.createEl("div");o.style.cssText="margin-top:14px;";let l=o.createEl("a",{text:"Signed in on the web already? Paste a connection code"});l.style.cssText="font-size:var(--font-ui-small);cursor:pointer;",l.onclick=c=>{c.preventDefault(),this.plugin.garden.promptConnectCode()}}_renderStatsValues(e,t,n){let s=e.createEl("div",{cls:"stnd-account-stat-col"});s.createEl("div",{cls:"stnd-account-stat-value stnd-stat-local",text:String(n)}),s.createEl("div",{cls:"stnd-account-stat-label",text:"Local"});let a=e.createEl("div",{cls:"stnd-account-stat-col"});a.createEl("div",{cls:"stnd-account-stat-value stnd-stat-published",text:String(t.notesCount??0)}),a.createEl("div",{cls:"stnd-account-stat-label",text:"Published"});let r=e.createEl("div",{cls:"stnd-account-stat-col"});r.createEl("div",{cls:"stnd-account-stat-value stnd-stat-views",text:String(t.totalViews??0)}),r.createEl("div",{cls:"stnd-account-stat-label",text:"Views"});let o=e.createEl("div",{cls:"stnd-account-stat-col"}),l="Never";t.lastSync&&(l=new Date(t.lastSync).toLocaleDateString()),o.createEl("div",{cls:"stnd-account-stat-value stnd-stat-sync",text:l}),o.createEl("div",{cls:"stnd-account-stat-label",text:"Last Sync"})}_updateStatsValues(e,t,n){let s=e.querySelector(".stnd-stat-local");s&&s.setText(String(n));let a=e.querySelector(".stnd-stat-published");a&&a.setText(String(t.notesCount??0));let r=e.querySelector(".stnd-stat-views");r&&r.setText(String(t.totalViews??0));let o=e.querySelector(".stnd-stat-sync");if(o){let l="Never";t.lastSync&&(l=new Date(t.lastSync).toLocaleDateString()),o.setText(l)}}},Pa=class extends Jh{constructor(e,t){super(e,t),this.plugin=t,this.activeTab="general"}display(){let{containerEl:e}=this;if(e.empty(),e.addClass("stnd-settings-flat"),!this.plugin.settings.apiKey){let r=new Os(this.app,this.plugin,this);r.containerEl=e.createDiv({cls:"stnd-settings-section"}),r.display();return}let t=e.createDiv({cls:"stnd-settings-tabs-header"}),n=t.createEl("button",{cls:`stnd-settings-tab-btn ${this.activeTab==="general"?"active":""}`,text:"General"});n.onclick=()=>{this.activeTab!=="general"&&(this.activeTab="general",this.display())};let s=t.createEl("button",{cls:`stnd-settings-tab-btn ${this.activeTab==="advanced"?"active":""}`,text:"Advanced"});s.onclick=()=>{this.activeTab!=="advanced"&&(this.activeTab="advanced",this.display())};let a=e.createDiv({cls:"stnd-settings-section"});if(this.activeTab==="general"){let r=new Os(this.app,this.plugin,this);r.containerEl=a.createDiv(),r.display(),new Tc(this.app,this.plugin).displayGeneral(a),new Cc(this.app,this.plugin).displayGeneral(a)}else{new Tc(this.app,this.plugin).displayAdvanced(a);let{MyceliumSettingTab:o}=Ms(),l=new o(this.app,this.plugin);l.containerEl=a.createDiv(),l.display(),new Cc(this.app,this.plugin).displayAdvanced(a)}}};Nc.exports={StandardSettingTab:Pa}});var Mc=O((qw,Lc)=>{"use strict";var{SuggestModal:Xh,Notice:Zh}=require("obsidian"),ep=En(),Ra=class extends Xh{constructor(e,t,n){super(e),this.plugin=t,this.activeFile=n,this.setPlaceholder("Select a theme for this note...");let s=this.plugin.design?.getAvailableThemes?this.plugin.design.getAvailableThemes():Object.keys(ep).sort((a,r)=>a.localeCompare(r)).map(a=>({id:a,name:a.charAt(0).toUpperCase()+a.slice(1),source:"standard"}));this.themes=[{id:"",name:"Default (Inherit / Clear)",desc:"Clear theme property to use vault default"},...s.map(a=>({id:a.id,name:a.name,desc:a.source==="vault"?`Vault theme: ${a.id}`:`Standard theme: ${a.id}`}))]}getSuggestions(e){let t=(e||"").toLowerCase().trim();return t?this.themes.filter(n=>n.name.toLowerCase().includes(t)||n.id.toLowerCase().includes(t)):this.themes}renderSuggestion(e,t){t.createEl("div",{text:e.name}),t.createEl("small",{text:e.desc,cls:"stnd-panel-meta",attr:{style:"color: var(--text-faint); font-size: 0.85em;"}})}async onChooseSuggestion(e){this.activeFile&&(await this.app.fileManager.processFrontMatter(this.activeFile,t=>{e.id?t.theme=e.id:delete t.theme}),new Zh(e.id?`Standard: Theme set to "${e.name}".`:"Standard: Theme reset to the default."))}};Lc.exports={ThemeSuggestModal:Ra}});Object.defineProperty(exports,"__esModule",{value:!0});var te=require("obsidian"),{resolveSettings:tp}=Z(),{parseFolderList:np,coveringFolder:sp,addFolder:ip,removeFolder:ap}=at(),Ba=class extends te.Plugin{constructor(){super(...arguments),this.features=[]}async onload(){let e=performance.now();document.body.classList.add("stnd"),rr().registerBrandIcons(te.addIcon);let t=()=>{let a=document.body.classList.contains("theme-dark")?"dark":"light";document.body.getAttribute("data-theme")!==a&&document.body.setAttribute("data-theme",a)};t(),this.registerEvent(this.app.workspace.on("css-change",t)),await this.loadSettings();let{DesignSystemFeature:n}=qs();if(this.settings.enableDesignSystem){this.design=new n(this.app,this),this.features.push(this.design);let{SlidesFeature:s}=js();this.slides=new s(this.app,this),this.features.push(this.slides)}await Promise.all(this.features.map(s=>s.load())),this.design&&this.design.applyStartupSnapshotSynchronously(),this.app.workspace.onLayoutReady(()=>{this.loadRemainingFeatures(e)})}async loadRemainingFeatures(e){let{GardenFeature:t}=ha(),{PublishStatusFeature:n}=un(),{SyntaxPreviewFeature:s}=ba(),{MyceliumFeature:a}=Ms(),{OnlineFollowUpFeature:r}=ic(),{FeedFeature:o}=ga();this.garden=new t(this.app,this),this.features.push(this.garden),this.registerObsidianProtocolHandler("standard-connect",p=>{this.garden.handleConnectCallback(p)});let l=[];this.publishStatus=new n(this.app,this),l.push(this.publishStatus),l.push(new o(this.app,this)),this.onlineFollowUp=new r(this.app,this),l.push(this.onlineFollowUp),this.settings.enableSyntaxPreview&&(this.syntaxPreview=new s(this.app,this),l.push(this.syntaxPreview)),this.mycelium=new a(this.app,this),l.push(this.mycelium),this.features.push(...l),await Promise.all(l.map(p=>p.load?p.load():Promise.resolve()));let{StandardGardenView:c,STND_PANEL_VIEW:d}=_s();this.registerView(d,p=>{let f=new c(p,this);return this.panel=f,f});let{StandardSettingTab:u}=Ac();this.settingTab=new u(this.app,this),this.addSettingTab(this.settingTab),this.addRibbonIcon("stnd-garden","Standard Garden Panel",()=>{this.activatePanel()}),this.isFirstInstall&&!this.settings.panelOpenedOnInstall&&(this.activatePanel(),this.settings.panelOpenedOnInstall=!0,await this.saveSettings());let{STND_PANEL_VIEW:h}=_s();this.registerEvent(this.app.workspace.on("file-menu",(p,f)=>{if(!(f instanceof te.TFolder)||f.isRoot())return;let g=sp(f.path,np(this.settings.excludedFolders)),b=g&&g.toLowerCase()===f.path.toLowerCase();g&&!b||(p.addSeparator(),p.addItem(y=>y.setTitle(b?"Garden: stop ignoring this folder":"Garden: ignore this folder").setIcon(b?"eye":"eye-off").onClick(async()=>{this.settings.excludedFolders=b?ap(this.settings.excludedFolders,f.path):ip(this.settings.excludedFolders,f.path),await this.saveSettings(),this.publishStatus?.refreshAll?.(),window.stndRefreshMycelium?.(null,!0),new te.Notice(b?`Garden: "${f.path}" is no longer ignored.`:`Garden: "${f.path}" is now ignored.`)})))})),this.addCommand({id:"open-stnd-panel",name:"Open Garden panel",callback:()=>this.activatePanel(h)}),this.addCommand({id:"open-settings",name:"Open settings",callback:()=>{this.app.setting&&(this.app.setting.open(),this.app.setting.openTabById(this.manifest.id))}}),this.addCommand({id:"paste-connect-code",name:"Paste connection code",callback:()=>this.garden.promptConnectCode()}),this.addCommand({id:"publish-current-note",name:"Plant seed (Publish current note)",callback:()=>this.garden.publishCurrentNote()}),this.addCommand({id:"unpublish-current-note",name:"Uproot seed (Remove from garden)",callback:()=>this.garden.unpublishCurrentNote()}),this.addCommand({id:"view-live-version",name:"View live version",callback:()=>this.garden.viewLiveVersion()}),this.addCommand({id:"copy-live-url",name:"Copy live URL to clipboard",callback:()=>this.garden.copyLiveUrl()}),this.addCommand({id:"copy-short-url",name:"Copy short URL (garden-short) to clipboard",callback:()=>this.garden.copyShortUrl()}),this.addCommand({id:"share-current-note",name:"Share note (Open share dialog)",callback:()=>this.garden.shareCurrentNote()}),this.addCommand({id:"check-note-status",name:"Check garden publication status",callback:async()=>{let p=this.app.workspace.getActiveFile();if(!p||p.extension!=="md"){new te.Notice("Standard: Open a Markdown note.");return}new te.Notice("Standard: Checking online status...");let f=await this.garden.checkNoteStatus(p);f.status==="synced"?new te.Notice(`Standard: "${p.basename}" is up to date online.`):f.status==="outdated"?new te.Notice(`Standard: A newer version of "${p.basename}" exists online.`):f.status==="changed"?new te.Notice(`Standard: "${p.basename}" has local changes that are not published.`):f.status==="unpublished"?new te.Notice(`Standard: "${p.basename}" is not published online yet.`):new te.Notice(`Standard: Could not check the status of "${p.basename}".`)}}),this.addCommand({id:"set-visibility-public",name:"Set visibility: Public",callback:()=>this.garden.setNoteVisibility("public")}),this.addCommand({id:"set-visibility-unlisted",name:"Set visibility: Unlisted",callback:()=>this.garden.setNoteVisibility("unlisted")}),this.addCommand({id:"set-visibility-private",name:"Set visibility: Private",callback:()=>this.garden.setNoteVisibility("private")}),this.addCommand({id:"cycle-visibility",name:"Cycle visibility (Public / Unlisted / Private)",callback:()=>this.garden.cycleNoteVisibility()}),this.addCommand({id:"sync-all-published",name:"Tend the garden (Sync all notes)",callback:()=>this.garden.syncAllPublished()}),this.addCommand({id:"download-new-notes",name:"Harvest seeds (Download new notes from garden)",callback:()=>this.garden.downloadNewOnlineNotes()}),this.addCommand({id:"clean-unpublished-notes",name:"Prune garden (Clean up unpublished notes)",callback:()=>this.garden.cleanUnpublishedNotes()}),this.addCommand({id:"ask-garden-ai",name:"Ask Hyphe",callback:()=>this.garden.askGardenAI()}),this.addCommand({id:"set-note-theme",name:"Set note theme",callback:()=>{let p=this.app.workspace.getActiveFile();if(!p||p.extension!=="md"){new te.Notice("Standard: Open a Markdown note to set its theme.");return}let{ThemeSuggestModal:f}=Mc();new f(this.app,this,p).open()}}),this.addCommand({id:"clear-theme-cache",name:"Clear theme & font cache (Force reload)",callback:async()=>{this.design?.clearCachesAndRebuild&&(await this.design.clearCachesAndRebuild(),new te.Notice("Standard: Theme and font caches cleared"))}}),this.addCommand({id:"reset-note-tokens",name:"Reset note styling (Clear design tokens)",callback:async()=>{let p=this.app.workspace.getActiveFile();if(!p||p.extension!=="md"){new te.Notice("Standard: Open a Markdown note.");return}let{KNOWN_TOKENS:f}=Z(),g=0;await this.app.fileManager.processFrontMatter(p,b=>{for(let y of Object.keys(b))!y.startsWith("garden-")&&!y.startsWith("garden_")&&(f.has(y)||y.startsWith("stnd-")||y.startsWith("stnd_"))&&(delete b[y],g++)}),new te.Notice(g>0?`Standard: ${g} design token(s) cleared.`:"Standard: No custom tokens on this note.")}});let m=performance.now();console.log(`[Standard] Fully loaded in ${Math.round(m-e)}ms (Visuals ready at ~150ms)`)}async onunload(){document.body.classList.remove("stnd"),document.body.removeAttribute("data-theme");for(let e of[...this.features].reverse())try{typeof e.unload=="function"&&await e.unload()}catch(t){console.error("[Standard] Error unloading feature:",t)}this.features=[]}async activatePanel(e){let{STND_PANEL_VIEW:t}=_s(),n=e||t,s=this.app.workspace.getLeavesOfType(n);if(s.length){this.app.workspace.revealLeaf(s[0]);return}let a=this.app.workspace.getRightLeaf(!1);await a.setViewState({type:n,active:!0}),this.app.workspace.revealLeaf(a)}async ensureDesign(){if(this.design)return this.design;let{DesignSystemFeature:e}=qs();if(this.design=new e(this.app,this),this.features.push(this.design),!this.slides){let{SlidesFeature:t}=js();this.slides=new t(this.app,this),this.features.push(this.slides),await this.slides.load()}return await this.design.load(),this.design}async ensureSyntaxPreview(){if(this.syntaxPreview)return this.syntaxPreview;let{SyntaxPreviewFeature:e}=ba();return this.syntaxPreview=new e(this.app,this),this.features.push(this.syntaxPreview),await this.syntaxPreview.load(),this.syntaxPreview}updateRibbonIconsVisibility(){}async loadSettings(){let e=await this.loadData();this.isFirstInstall=e===null,this.settings=tp(e);let t=["scrollMap","enableScrollMap","seedbeds","enableSeedbeds","mediaManager","dailyNav","enableDailyNav","eink","enableEink","linkAssist","snippets","enableSnippets","hotFolder","interface","base64","enableBase64Fold","systemTray","enableTheme","themeCache","designSystem"],n=!1;for(let s of t)s in this.settings&&(delete this.settings[s],n=!0);this.settings.snippets&&this.settings.snippets.globalCache&&(delete this.settings.snippets.globalCache,n=!0),n&&(console.log("[Standard] Purging obsolete keys from data.json..."),await this.saveSettings())}async saveSettings(){await this.saveData(this.settings)}};module.exports=Ba;
+module.exports = StandardPlugin;
