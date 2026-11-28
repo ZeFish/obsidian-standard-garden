@@ -8,91 +8,103 @@ if (!fs.existsSync(distDir)) fs.mkdirSync(distDir);
 const srcDir = path.join(__dirname, "src");
 
 // ─── Generate curated-themes module ─────────────────────────────────────────
-// The 34 curated themes are bundled into main.js as a { name: cssBlock } map
+// The 12 curated Core themes are bundled into main.js as a { name: cssBlock } map
 // rather than concatenated into styles.css. Only the active theme's block is
 // injected into the DOM at runtime (core/design-system), so the style engine
-// never parses 33 unused [data-theme] blocks at load.
+// never parses unused [data-stnd-theme] blocks at load.
 const yaml = require("yaml");
 const sass = require("sass");
 
-let mapWebSelectorsToObsidian = (css) => css;
-try {
-  const mapPath = path.resolve(__dirname, "../../packages/themes/_scripts/utils/selector-map.cjs");
-  if (fs.existsSync(mapPath)) {
-    mapWebSelectorsToObsidian = require(mapPath).mapWebSelectorsToObsidian;
-  }
-} catch (e) {
-  console.warn("Could not load selector-map utility:", e.message);
-}
+const utilsDir = fs.existsSync(path.resolve(__dirname, "../../packages/utils/theme-markdown.js"))
+  ? path.resolve(__dirname, "../../packages/utils")
+  : path.dirname(require.resolve("@stnd/utils/theme-markdown"));
 
-// Use local packages directory if we are in the monorepo workspace, otherwise fall back to node_modules
-let themesDir = path.resolve(__dirname, "../../packages/themes");
-if (!fs.existsSync(themesDir)) {
-  themesDir = path.join(__dirname, "node_modules", "@stnd", "themes");
-}
+const {
+  parseThemeMarkdown,
+  formatTokenCssValue,
+} = require(path.join(utilsDir, "theme-markdown.js"));
+const { mapWebSelectorsToObsidian } = require(path.join(utilsDir, "selector-map.js"));
 
-const OFFICIAL_PROD_THEMES = new Set([
-  "macos",
-  "international",
-  "documentation",
-  "humanist",
-  "editorial",
-  "academic",
-  "gallery",
-  "mono",
-  "book",
-]);
+// Scan curated Golden Standard themes from packages/themes/<dir>/<dir>.md only.
+// Personal studio themes (atelier/themes) and user-created themes are loaded
+// dynamically from the vault via notes with `type: theme`.
+const themeSources = [
+  path.resolve(__dirname, "../../packages/themes"),
+].filter((d) => fs.existsSync(d));
+
+if (themeSources.length === 0) {
+  const nm = path.join(__dirname, "node_modules", "@stnd", "themes");
+  if (fs.existsSync(nm)) themeSources.push(nm);
+}
 
 const themes = {};
-if (fs.existsSync(themesDir)) {
-  let dirs = fs.readdirSync(themesDir).filter(d => {
-    return fs.existsSync(path.join(themesDir, d, "tokens.yaml"));
-  }).sort();
-
-  if (process.env.NODE_ENV === "production") {
-    dirs = dirs.filter(d => OFFICIAL_PROD_THEMES.has(d));
-  }
+const bundledFontPackages = new Set();
+for (const themesDir of themeSources) {
+  const dirs = fs
+    .readdirSync(themesDir)
+    .filter((d) => !d.startsWith("_") && fs.existsSync(path.join(themesDir, d, `${d}.md`)))
+    .sort();
 
   for (const dir of dirs) {
-    const themeName = dir;
-    const tokensPath = path.join(themesDir, dir, "tokens.yaml");
-    const scssPath = path.join(themesDir, dir, `${dir}.scss`);
+    const mdPath = path.join(themesDir, dir, `${dir}.md`);
 
     try {
-      const doc = yaml.parse(fs.readFileSync(tokensPath, "utf8"));
-      const tokens = doc.tokens || {};
-      const decls = Object.entries(tokens)
-        .map(([k, v]) => `  --${k}: ${v};`)
-        .join("\n");
-
-      let scssContent = "";
-      const useStatements = [];
-      if (fs.existsSync(scssPath)) {
-        scssContent = fs.readFileSync(scssPath, "utf8");
-        // Strip anything inside TOKENS.YAML ADAPTER comments
-        scssContent = scssContent.replace(/\/\* TOKENS\.YAML ADAPTER BEGIN \*\/[\s\S]*?\/\* TOKENS\.YAML ADAPTER END \*\//g, "").trim();
-        // Extract any @use statements so they sit at the root
-        scssContent = scssContent.replace(/@use\s+['"][^'"]+['"]\s*;?/g, (match) => {
-          useStatements.push(match);
-          return "";
-        });
-        // Normalize theme selector to parent selector &
-        scssContent = scssContent.replace(new RegExp(`:root\\[data-theme=["']?${themeName}["']?\\],?\\s*`, "g"), "");
-        scssContent = scssContent.replace(new RegExp(`\\[data-theme=["']?${themeName}["']?\\]`, "g"), "&");
-        // Remap standard web selectors to Obsidian dual selectors
-        scssContent = mapWebSelectorsToObsidian(scssContent);
+      const parsed = parseThemeMarkdown(fs.readFileSync(mdPath, "utf8"), {
+        parseYaml: (s) => yaml.parse(s),
+        fallbackId: dir,
+      });
+      if (String(parsed.meta?.type || "").trim().toLowerCase() !== "theme") {
+        continue;
       }
 
-      const uses = useStatements.join("\n");
-      const wrappedThemeScss = `${uses}\nbody.stnd-adapter[data-stnd-theme="${themeName}"] {\n${decls}\n\n${scssContent}\n}`;
-      
+      const themeName = parsed.id || dir;
+      for (const fontDep of parsed.fonts) {
+        const pkgName = String(fontDep || "")
+          .trim()
+          .replace(/^@stnd\/fonts\//, "");
+        if (pkgName) bundledFontPackages.add(pkgName);
+      }
+
+      const decls = Object.entries(parsed.tokens)
+        .map(([k, v]) => `  --${k}: ${formatTokenCssValue(k, v)};`)
+        .join("\n");
+
+      const uses = parsed.scssImports.length > 0 ? '@use "sass:meta";\n' : "";
+      const includes = parsed.scssImports
+        .map((imp) => `@include meta.load-css(${JSON.stringify(imp)});`)
+        .join("\n");
+      const mappedCss = parsed.css ? mapWebSelectorsToObsidian(parsed.css) : "";
+
+      // Preserve @media rules (e.g. eink) scoped inside the theme wrapper and any
+      // @font-face rules at top level; omit macOS desktop-window chrome rules.
+      let topLevelGlobals = "";
+      let scopedGlobals = "";
+      if (parsed.globalCss && themeName !== "macos") {
+        const mediaOrRoot = parsed.globalCss.trim();
+        const uncommented = mediaOrRoot.replace(/^(?:\/\*[\s\S]*?\*\/\s*)+/, "");
+        if (/^@font-face\b/i.test(uncommented)) {
+          topLevelGlobals = mediaOrRoot;
+        } else if (/^@media\b/i.test(uncommented)) {
+          scopedGlobals = mapWebSelectorsToObsidian(mediaOrRoot);
+        }
+      }
+
+      const innerParts = [decls, includes, mappedCss, scopedGlobals].filter(Boolean).join("\n\n");
+      const wrappedThemeScss = [
+        uses.trim(),
+        `body.stnd-adapter[data-stnd-theme="${themeName}"] {\n${innerParts}\n}`,
+        topLevelGlobals,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
       const compiled = sass.compileString(wrappedThemeScss, {
         style: "expanded",
-        loadPaths: [path.dirname(scssPath)],
+        loadPaths: [path.dirname(mdPath)],
       });
       themes[themeName] = compiled.css;
     } catch (e) {
-      console.error(`Failed to compile theme "${themeName}":`, e);
+      console.error(`Failed to compile theme "${dir}":`, e);
     }
   }
 }
@@ -110,30 +122,57 @@ const themeCount = Object.keys(themes).length;
 console.log(`Generated themes.generated.js (${themeCount} themes)`);
 
 // ─── Generate curated-fonts module ──────────────────────────────────────────
-// Scans for typefaces inside packages/fonts/ and bundles their CSS `@font-face`
-// declarations into src/fonts.generated.js (using placeholder paths).
-// Copies the corresponding binary `.woff2` files to dist/fonts/.
-let fontsDir = path.resolve(__dirname, "../../packages/fonts");
-if (!fs.existsSync(fontsDir)) {
-  fontsDir = path.join(__dirname, "node_modules", "@stnd", "fonts");
+// Includes ONLY the @stnd/fonts packages referenced by the curated themes in
+// packages/themes/*/<theme>.md (`fonts:`). Uses the exact same content hash
+// (`font-<hash>.<ext>`) as runtime offloadFonts() so Mac, Mobile, and new users
+// share a single unified binary cache pipeline.
+const fontSources = [
+  path.resolve(__dirname, "../../packages/fonts"),
+].filter((d) => fs.existsSync(d));
+
+if (fontSources.length === 0) {
+  const nm = path.join(__dirname, "node_modules", "@stnd", "fonts");
+  if (fs.existsSync(nm)) fontSources.push(nm);
 }
 
 const distFontsDir = path.join(distDir, "fonts");
-if (!fs.existsSync(distFontsDir)) {
-  fs.mkdirSync(distFontsDir, { recursive: true });
+fs.rmSync(distFontsDir, { recursive: true, force: true });
+
+function hashFontBase64(str) {
+  let h1 = 0xdeadbeef ^ str.length;
+  let h2 = 0x41c6ce57 ^ str.length;
+  for (let i = 0, ch; i < str.length; i++) {
+    ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 =
+    Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
+    Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 =
+    Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
+    Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
-const sanitizeFontFileName = (name) =>
-  String(name)
-    .replace(/\[/g, "-")
-    .replace(/\]/g, "-")
-    .replace(/,/g, "-");
-
 let combinedFontsCss = "";
-if (fs.existsSync(fontsDir)) {
-  const fontDirs = fs.readdirSync(fontsDir).filter(d => {
-    return fs.lstatSync(path.join(fontsDir, d)).isDirectory() &&
-           d !== "node_modules" && d !== "tools";
+const bundledFontFiles = {};
+
+const astroDirs = [
+  path.resolve(__dirname, "../stnd.gd/dist/client/_astro"),
+  path.resolve(__dirname, "../stnd.build/dist/client/_astro"),
+].filter((d) => fs.existsSync(d));
+const astroFontFiles =
+  astroDirs.length > 0
+    ? fs.readdirSync(astroDirs[0]).filter((f) => f.endsWith(".woff2"))
+    : [];
+
+for (const fontsDir of fontSources) {
+  const fontDirs = fs.readdirSync(fontsDir).filter((d) => {
+    return (
+      bundledFontPackages.has(d) &&
+      fs.lstatSync(path.join(fontsDir, d)).isDirectory()
+    );
   }).sort();
 
   for (const dir of fontDirs) {
@@ -142,42 +181,55 @@ if (fs.existsSync(fontsDir)) {
 
     if (fs.existsSync(cssPath)) {
       let cssContent = fs.readFileSync(cssPath, "utf8");
-      
-      // Replace relative paths in url() with placeholder STND_FONT_URL:<filename>
+
+      // Replace relative paths in url() with content-addressed STND_FONT_URL:font-<hash>.<ext>
       const urlRegex = /url\(['"]?(?:\.\/)?fonts\/(.*?)['"]?\)/g;
       cssContent = cssContent.replace(urlRegex, (match, fontName) => {
-        const safeName = sanitizeFontFileName(fontName);
-        return `url("STND_FONT_URL:${safeName}")`;
-      });
-      
-      combinedFontsCss += `/* --- Font: ${dir} --- */\n` + cssContent + "\n\n";
-    }
-
-    if (fs.existsSync(binaryFontsDir)) {
-      const binaries = fs.readdirSync(binaryFontsDir);
-      for (const binary of binaries) {
-        if (binary.endsWith(".woff2") || binary.endsWith(".otf") || binary.endsWith(".ttf")) {
-          const safeBinaryName = sanitizeFontFileName(binary);
-          fs.copyFileSync(
-            path.join(binaryFontsDir, binary),
-            path.join(distFontsDir, safeBinaryName),
-          );
+        const rawFile = path.basename(fontName.trim());
+        const binPath = path.join(binaryFontsDir, rawFile);
+        if (fs.existsSync(binPath)) {
+          const base64 = fs.readFileSync(binPath).toString("base64");
+          const ext = path.extname(rawFile).slice(1).toLowerCase() || "woff2";
+          const hashedName = `font-${hashFontBase64(base64)}.${ext}`;
+          const rawStem = path
+            .basename(rawFile, `.${ext}`)
+            .replace(/[\[\],]/g, "_");
+          const remoteAsset =
+            astroFontFiles.find(
+              (f) => f.replace(/\.[a-zA-Z0-9_-]{8}\.woff2$/, "") === rawStem,
+            ) || "";
+          bundledFontFiles[hashedName] = {
+            pkg: dir,
+            path: `${dir}/fonts/${rawFile}`,
+            remoteAsset,
+          };
+          return `url("STND_FONT_URL:${hashedName}")`;
         }
-      }
+        return match;
+      });
+
+      combinedFontsCss += `/* --- Font: ${dir} --- */\n` + cssContent + "\n\n";
     }
   }
 }
 
+const generatedFontsModule = {
+  css: combinedFontsCss,
+  packages: Array.from(bundledFontPackages).sort(),
+  files: bundledFontFiles,
+};
+
 fs.writeFileSync(
   path.join(srcDir, "fonts.generated.js"),
   "// AUTO-GENERATED by build.js — do not edit.\n" +
-    "// Combined font-face stylesheet with path placeholders, loaded at startup\n" +
-    "// and dynamically resolved to local assets by core/design-system.\n" +
+    "// Theme-scoped font-face stylesheet and asset manifest.\n" +
     "module.exports = " +
-    JSON.stringify(combinedFontsCss) +
+    JSON.stringify(generatedFontsModule, null, 2) +
     ";\n",
 );
-console.log("Generated fonts.generated.js and copied binary fonts");
+console.log(
+  `Generated fonts.generated.js (${generatedFontsModule.packages.length} theme font packages, ${Object.keys(bundledFontFiles).length} font files)`,
+);
 
 // ─── Bundle JS ───────────────────────────────────────────────────────────────
 esbuild
@@ -245,25 +297,19 @@ esbuild
       console.warn("Warning: design-system/styles.css not found.");
     }
 
-    // 3. Inject all other feature styles in deterministic order.
-    //
-    // The plugin's own UI (panel, status icon and menu, settings, feed,
-    // mycelium) is collected apart as well: the whole bundle below is wrapped
-    // in `body.stnd-adapter`, a class that only exists while the design system
-    // ("artisan mode") is on. Someone who has it off must still get a working,
-    // coloured sprout and a styled panel, so these files — which use Obsidian's
-    // own variables only — are emitted a second time for `body:not(.stnd-adapter)`.
-    const UI_FEATURES = ["feed", "mycelium", "panel", "publish-status", "settings"];
+    // 3. Collect all other feature styles (panel, status icon, settings, feed,
+    // mycelium, online-follow-up, syntax-preview) in deterministic order.
+    // These styles target `.stnd-*` plugin UI classes and must work whether the
+    // Design System (`body.stnd-adapter`) is enabled or disabled — so we compile
+    // them once under `body` instead of duplicating them for both states.
     let uiCss = "";
     if (fs.existsSync(featuresDir)) {
       for (const feature of fs.readdirSync(featuresDir).sort()) {
-        if (feature === "design-system") continue; // already injected first
+        if (feature === "design-system") continue; // already in combinedCss
         const cssFile = path.join(featuresDir, feature, "styles.css");
         if (fs.existsSync(cssFile)) {
           const css = fs.readFileSync(cssFile, "utf8");
-          combinedCss += `/* --- Feature: ${feature} --- */\n`;
-          combinedCss += css + "\n\n";
-          if (UI_FEATURES.includes(feature)) uiCss += css + "\n\n";
+          uiCss += `/* --- Feature: ${feature} --- */\n` + css + "\n\n";
         }
       }
     }
@@ -310,6 +356,13 @@ esbuild
         const prefStr = prefix ? prefix[0] : "";
         return prefStr + "&" + p1;
     });
+    // Ensure top-level scheme selectors from @stnd/styles (`.theme-light`,
+    // `.theme-dark`, `[data-color-mode=...]`) attach to `body.stnd-adapter` (`&`)
+    // instead of becoming descendant selectors.
+    scssSource = scssSource.replace(
+      /(^|[,}])(\s*)(\.theme-(?:light|dark)\b|\[data-color-mode=[^\]]+\])/gm,
+      "$1$2&$3",
+    );
 
     const wrappedScss = `body.stnd-adapter {\n${scssSource}\n}`;
 
@@ -332,17 +385,21 @@ esbuild
       process.exit(1);
     }
 
-    // The native-only copy of the plugin's UI. Rules that are artisan-mode
-    // refinements (they name .stnd-adapter) are left out of it.
-    try {
-      const nativeScss = uiCss
-        .replace(/^\uFEFF/gm, "")
-        .replace(/[^{}]*stnd-adapter[^{}]*\{[^{}]*\}/g, "");
-      const nativeCss = sass.compileString(`body:not(.stnd-adapter) {\n${nativeScss}\n}`, { style: "compressed" }).css;
-      minifiedCss += "\n" + nativeCss;
-    } catch (e) {
-      console.error("SASS compilation of the native UI styles failed:", e);
-      process.exit(1);
+    // Compile the plugin's UI feature styles once under `body`, so they apply
+    // identically whether `body.stnd-adapter` is active or not.
+    if (uiCss.trim()) {
+      try {
+        const scopedUiScss = uiCss
+          .replace(/^\uFEFF/gm, "")
+          .replace(/(?<![-_a-zA-Z0-9])body\b/g, "&");
+        const compiledUiCss = sass.compileString(`body {\n${scopedUiScss}\n}`, {
+          style: "compressed",
+        }).css;
+        minifiedCss += "\n" + compiledUiCss;
+      } catch (e) {
+        console.error("SASS compilation of the UI styles failed:", e);
+        process.exit(1);
+      }
     }
 
     // Compressed sass output starts with a U+FEFF byte-order mark as soon as it
@@ -385,24 +442,18 @@ esbuild
         path.join(dest, "manifest.json"),
       );
 
-      // Copy fonts recursively
-      const copyDirSync = (src, target) => {
-        if (!fs.existsSync(target)) fs.mkdirSync(target, { recursive: true });
-        const entries = fs.readdirSync(src, { withFileTypes: true });
-        for (const entry of entries) {
-          const srcPath = path.join(src, entry.name);
-          const destPath = path.join(target, entry.name);
-          if (entry.isDirectory()) {
-            copyDirSync(srcPath, destPath);
-          } else {
-            fs.copyFileSync(srcPath, destPath);
+      // Clean up legacy non-content-addressed font binaries so Mac & Mobile
+      // both use the unified `font-<hash>.<ext>` cache pipeline
+      const targetFonts = path.join(dest, "fonts");
+      if (fs.existsSync(targetFonts)) {
+        for (const existing of fs.readdirSync(targetFonts)) {
+          if (!existing.startsWith("font-")) {
+            fs.rmSync(path.join(targetFonts, existing), {
+              recursive: true,
+              force: true,
+            });
           }
         }
-      };
-
-      const distFonts = path.join(distDir, "fonts");
-      if (fs.existsSync(distFonts)) {
-        copyDirSync(distFonts, path.join(dest, "fonts"));
       }
 
       console.log(`Deployed to vault: ${dest}`);
